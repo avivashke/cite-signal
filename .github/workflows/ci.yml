@@ -1,0 +1,36 @@
+name: CI & Security Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Check for tracked secret files
+        run: |
+          if git ls-files | grep -E '(^\.env$|^\.env\.[^e]|^\.dev\.vars$)'; then
+            echo "::error::Sensitive environment file tracked in git!"
+            exit 1
+          fi
+
+      - name: Install dependencies & typecheck
+        run: |
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm audit --audit-level=high || echo "::warning::Review npm audit advisories"
