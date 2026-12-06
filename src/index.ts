@@ -36,7 +36,10 @@ app.all('*', async (c) => {
       url.pathname === '/privacy' ||
       url.pathname === '/refunds' ||
       url.pathname === '/admin' ||
-      url.pathname === '/portal'
+      url.pathname === '/portal' ||
+      url.pathname === '/geo-vs-seo' ||
+      url.pathname === '/get-cited-by-chatgpt' ||
+      url.pathname === '/ai-citation-decay'
     ) {
       url.pathname = `${url.pathname}.html`;
       return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));

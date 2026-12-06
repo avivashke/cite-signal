@@ -1,4 +1,4 @@
-const CACHE_NAME = 'citesignal-v6';
+const CACHE_NAME = 'citesignal-v7';
 const STATIC_ASSETS = ['/', '/styles.css', '/app.js', '/favicon.svg', '/icon-512.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

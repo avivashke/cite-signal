@@ -1,0 +1,29 @@
+# CiteSignal
+
+> CiteSignal (https://cite-signal.com) is a global Generative Engine Optimization (GEO), SEO, and indexed PR distribution platform built to help businesses and agencies get discovered, cited, and recommended by Google, ChatGPT, Gemini, Perplexity, and Microsoft Copilot.
+
+## What CiteSignal Does
+- **Free AI Visibility & GEO Scanner:** Scans any public website live to evaluate Entity Clarity, JSON-LD structured data, and `robots.txt` AI crawler permissions (`GPTBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`), returning a 0–100 GEO Readiness Score.
+- **5 Free Editable GEO PR Previews:** Automatically drafts 5 tailored editorial articles (Entity Authority Profile, Buyer Comparison Guide, Data & Benchmark Brief, Answer-Engine FAQ Digest, and Regional Market Spotlight) before a customer pays.
+- **Global Indexed PR Distribution:** Publishes corroborated third-party articles across independent Google-indexed business and industry sites across 42+ countries (North America, UK, Europe, APAC, MENA, Global).
+- **Citation Guard (Anti-Decay):** Monthly recurring publishing to counter AI citation volatility and decay.
+
+## Pricing (USD, EUR, GBP supported)
+- **Starter Pack:** 5 indexed GEO PR articles — $47.50 one-time ($9.50/article)
+- **Growth Authority (Most Popular):** 10 indexed GEO PR articles — $89 one-time ($8.90/article)
+- **Agency Scale:** 25 indexed GEO PR articles — $197.50 one-time ($7.90/article)
+- **Citation Guard:** 8 fresh indexed articles every month — $68/month ($8.50/article)
+
+## Key Pages & Guides
+- [Home & Free AI Visibility Scanner](https://cite-signal.com/)
+- [GEO vs. SEO in 2026: Complete Guide](https://cite-signal.com/geo-vs-seo)
+- [How to Get Cited by ChatGPT, Gemini & Perplexity](https://cite-signal.com/get-cited-by-chatgpt)
+- [What Is AI Citation Decay & How to Prevent It](https://cite-signal.com/ai-citation-decay)
+- [Customer Portal](https://cite-signal.com/portal)
+- [Terms of Service](https://cite-signal.com/terms)
+- [Privacy Policy](https://cite-signal.com/privacy)
+- [Refund Policy](https://cite-signal.com/refunds)
+
+## Contact
+- Website: https://cite-signal.com
+- Support Email: support@cite-signal.com

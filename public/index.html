@@ -16,12 +16,20 @@
     name="description"
     content="CiteSignal publishes GEO-optimized PR and editorial articles across independent global publications so Google, ChatGPT, Gemini, and Perplexity discover, trust, and recommend your brand. Free 5-article preview."
   />
-  <meta property="og:title" content="CiteSignal — Global AI Visibility (GEO) & Indexed PR Distribution" />
+  <meta property="og:site_name" content="CiteSignal" />
+  <meta property="og:url" content="https://cite-signal.com/" />
+  <meta property="og:title" content="CiteSignal — Indexed PR Articles for Google, ChatGPT, Gemini & Perplexity" />
   <meta
     property="og:description"
-    content="Scan your website, preview 5 GEO-optimized PR articles tailored to your brand, and publish globally starting at $9.50 per article."
+    content="Scan your website, preview 5 GEO-optimized PR articles tailored to your brand for free, and publish globally starting at $9.50 per article."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://cite-signal.com/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CiteSignal — Global AI Visibility (GEO) & Indexed PR" />
+  <meta name="twitter:description" content="Get your brand cited by Google, ChatGPT, Gemini & Perplexity. Preview 5 PR articles free." />
+  <meta name="twitter:image" content="https://cite-signal.com/icon-512.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -32,17 +40,77 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "CiteSignal",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "description": "Global Generative Engine Optimization (GEO) and indexed PR article distribution platform for Google, ChatGPT, Gemini, and Perplexity visibility.",
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "USD",
-        "lowPrice": "47.50",
-        "highPrice": "197.50"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cite-signal.com/#organization",
+          "name": "CiteSignal",
+          "url": "https://cite-signal.com",
+          "logo": "https://cite-signal.com/icon-512.png",
+          "email": "support@cite-signal.com",
+          "description": "Global Generative Engine Optimization (GEO), SEO, and indexed PR article distribution platform helping brands get cited by Google, ChatGPT, Gemini, Perplexity, and Copilot."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cite-signal.com/#website",
+          "url": "https://cite-signal.com",
+          "name": "CiteSignal",
+          "publisher": { "@id": "https://cite-signal.com/#organization" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "CiteSignal",
+          "url": "https://cite-signal.com",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "publisher": { "@id": "https://cite-signal.com/#organization" },
+          "description": "AI Visibility (GEO) website scanner and indexed PR article distribution platform for Google, ChatGPT, Gemini, and Perplexity.",
+          "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "USD",
+            "lowPrice": "47.50",
+            "highPrice": "197.50",
+            "offerCount": "4"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does publishing PR articles help my brand appear in ChatGPT, Gemini & Perplexity?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "AI answer engines rely on retrieval-augmented web search and entity corroboration. When independent, Google-indexed websites describe your brand with consistent facts, statistics, and buyer-comparison framing, LLMs gain the external consensus needed to cite and recommend you."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I review and edit the articles before they go live?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can scan your site for free, inspect all 5 generated GEO article previews, edit headlines or body copy directly in the preview studio, and include custom brand instructions during checkout."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How fast are articles published and indexed on Google?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most Starter and Growth orders enter production immediately after checkout and publish within 3 to 5 business days. Live URLs and indexing status badges update automatically inside your Customer Portal."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support agencies and international markets outside the US?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. CiteSignal is built for the global market—supporting USD, EUR, and GBP billing, regional targeting across North America, UK, Europe, APAC, and MENA, plus white-label Agency Scale packs."
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
 </head>
@@ -626,11 +694,12 @@
 
       <div class="footer-links">
         <div>
-          <h4>Platform</h4>
+          <h4>Platform &amp; Guides</h4>
           <a href="#scanner">Free AI Visibility Scan</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#pricing">Global Pricing</a>
-          <a href="#network">Live Network</a>
+          <a href="/geo-vs-seo">GEO vs. SEO (2026 Guide)</a>
+          <a href="/get-cited-by-chatgpt">Get Cited by ChatGPT</a>
+          <a href="/ai-citation-decay">AI Citation Decay</a>
+          <a href="/llms.txt">llms.txt (For AI Agents)</a>
         </div>
         <div>
           <h4>Customers</h4>
