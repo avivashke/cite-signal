@@ -32,9 +32,8 @@ CREATE TABLE IF NOT EXISTS orders (
   currency TEXT NOT NULL DEFAULT 'USD',
   amount_cents INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending', -- 'pending' | 'paid' | 'in_production' | 'published' | 'canceled' | 'refunded'
-  stripe_session_id TEXT,
-  stripe_payment_intent TEXT,
-  stripe_subscription_id TEXT,
+  paddle_transaction_id TEXT,
+  paddle_subscription_id TEXT,
   notes TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -42,7 +41,7 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(customer_email);
-CREATE INDEX IF NOT EXISTS idx_orders_stripe_session ON orders(stripe_session_id);
+CREATE INDEX IF NOT EXISTS idx_orders_paddle_txn ON orders(paddle_transaction_id);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 
 CREATE TABLE IF NOT EXISTS order_articles (

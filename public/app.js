@@ -7,7 +7,10 @@
       GBP: { symbol: '£', multiplier: 0.79, label: 'GBP (£)' },
     },
     plans: [],
-    stripeConfigured: false,
+    paddleConfigured: false,
+    paddleEnv: 'sandbox',
+    paddleClientToken: null,
+    paddleInitialized: false,
     currentScan: null,
     activeArticleIndex: 0,
     selectedPlanId: 'growth-10',
@@ -15,6 +18,21 @@
     activityPage: 1,
     activityTotalPages: 1,
   };
+
+  function initPaddleIfReady() {
+    if (state.paddleInitialized || !state.paddleClientToken || !window.Paddle) return;
+    try {
+      if (state.paddleEnv === 'sandbox') {
+        window.Paddle.Environment.set('sandbox');
+      }
+      window.Paddle.Initialize({
+        token: state.paddleClientToken,
+      });
+      state.paddleInitialized = true;
+    } catch {
+      // Fallback to hosted checkout URL if Paddle.js fails to initialize
+    }
+  }
 
   const HISTORY_KEY = 'citesignal_scan_history_v1';
 
@@ -119,7 +137,10 @@
     const data = await res.json();
     state.plans = data.plans || [];
     state.currencies = data.currencies || state.currencies;
-    state.stripeConfigured = Boolean(data.stripeConfigured);
+    state.paddleConfigured = Boolean(data.paddleConfigured);
+    state.paddleEnv = data.paddleEnv || 'sandbox';
+    state.paddleClientToken = data.paddleClientToken || null;
+    initPaddleIfReady();
     renderPricing();
   }
 
@@ -381,9 +402,9 @@
       </div>
     `;
 
-    $('checkout-stripe-note').textContent = state.stripeConfigured
-      ? 'Encrypted payment via Stripe Checkout. Instant receipt & Order Portal tracking.'
-      : 'Sandbox Mode active (connect STRIPE_SECRET_KEY in Cloudflare to switch to live Stripe billing).';
+    $('checkout-paddle-note').textContent = state.paddleConfigured
+      ? `Encrypted global checkout & VAT invoice via Paddle (${state.paddleEnv === 'production' ? 'Live' : 'Sandbox'}).`
+      : 'Demo Mode active (connect PADDLE_API_KEY in Cloudflare to switch to Paddle Billing).';
 
     $('checkout-modal').classList.remove('hidden');
   }
@@ -397,13 +418,14 @@
     submitBtn.textContent = 'Creating order…';
 
     try {
+      const customerEmail = $('checkout-email').value.trim();
       const payload = {
         planId: state.selectedPlanId,
         currency: state.currency,
         domain: $('checkout-domain').value.trim(),
         targetRegion: $('checkout-region').value,
         customerName: $('checkout-name').value.trim(),
-        customerEmail: $('checkout-email').value.trim(),
+        customerEmail,
         notes: $('checkout-notes').value.trim(),
         scanId: state.currentScan?.id || undefined,
         brandName: state.currentScan?.brandName || undefined,
@@ -420,9 +442,31 @@
         throw new Error(data.error || 'Unable to start checkout.');
       }
 
+      if (data.mode === 'paddle' && data.transactionId) {
+        initPaddleIfReady();
+        if (state.paddleInitialized && window.Paddle) {
+          $('checkout-modal').classList.add('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Proceed to Payment';
+          window.Paddle.Checkout.open({
+            transactionId: data.transactionId,
+            customer: { email: customerEmail },
+            settings: {
+              displayMode: 'overlay',
+              theme: 'light',
+              successUrl: data.successUrl,
+            },
+          });
+          return;
+        }
+      }
+
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
+        return;
       }
+
+      throw new Error('Checkout URL was not returned. Check your Paddle Default Payment Link setting.');
     } catch (err) {
       errEl.textContent = err.message || 'Checkout failed.';
       errEl.classList.remove('hidden');

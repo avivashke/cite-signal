@@ -8,16 +8,34 @@ import {
   getPlanById,
 } from '../services/catalog';
 import { normalizeDomainInput, scanWebsite } from '../services/scanner';
-import { createStripeCheckoutSession, verifyStripeWebhookSignature } from '../services/stripe';
+import { createPaddleTransaction, verifyPaddleWebhookSignature } from '../services/paddle';
 
 export const checkoutRoutes = new Hono<{ Bindings: Env }>();
 
+function getCatalogPriceId(env: Env, planId: string): string | undefined {
+  switch (planId) {
+    case 'starter-5':
+      return env.PADDLE_PRICE_STARTER_5;
+    case 'growth-10':
+      return env.PADDLE_PRICE_GROWTH_10;
+    case 'scale-25':
+      return env.PADDLE_PRICE_SCALE_25;
+    case 'citation-guard-monthly':
+      return env.PADDLE_PRICE_CITATION_GUARD;
+    default:
+      return undefined;
+  }
+}
+
 checkoutRoutes.get('/plans', (c) => {
+  const paddleEnv = c.env.PADDLE_ENV === 'production' ? 'production' : 'sandbox';
   return c.json({
     plans: PRICING_PLANS,
     currencies: CURRENCY_RATES,
     regions: GLOBAL_REGIONS,
-    stripeConfigured: Boolean(c.env.STRIPE_SECRET_KEY),
+    paddleConfigured: Boolean(c.env.PADDLE_API_KEY),
+    paddleEnv,
+    paddleClientToken: c.env.PADDLE_CLIENT_TOKEN || null,
   });
 });
 
@@ -75,7 +93,6 @@ checkoutRoutes.post('/checkout', async (c) => {
       previews = quickScan.previews;
     }
 
-    // Apply any user edits from the Article Preview Studio
     if (Array.isArray(body.customPreviews) && body.customPreviews.length > 0) {
       previews = previews.map((item, idx) => {
         const override = body.customPreviews?.[idx];
@@ -115,7 +132,6 @@ checkoutRoutes.post('/checkout', async (c) => {
       )
       .run();
 
-    // Seed the order's articles in D1 (cycling templates if pack has > 5 articles)
     const statements: D1PreparedStatement[] = [];
     for (let i = 0; i < plan.articleCount; i++) {
       const tpl = previews[i % previews.length];
@@ -143,11 +159,14 @@ checkoutRoutes.post('/checkout', async (c) => {
     }
     await c.env.DB.batch(statements);
 
-    // Live Stripe Checkout if STRIPE_SECRET_KEY is configured
-    if (c.env.STRIPE_SECRET_KEY) {
-      const session = await createStripeCheckoutSession({
-        stripeSecretKey: c.env.STRIPE_SECRET_KEY,
+    // Live / Sandbox Paddle Billing Transaction if PADDLE_API_KEY is configured
+    if (c.env.PADDLE_API_KEY) {
+      const paddleEnv = c.env.PADDLE_ENV === 'production' ? 'production' : 'sandbox';
+      const txn = await createPaddleTransaction({
+        apiKey: c.env.PADDLE_API_KEY,
+        env: paddleEnv,
         orderId,
+        planId: plan.id,
         planName: plan.name,
         planDescription: `${plan.articleCount} GEO-optimized indexed PR articles for ${domain} (${targetRegion})`,
         billingMode: plan.billingMode,
@@ -156,24 +175,27 @@ checkoutRoutes.post('/checkout', async (c) => {
         customerEmail: email,
         domain,
         articleCount: plan.articleCount,
-        successUrl: `${origin}/?checkout=success&order=${orderId}`,
-        cancelUrl: `${origin}/?checkout=canceled&order=${orderId}`,
+        catalogPriceId: getCatalogPriceId(c.env, plan.id),
       });
 
-      await c.env.DB.prepare('UPDATE orders SET stripe_session_id = ?, updated_at = datetime(\'now\') WHERE id = ?')
-        .bind(session.id, orderId)
+      await c.env.DB.prepare(
+        "UPDATE orders SET paddle_transaction_id = ?, updated_at = datetime('now') WHERE id = ?"
+      )
+        .bind(txn.transactionId, orderId)
         .run();
 
       return c.json({
-        mode: 'stripe',
+        mode: 'paddle',
         orderId,
-        checkoutUrl: session.url,
+        transactionId: txn.transactionId,
+        checkoutUrl: txn.checkoutUrl,
+        successUrl: `${origin}/?checkout=success&order=${orderId}`,
       });
     }
 
-    // Sandbox / Demo mode when Stripe key is not yet set in Cloudflare Secrets
+    // Demo Mode when Paddle keys are not yet attached in Cloudflare Secrets
     await c.env.DB.prepare(
-      `UPDATE orders SET status = 'in_production', stripe_session_id = ?, updated_at = datetime('now') WHERE id = ?`
+      `UPDATE orders SET status = 'in_production', paddle_transaction_id = ?, updated_at = datetime('now') WHERE id = ?`
     )
       .bind(`demo_${orderId}`, orderId)
       .run();
@@ -203,27 +225,28 @@ checkoutRoutes.post('/checkout', async (c) => {
   }
 });
 
-checkoutRoutes.post('/webhooks/stripe', async (c) => {
-  const secret = c.env.STRIPE_WEBHOOK_SECRET;
-  const sigHeader = c.req.header('stripe-signature') || '';
+checkoutRoutes.post('/webhooks/paddle', async (c) => {
+  const secret = c.env.PADDLE_WEBHOOK_SECRET;
+  const sigHeader = c.req.header('paddle-signature') || '';
   const rawBody = await c.req.text();
 
   if (secret) {
-    const valid = await verifyStripeWebhookSignature(rawBody, sigHeader, secret);
+    const valid = await verifyPaddleWebhookSignature(rawBody, sigHeader, secret);
     if (!valid) {
-      return c.json({ error: 'Invalid Stripe webhook signature.' }, 400);
+      return c.json({ error: 'Invalid Paddle webhook signature.' }, 400);
     }
   }
 
   let event: {
-    type: string;
-    data: {
-      object: {
-        id?: string;
-        client_reference_id?: string;
-        payment_intent?: string;
-        subscription?: string;
-        metadata?: { order_id?: string; domain?: string; article_count?: string };
+    event_type?: string;
+    data?: {
+      id?: string;
+      subscription_id?: string | null;
+      customer_id?: string | null;
+      custom_data?: {
+        order_id?: string;
+        domain?: string;
+        article_count?: string;
       };
     };
   };
@@ -234,19 +257,24 @@ checkoutRoutes.post('/webhooks/stripe', async (c) => {
     return c.json({ error: 'Invalid JSON payload.' }, 400);
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const obj = event.data.object;
-    const orderId = obj.metadata?.order_id || obj.client_reference_id;
+  const eventType = event.event_type || '';
+  const data = event.data || {};
+
+  if (eventType === 'transaction.completed' || eventType === 'transaction.paid') {
+    const orderId = data.custom_data?.order_id;
+    const txnId = data.id || null;
+    const subId = data.subscription_id || null;
+
     if (orderId) {
       await c.env.DB.prepare(
         `UPDATE orders
          SET status = 'in_production',
-             stripe_payment_intent = COALESCE(?, stripe_payment_intent),
-             stripe_subscription_id = COALESCE(?, stripe_subscription_id),
+             paddle_transaction_id = COALESCE(?, paddle_transaction_id),
+             paddle_subscription_id = COALESCE(?, paddle_subscription_id),
              updated_at = datetime('now')
          WHERE id = ?`
       )
-        .bind(obj.payment_intent || null, obj.subscription || null, orderId)
+        .bind(txnId, subId, orderId)
         .run();
 
       await c.env.DB.prepare(
@@ -271,11 +299,11 @@ checkoutRoutes.post('/webhooks/stripe', async (c) => {
           .run();
       }
     }
-  } else if (event.type === 'customer.subscription.deleted') {
-    const subId = event.data.object.id;
+  } else if (eventType === 'subscription.canceled') {
+    const subId = data.id;
     if (subId) {
       await c.env.DB.prepare(
-        `UPDATE orders SET status = 'canceled', updated_at = datetime('now') WHERE stripe_subscription_id = ?`
+        `UPDATE orders SET status = 'canceled', updated_at = datetime('now') WHERE paddle_subscription_id = ?`
       )
         .bind(subId)
         .run();

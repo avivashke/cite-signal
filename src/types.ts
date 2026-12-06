@@ -4,8 +4,14 @@ export interface Env {
   APP_NAME: string;
   APP_URL: string;
   DEFAULT_CURRENCY: string;
-  STRIPE_SECRET_KEY?: string;
-  STRIPE_WEBHOOK_SECRET?: string;
+  PADDLE_ENV?: 'sandbox' | 'production';
+  PADDLE_CLIENT_TOKEN?: string;
+  PADDLE_API_KEY?: string;
+  PADDLE_WEBHOOK_SECRET?: string;
+  PADDLE_PRICE_STARTER_5?: string;
+  PADDLE_PRICE_GROWTH_10?: string;
+  PADDLE_PRICE_SCALE_25?: string;
+  PADDLE_PRICE_CITATION_GUARD?: string;
   ADMIN_SECRET?: string;
 }
 
