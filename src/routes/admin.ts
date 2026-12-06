@@ -2,23 +2,29 @@ import { Hono } from 'hono';
 import type { Env } from '../types';
 import { generateFullArticleWithAi } from '../services/ai';
 import { buildAndSendDailyDigest } from '../services/email';
+import { getSessionUser } from '../services/auth';
 
 export const adminRoutes = new Hono<{ Bindings: Env }>();
 
 adminRoutes.use('*', async (c, next) => {
+  const sessionUser = await getSessionUser(c);
+  if (sessionUser && sessionUser.role === 'admin') {
+    await next();
+    return;
+  }
+
   const secret = c.env.ADMIN_SECRET;
-  if (!secret) {
-    return c.json({ error: 'ADMIN_SECRET is not configured on this Worker.' }, 503);
-  }
   const provided = c.req.header('x-admin-secret');
-  if (!provided || provided !== secret) {
-    return c.json({ error: 'Unauthorized' }, 401);
+  if (secret && provided && provided === secret) {
+    await next();
+    return;
   }
-  await next();
+
+  return c.json({ error: 'Unauthorized. Please sign in with your Admin account.' }, 401);
 });
 
 adminRoutes.get('/overview', async (c) => {
-  const [orders, events24h, events7d, contacts, recentScans] = await Promise.all([
+  const [orders, events24h, events7d, contacts, recentScans, users] = await Promise.all([
     c.env.DB.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 50').all(),
     c.env.DB.prepare(
       `SELECT event_type, COUNT(*) as cnt FROM analytics_events
@@ -31,6 +37,9 @@ adminRoutes.get('/overview', async (c) => {
     c.env.DB.prepare('SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 30').all(),
     c.env.DB.prepare(
       'SELECT id, domain, brand_name, industry, region, geo_score, created_at FROM scans ORDER BY created_at DESC LIMIT 20'
+    ).all(),
+    c.env.DB.prepare(
+      'SELECT id, email, name, role, created_at FROM users ORDER BY created_at DESC LIMIT 50'
     ).all(),
   ]);
 
@@ -46,6 +55,7 @@ adminRoutes.get('/overview', async (c) => {
     analytics7d: toMap(events7d.results || []),
     contacts: contacts.results || [],
     recentScans: recentScans.results || [],
+    users: users.results || [],
     config: {
       hasGemini: Boolean(c.env.GEMINI_API_KEY),
       hasResend: Boolean(c.env.RESEND_API_KEY),

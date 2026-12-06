@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Customer Portal — CiteSignal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .portal-wrap { padding: 44px 0 88px; }
+    .auth-card { max-width: 440px; margin: 48px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: var(--radius-sm); background: var(--surface-muted); margin-bottom: 20px; }
+    .auth-tab { border: none; background: transparent; padding: 9px; border-radius: 6px; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; color: var(--ink-secondary); cursor: pointer; }
+    .auth-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
+    .portal-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    .portal-top h1 { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+    .portal-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 22px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <img src="/icon-192.png" alt="CiteSignal" width="32" height="32" class="brand-icon-img" />
+        <span class="brand-name">CiteSignal</span>
+        <span class="brand-tag">Portal</span>
+      </a>
+      <div class="header-actions">
+        <a href="/" class="btn btn-ghost btn-sm">← Back to site</a>
+        <a href="/admin" id="portal-admin-link" class="btn btn-secondary btn-sm hidden">Admin Panel →</a>
+        <button type="button" id="portal-logout-btn" class="btn btn-ghost btn-sm hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <div class="container">
+      <!-- Auth View -->
+      <section id="auth-view" class="auth-card hidden">
+        <p class="eyebrow">Customer Account</p>
+        <h1 style="font-family:var(--font-serif);font-size:30px;font-weight:500;margin-bottom:6px">Welcome to CiteSignal</h1>
+        <p class="meta-text" style="margin-bottom:18px">Track your PR campaigns, live published URLs, and AI citation progress.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <form id="login-form" class="modal-form">
+          <div class="form-field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="you@company.com" autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <form id="register-form" class="modal-form hidden">
+          <div class="form-field">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" required placeholder="Alex Morgan" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="reg-email">Work email (use the same email you order with)</label>
+            <input type="email" id="reg-email" required placeholder="alex@company.com" autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Password (min 8 characters)</label>
+            <input type="password" id="reg-password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password" />
+          </div>
+          <div id="reg-error" class="alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary">Create Free Account</button>
+        </form>
+      </section>
+
+      <!-- Authenticated Portal Dashboard -->
+      <section id="portal-view" class="hidden">
+        <div class="portal-top">
+          <div>
+            <p class="eyebrow" id="portal-role-label">Customer Account</p>
+            <h1 id="portal-welcome">Welcome back</h1>
+            <p class="meta-text" id="portal-email-sub" style="margin:4px 0 0"></p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="/#scanner" class="btn btn-primary btn-sm">+ Scan New Website</a>
+            <a href="/#pricing" class="btn btn-ghost btn-sm">Order New Pack</a>
+          </div>
+        </div>
+
+        <div class="portal-section">
+          <h2 style="font-size:19px;margin-bottom:14px">Your Orders &amp; Live AI Citations</h2>
+          <div id="portal-orders-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      document.querySelectorAll('[data-auth-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[data-auth-tab]').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const mode = tab.getAttribute('data-auth-tab');
+          $('login-form').classList.toggle('hidden', mode !== 'login');
+          $('register-form').classList.toggle('hidden', mode !== 'register');
+        });
+      });
+
+      async function loadPortal() {
+        const res = await fetch('/api/portal/dashboard');
+        if (!res.ok) {
+          $('auth-view').classList.remove('hidden');
+          $('portal-view').classList.add('hidden');
+          $('portal-logout-btn').classList.add('hidden');
+          $('portal-admin-link').classList.add('hidden');
+          return;
+        }
+        const data = await res.json();
+        const user = data.user;
+        $('auth-view').classList.add('hidden');
+        $('portal-view').classList.remove('hidden');
+        $('portal-logout-btn').classList.remove('hidden');
+
+        $('portal-welcome').textContent = `Welcome, ${user.name}`;
+        $('portal-email-sub').textContent = user.email;
+        $('portal-role-label').textContent = user.role === 'admin' ? 'Administrator Account' : 'Customer Account';
+        $('portal-admin-link').classList.toggle('hidden', user.role !== 'admin');
+
+        const orders = data.orders || [];
+        const listEl = $('portal-orders-list');
+        if (orders.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <p>You haven't placed an order under <strong>${esc(user.email)}</strong> yet.</p>
+              <a href="/#scanner" class="btn btn-primary btn-sm" style="margin-top:8px">Scan a Website &amp; Preview 5 Articles Free</a>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = orders
+          .map(
+            (o) => `
+              <div class="order-card">
+                <div class="order-card-head">
+                  <div>
+                    <strong>${esc(o.brand_name)} (${esc(o.domain)})</strong>
+                    <div class="meta-text">
+                      Order <code>${esc(o.id)}</code> · ${o.article_count} articles · ${esc(o.target_region)} ·
+                      ${(Number(o.amount_cents || 0) / 100).toFixed(2)} ${esc(o.currency)}
+                    </div>
+                  </div>
+                  <span class="pill-tag">${esc(String(o.status).replace('_', ' ').toUpperCase())}</span>
+                </div>
+                ${(o.articles || [])
+                  .map(
+                    (a) => `
+                      <div class="order-article-row">
+                        <div class="order-article-title">${a.position}. ${esc(a.title)}</div>
+                        <div class="meta-text" style="margin-bottom:8px">
+                          ${esc(a.format_type)} · Status: <strong>${esc(a.status)}</strong>
+                          ${a.published_url ? ` · <a href="${esc(a.published_url)}" target="_blank" rel="noopener">View live article ↗</a>` : ''}
+                        </div>
+                        <div class="engine-checks">
+                          <span class="engine-pill ${a.indexed_google ? 'verified' : ''}">Google ${a.indexed_google ? '✓' : 'Pending'}</span>
+                          <span class="engine-pill ${a.cited_chatgpt ? 'verified' : ''}">ChatGPT ${a.cited_chatgpt ? '✓' : 'Pending'}</span>
+                          <span class="engine-pill ${a.cited_gemini ? 'verified' : ''}">Gemini ${a.cited_gemini ? '✓' : 'Pending'}</span>
+                          <span class="engine-pill ${a.cited_perplexity ? 'verified' : ''}">Perplexity ${a.cited_perplexity ? '✓' : 'Pending'}</span>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('login-error').classList.add('hidden');
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: $('login-email').value.trim(),
+            password: $('login-password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          $('login-error').textContent = data.error || 'Sign in failed.';
+          $('login-error').classList.remove('hidden');
+          return;
+        }
+        loadPortal();
+      });
+
+      $('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('reg-error').classList.add('hidden');
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: $('reg-name').value.trim(),
+            email: $('reg-email').value.trim(),
+            password: $('reg-password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          $('reg-error').textContent = data.error || 'Registration failed.';
+          $('reg-error').classList.remove('hidden');
+          return;
+        }
+        loadPortal();
+      });
+
+      $('portal-logout-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.reload();
+      });
+
+      loadPortal();
+    })();
+  </script>
+</body>
+</html>

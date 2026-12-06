@@ -6,6 +6,7 @@ import { checkoutRoutes } from './routes/checkout';
 import { activityRoutes } from './routes/activity';
 import { adminRoutes } from './routes/admin';
 import { analyticsRoutes } from './routes/analytics';
+import { authRoutes } from './routes/auth';
 import { buildAndSendDailyDigest } from './services/email';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -20,6 +21,7 @@ app.get('/api/health', (c) => {
   });
 });
 
+app.route('/api', authRoutes);
 app.route('/api', scanRoutes);
 app.route('/api', checkoutRoutes);
 app.route('/api', activityRoutes);
@@ -33,7 +35,8 @@ app.all('*', async (c) => {
       url.pathname === '/terms' ||
       url.pathname === '/privacy' ||
       url.pathname === '/refunds' ||
-      url.pathname === '/admin'
+      url.pathname === '/admin' ||
+      url.pathname === '/portal'
     ) {
       url.pathname = `${url.pathname}.html`;
       return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));
