@@ -8,35 +8,98 @@ import {
   getPlanById,
 } from '../services/catalog';
 import { normalizeDomainInput, scanWebsite } from '../services/scanner';
-import { createPaddleTransaction, verifyPaddleWebhookSignature } from '../services/paddle';
+import { capturePayPalOrder, createPayPalOrder } from '../services/paypal';
 import { sendEmail } from '../services/email';
 
 export const checkoutRoutes = new Hono<{ Bindings: Env }>();
 
-function getCatalogPriceId(env: Env, planId: string): string | undefined {
-  switch (planId) {
-    case 'starter-5':
-      return env.PADDLE_PRICE_STARTER_5;
-    case 'growth-10':
-      return env.PADDLE_PRICE_GROWTH_10;
-    case 'scale-25':
-      return env.PADDLE_PRICE_SCALE_25;
-    case 'citation-guard-monthly':
-      return env.PADDLE_PRICE_CITATION_GUARD;
-    default:
-      return undefined;
-  }
+async function markOrderPaidAndNotify(env: Env, orderId: string, captureId: string | null) {
+  await env.DB.prepare(
+    `UPDATE orders
+     SET status = 'in_production',
+         paypal_capture_id = COALESCE(?, paypal_capture_id),
+         updated_at = datetime('now')
+     WHERE id = ?`
+  )
+    .bind(captureId, orderId)
+    .run();
+
+  await env.DB.prepare(
+    `UPDATE order_articles SET status = 'writing', updated_at = datetime('now') WHERE order_id = ?`
+  )
+    .bind(orderId)
+    .run();
+
+  const orderRow = await env.DB.prepare(
+    'SELECT id, customer_email, domain, brand_name, plan_id, target_region, article_count, amount_cents, currency FROM orders WHERE id = ?'
+  )
+    .bind(orderId)
+    .first<{
+      id: string;
+      customer_email: string;
+      domain: string;
+      brand_name: string;
+      plan_id: string;
+      target_region: string;
+      article_count: number;
+      amount_cents: number;
+      currency: string;
+    }>();
+
+  if (!orderRow) return;
+
+  const actId = `act_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
+  await env.DB.prepare(
+    `INSERT INTO activity_feed (id, domain, industry, country_code, location_label, event_type, article_count)
+     VALUES (?, ?, 'Verified Client', 'GL', ?, 'order', ?)`
+  )
+    .bind(actId, orderRow.domain, orderRow.target_region, orderRow.article_count)
+    .run();
+
+  const amountText = `${(orderRow.amount_cents / 100).toFixed(2)} ${orderRow.currency}`;
+  const ownerEmail = env.OWNER_EMAIL || 'avivashke95@gmail.com';
+  const appUrl = env.APP_URL || 'https://cite-signal.com';
+
+  await Promise.all([
+    sendEmail(env, {
+      to: ownerEmail,
+      subject: `[CiteSignal PAID ORDER] ${orderRow.domain} — ${amountText} (${orderRow.article_count} articles)`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
+          <h2>New Paid Order on CiteSignal (PayPal)!</h2>
+          <p><strong>Order ID:</strong> ${orderRow.id}</p>
+          <p><strong>Customer:</strong> ${orderRow.customer_email}</p>
+          <p><strong>Domain:</strong> ${orderRow.domain} (${orderRow.target_region})</p>
+          <p><strong>Plan:</strong> ${orderRow.plan_id} (${orderRow.article_count} articles)</p>
+          <p><strong>Amount Paid:</strong> ${amountText}</p>
+          <p><a href="${appUrl}/admin">Open Admin Dashboard to fulfill &amp; publish →</a></p>
+        </div>
+      `,
+    }),
+    sendEmail(env, {
+      to: orderRow.customer_email,
+      subject: `Order Confirmed — Your ${orderRow.article_count} GEO PR Articles for ${orderRow.domain}`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
+          <h2>Thank you for ordering with CiteSignal!</h2>
+          <p>We received your payment (${amountText}) for <strong>${orderRow.domain}</strong>. Your ${orderRow.article_count} GEO-optimized PR articles are now in production.</p>
+          <p><strong>Order ID:</strong> ${orderRow.id}</p>
+          <p>Track publication status and live indexed links anytime in your Customer Portal:</p>
+          <p><a href="${appUrl}/?checkout=success&order=${orderRow.id}">Track Your Order →</a></p>
+        </div>
+      `,
+    }),
+  ]);
 }
 
 checkoutRoutes.get('/plans', (c) => {
-  const paddleEnv = c.env.PADDLE_ENV === 'production' ? 'production' : 'sandbox';
+  const paypalEnv = c.env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox';
   return c.json({
     plans: PRICING_PLANS,
     currencies: CURRENCY_RATES,
     regions: GLOBAL_REGIONS,
-    paddleConfigured: Boolean(c.env.PADDLE_API_KEY),
-    paddleEnv,
-    paddleClientToken: c.env.PADDLE_CLIENT_TOKEN || null,
+    paypalConfigured: Boolean(c.env.PAYPAL_CLIENT_ID && c.env.PAYPAL_CLIENT_SECRET),
+    paypalEnv,
   });
 });
 
@@ -71,7 +134,6 @@ checkoutRoutes.post('/checkout', async (c) => {
     const targetRegion = body.targetRegion || 'Global';
     const amountCents = convertUsdCents(plan.totalUsdCents, currency);
 
-    // Load previews from scanId if available, otherwise generate fresh previews
     let previews: ArticlePreview[] = [];
     let brandName = (body.brandName || '').trim();
     let industry = 'Business & Professional Services';
@@ -113,8 +175,8 @@ checkoutRoutes.post('/checkout', async (c) => {
       `INSERT INTO orders (
         id, scan_id, customer_email, customer_name, domain, brand_name,
         plan_id, billing_mode, article_count, target_region, currency,
-        amount_cents, status, notes
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
+        amount_cents, status, payment_provider, notes
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'paypal', ?)`
     )
       .bind(
         orderId,
@@ -160,43 +222,40 @@ checkoutRoutes.post('/checkout', async (c) => {
     }
     await c.env.DB.batch(statements);
 
-    // Live / Sandbox Paddle Billing Transaction if PADDLE_API_KEY is configured
-    if (c.env.PADDLE_API_KEY) {
-      const paddleEnv = c.env.PADDLE_ENV === 'production' ? 'production' : 'sandbox';
-      const txn = await createPaddleTransaction({
-        apiKey: c.env.PADDLE_API_KEY,
-        env: paddleEnv,
+    // Real PayPal Checkout (Cards + PayPal) when credentials are configured
+    if (c.env.PAYPAL_CLIENT_ID && c.env.PAYPAL_CLIENT_SECRET) {
+      const paypalEnv = c.env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox';
+      const pp = await createPayPalOrder({
+        clientId: c.env.PAYPAL_CLIENT_ID,
+        clientSecret: c.env.PAYPAL_CLIENT_SECRET,
+        env: paypalEnv,
         orderId,
-        planId: plan.id,
         planName: plan.name,
-        planDescription: `${plan.articleCount} GEO-optimized indexed PR articles for ${domain} (${targetRegion})`,
-        billingMode: plan.billingMode,
-        amountCents,
-        currency,
-        customerEmail: email,
         domain,
         articleCount: plan.articleCount,
-        catalogPriceId: getCatalogPriceId(c.env, plan.id),
+        amountCents,
+        currency,
+        returnUrl: `${origin}/api/paypal/return?order=${orderId}`,
+        cancelUrl: `${origin}/?checkout=canceled&order=${orderId}`,
       });
 
       await c.env.DB.prepare(
-        "UPDATE orders SET paddle_transaction_id = ?, updated_at = datetime('now') WHERE id = ?"
+        "UPDATE orders SET paypal_order_id = ?, updated_at = datetime('now') WHERE id = ?"
       )
-        .bind(txn.transactionId, orderId)
+        .bind(pp.paypalOrderId, orderId)
         .run();
 
       return c.json({
-        mode: 'paddle',
+        mode: 'paypal',
         orderId,
-        transactionId: txn.transactionId,
-        checkoutUrl: txn.checkoutUrl,
-        successUrl: `${origin}/?checkout=success&order=${orderId}`,
+        paypalOrderId: pp.paypalOrderId,
+        checkoutUrl: pp.approveUrl,
       });
     }
 
-    // Demo Mode when Paddle keys are not yet attached in Cloudflare Secrets
+    // Demo Mode before PayPal keys are added
     await c.env.DB.prepare(
-      `UPDATE orders SET status = 'in_production', paddle_transaction_id = ?, updated_at = datetime('now') WHERE id = ?`
+      `UPDATE orders SET status = 'in_production', paypal_order_id = ?, updated_at = datetime('now') WHERE id = ?`
     )
       .bind(`demo_${orderId}`, orderId)
       .run();
@@ -226,137 +285,33 @@ checkoutRoutes.post('/checkout', async (c) => {
   }
 });
 
-checkoutRoutes.post('/webhooks/paddle', async (c) => {
-  const secret = c.env.PADDLE_WEBHOOK_SECRET;
-  const sigHeader = c.req.header('paddle-signature') || '';
-  const rawBody = await c.req.text();
+// PayPal return callback — captures payment server-side and redirects to Customer Order Portal
+checkoutRoutes.get('/paypal/return', async (c) => {
+  const orderId = c.req.query('order') || '';
+  const paypalOrderId = c.req.query('token') || '';
+  const origin = new URL(c.req.url).origin || c.env.APP_URL;
 
-  if (secret) {
-    const valid = await verifyPaddleWebhookSignature(rawBody, sigHeader, secret);
-    if (!valid) {
-      return c.json({ error: 'Invalid Paddle webhook signature.' }, 400);
-    }
+  if (!orderId || !paypalOrderId || !c.env.PAYPAL_CLIENT_ID || !c.env.PAYPAL_CLIENT_SECRET) {
+    return c.redirect(`${origin}/?checkout=error`);
   }
-
-  let event: {
-    event_type?: string;
-    data?: {
-      id?: string;
-      subscription_id?: string | null;
-      customer_id?: string | null;
-      custom_data?: {
-        order_id?: string;
-        domain?: string;
-        article_count?: string;
-      };
-    };
-  };
 
   try {
-    event = JSON.parse(rawBody);
+    const paypalEnv = c.env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox';
+    const captured = await capturePayPalOrder(
+      paypalOrderId,
+      c.env.PAYPAL_CLIENT_ID,
+      c.env.PAYPAL_CLIENT_SECRET,
+      paypalEnv
+    );
+
+    if (captured.status === 'COMPLETED') {
+      await markOrderPaidAndNotify(c.env, orderId, captured.captureId);
+      return c.redirect(`${origin}/?checkout=success&order=${encodeURIComponent(orderId)}`);
+    }
+    return c.redirect(`${origin}/?checkout=pending&order=${encodeURIComponent(orderId)}`);
   } catch {
-    return c.json({ error: 'Invalid JSON payload.' }, 400);
+    return c.redirect(`${origin}/?checkout=error&order=${encodeURIComponent(orderId)}`);
   }
-
-  const eventType = event.event_type || '';
-  const data = event.data || {};
-
-  if (eventType === 'transaction.completed' || eventType === 'transaction.paid') {
-    const orderId = data.custom_data?.order_id;
-    const txnId = data.id || null;
-    const subId = data.subscription_id || null;
-
-    if (orderId) {
-      await c.env.DB.prepare(
-        `UPDATE orders
-         SET status = 'in_production',
-             paddle_transaction_id = COALESCE(?, paddle_transaction_id),
-             paddle_subscription_id = COALESCE(?, paddle_subscription_id),
-             updated_at = datetime('now')
-         WHERE id = ?`
-      )
-        .bind(txnId, subId, orderId)
-        .run();
-
-      await c.env.DB.prepare(
-        `UPDATE order_articles SET status = 'writing', updated_at = datetime('now') WHERE order_id = ?`
-      )
-        .bind(orderId)
-        .run();
-
-      const orderRow = await c.env.DB.prepare(
-        'SELECT id, customer_email, domain, brand_name, plan_id, target_region, article_count, amount_cents, currency FROM orders WHERE id = ?'
-      )
-        .bind(orderId)
-        .first<{
-          id: string;
-          customer_email: string;
-          domain: string;
-          brand_name: string;
-          plan_id: string;
-          target_region: string;
-          article_count: number;
-          amount_cents: number;
-          currency: string;
-        }>();
-
-      if (orderRow) {
-        const actId = `act_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
-        await c.env.DB.prepare(
-          `INSERT INTO activity_feed (id, domain, industry, country_code, location_label, event_type, article_count)
-           VALUES (?, ?, 'Verified Client', 'GL', ?, 'order', ?)`
-        )
-          .bind(actId, orderRow.domain, orderRow.target_region, orderRow.article_count)
-          .run();
-
-        const amountText = `${(orderRow.amount_cents / 100).toFixed(2)} ${orderRow.currency}`;
-        const ownerEmail = c.env.OWNER_EMAIL || 'avivashke95@gmail.com';
-        const appUrl = c.env.APP_URL || 'https://cite-signal.com';
-
-        await Promise.all([
-          sendEmail(c.env, {
-            to: ownerEmail,
-            subject: `[CiteSignal PAID ORDER] ${orderRow.domain} — ${amountText} (${orderRow.article_count} articles)`,
-            html: `
-              <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
-                <h2>New Paid Order on CiteSignal!</h2>
-                <p><strong>Order ID:</strong> ${orderRow.id}</p>
-                <p><strong>Customer:</strong> ${orderRow.customer_email}</p>
-                <p><strong>Domain:</strong> ${orderRow.domain} (${orderRow.target_region})</p>
-                <p><strong>Plan:</strong> ${orderRow.plan_id} (${orderRow.article_count} articles)</p>
-                <p><strong>Amount Paid:</strong> ${amountText}</p>
-                <p><a href="${appUrl}/admin">Open Admin Dashboard to fulfill &amp; publish →</a></p>
-              </div>
-            `,
-          }),
-          sendEmail(c.env, {
-            to: orderRow.customer_email,
-            subject: `Order Confirmed — Your ${orderRow.article_count} GEO PR Articles for ${orderRow.domain}`,
-            html: `
-              <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
-                <h2>Thank you for ordering with CiteSignal!</h2>
-                <p>We have received your payment (${amountText}) for <strong>${orderRow.domain}</strong>. Your ${orderRow.article_count} GEO-optimized PR articles are now in production.</p>
-                <p><strong>Order ID:</strong> ${orderRow.id}</p>
-                <p>Track publication status and live indexed links anytime in your Customer Portal:</p>
-                <p><a href="${appUrl}/?checkout=success&order=${orderRow.id}">Track Your Order →</a></p>
-              </div>
-            `,
-          }),
-        ]);
-      }
-    }
-  } else if (eventType === 'subscription.canceled') {
-    const subId = data.id;
-    if (subId) {
-      await c.env.DB.prepare(
-        `UPDATE orders SET status = 'canceled', updated_at = datetime('now') WHERE paddle_subscription_id = ?`
-      )
-        .bind(subId)
-        .run();
-    }
-  }
-
-  return c.json({ received: true });
 });
 
 checkoutRoutes.get('/orders/:id', async (c) => {

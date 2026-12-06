@@ -7,10 +7,8 @@
       GBP: { symbol: '£', multiplier: 0.79, label: 'GBP (£)' },
     },
     plans: [],
-    paddleConfigured: false,
-    paddleEnv: 'sandbox',
-    paddleClientToken: null,
-    paddleInitialized: false,
+    paypalConfigured: false,
+    paypalEnv: 'live',
     currentScan: null,
     activeArticleIndex: 0,
     selectedPlanId: 'growth-10',
@@ -18,21 +16,6 @@
     activityPage: 1,
     activityTotalPages: 1,
   };
-
-  function initPaddleIfReady() {
-    if (state.paddleInitialized || !state.paddleClientToken || !window.Paddle) return;
-    try {
-      if (state.paddleEnv === 'sandbox') {
-        window.Paddle.Environment.set('sandbox');
-      }
-      window.Paddle.Initialize({
-        token: state.paddleClientToken,
-      });
-      state.paddleInitialized = true;
-    } catch {
-      // Fallback to hosted checkout URL if Paddle.js fails to initialize
-    }
-  }
 
   const HISTORY_KEY = 'citesignal_scan_history_v1';
 
@@ -137,10 +120,8 @@
     const data = await res.json();
     state.plans = data.plans || [];
     state.currencies = data.currencies || state.currencies;
-    state.paddleConfigured = Boolean(data.paddleConfigured);
-    state.paddleEnv = data.paddleEnv || 'sandbox';
-    state.paddleClientToken = data.paddleClientToken || null;
-    initPaddleIfReady();
+    state.paypalConfigured = Boolean(data.paypalConfigured);
+    state.paypalEnv = data.paypalEnv || 'live';
     renderPricing();
   }
 
@@ -402,9 +383,9 @@
       </div>
     `;
 
-    $('checkout-paddle-note').textContent = state.paddleConfigured
-      ? `Encrypted global checkout & VAT invoice via Paddle (${state.paddleEnv === 'production' ? 'Live' : 'Sandbox'}).`
-      : 'Demo Mode active (connect PADDLE_API_KEY in Cloudflare to switch to Paddle Billing).';
+    $('checkout-paddle-note').textContent = state.paypalConfigured
+      ? 'Pay securely with Credit/Debit Card or PayPal (no PayPal account required). Instant Order Portal tracking.'
+      : 'Demo Mode active (connect PAYPAL_CLIENT_ID & PAYPAL_CLIENT_SECRET in Cloudflare for live payments).';
 
     $('checkout-modal').classList.remove('hidden');
   }
@@ -415,7 +396,7 @@
     const submitBtn = $('checkout-submit-btn');
     errEl.classList.add('hidden');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Creating order…';
+    submitBtn.textContent = 'Redirecting to secure payment…';
 
     try {
       const customerEmail = $('checkout-email').value.trim();
@@ -442,31 +423,12 @@
         throw new Error(data.error || 'Unable to start checkout.');
       }
 
-      if (data.mode === 'paddle' && data.transactionId) {
-        initPaddleIfReady();
-        if (state.paddleInitialized && window.Paddle) {
-          $('checkout-modal').classList.add('hidden');
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Proceed to Payment';
-          window.Paddle.Checkout.open({
-            transactionId: data.transactionId,
-            customer: { email: customerEmail },
-            settings: {
-              displayMode: 'overlay',
-              theme: 'light',
-              successUrl: data.successUrl,
-            },
-          });
-          return;
-        }
-      }
-
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
         return;
       }
 
-      throw new Error('Checkout URL was not returned. Check your Paddle Default Payment Link setting.');
+      throw new Error('Payment link was not returned. Please try again.');
     } catch (err) {
       errEl.textContent = err.message || 'Checkout failed.';
       errEl.classList.remove('hidden');

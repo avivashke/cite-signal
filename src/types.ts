@@ -7,14 +7,9 @@ export interface Env {
   OWNER_EMAIL: string;
   WHATSAPP_NUMBER: string;
   EMAIL_FROM?: string;
-  PADDLE_ENV?: 'sandbox' | 'production';
-  PADDLE_CLIENT_TOKEN?: string;
-  PADDLE_API_KEY?: string;
-  PADDLE_WEBHOOK_SECRET?: string;
-  PADDLE_PRICE_STARTER_5?: string;
-  PADDLE_PRICE_GROWTH_10?: string;
-  PADDLE_PRICE_SCALE_25?: string;
-  PADDLE_PRICE_CITATION_GUARD?: string;
+  PAYPAL_ENV?: 'sandbox' | 'live';
+  PAYPAL_CLIENT_ID?: string;
+  PAYPAL_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   RESEND_API_KEY?: string;
   ADMIN_SECRET?: string;
