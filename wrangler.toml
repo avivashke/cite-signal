@@ -3,6 +3,11 @@ main = "src/index.ts"
 compatibility_date = "2025-01-29"
 compatibility_flags = ["nodejs_compat"]
 
+routes = [
+  { pattern = "cite-signal.com", custom_domain = true },
+  { pattern = "www.cite-signal.com", custom_domain = true }
+]
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
@@ -14,6 +19,6 @@ database_id = "02ae1c64-04d3-4f3b-88d0-c662e0e32af3"
 
 [vars]
 APP_NAME = "CiteSignal"
-APP_URL = "https://citesignal.avivashke95.workers.dev"
+APP_URL = "https://cite-signal.com"
 DEFAULT_CURRENCY = "USD"
 PADDLE_ENV = "sandbox"
