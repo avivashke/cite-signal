@@ -1,0 +1,23 @@
+# CiteSignal — Local Cloudflare Workers Secrets Example
+# Copy this file to `.dev.vars` for local `wrangler dev` development.
+# NEVER commit `.dev.vars` to version control.
+
+# Paddle Billing (optional — runs in Sandbox Demo Mode if omitted)
+PADDLE_API_KEY=""
+PADDLE_CLIENT_TOKEN=""
+PADDLE_WEBHOOK_SECRET=""
+
+# Optional Paddle Catalog Price IDs (dynamic inline pricing used if omitted)
+PADDLE_PRICE_STARTER_5=""
+PADDLE_PRICE_GROWTH_10=""
+PADDLE_PRICE_SCALE_25=""
+PADDLE_PRICE_CITATION_GUARD=""
+
+# AI Article Preview Generation (optional — falls back cleanly if omitted)
+GEMINI_API_KEY=""
+
+# Transactional & Daily Digest Email via Resend (optional)
+RESEND_API_KEY=""
+
+# Admin Fulfillment Portal authentication secret
+ADMIN_SECRET="change-me-in-production"

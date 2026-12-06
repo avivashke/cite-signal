@@ -1,41 +1,136 @@
-# CiteSignal — Global AI Visibility (GEO) & Indexed PR Platform
+# CiteSignal — Global AI Visibility (GEO) & Indexed PR Distribution Platform
 
-**CiteSignal** is a full-stack global Generative Engine Optimization (GEO) and indexed PR article distribution platform built natively for **Cloudflare Workers**, **Cloudflare D1 (SQLite)**, and **Paddle Billing** (Merchant of Record — supports sellers in Colombia, Israel, Europe, US, and 200+ countries with automatic global VAT/Sales Tax handling).
+[![Live Site](https://img.shields.io/badge/Live%20App-cite--signal.com-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://cite-signal.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Hono](https://img.shields.io/badge/Hono-4.6-E36002?style=flat-square&logo=hono&logoColor=white)](https://hono.dev/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/)
+[![Paddle Billing](https://img.shields.io/badge/Billing-Paddle%20MoR-3B82F6?style=flat-square)](https://www.paddle.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
-## Key Features
-- **Live Website & AI Crawler Scanner (`POST /api/scan`)**: Fetches live HTML, meta tags, JSON-LD structured data, and `robots.txt` rules for `GPTBot`, `PerplexityBot`, `ClaudeBot`, and `Google-Extended`. Computes a transparent 0–100 GEO Readiness Score.
-- **5-Article GEO Preview Studio**: Automatically drafts 5 tailored, editable PR & editorial formats (Entity Authority Profile, Buyer Comparison Guide, Data & Benchmark Brief, Answer-Engine FAQ Digest, and Regional Market Spotlight).
-- **Global Multi-Currency Billing (`USD`, `EUR`, `GBP`)**: Supports one-time PR packs (5, 10, 25 articles starting at $9.50/article) plus **Citation Guard** (recurring monthly subscription to prevent AI Citation Decay).
-- **Paddle Billing Overlay Checkout & Verified Webhooks (`POST /api/checkout`, `POST /api/webhooks/paddle`)**: Native Workers fetch integration + Paddle.js v2 Overlay Checkout + Web Crypto HMAC-SHA256 `Paddle-Signature` verification. Runs seamlessly in Sandbox Demo Mode before keys are attached.
-- **Cloudflare D1 Persistence**: Stores scans, orders, individual articles, indexing/citation statuses, and live global network activity.
-- **Customer Order Tracking Portal & Admin Fulfillment API**: Customers track live publication & Google/ChatGPT/Gemini/Perplexity citation status by Order ID or email.
+**Live Production Site:** [cite-signal.com](https://cite-signal.com)
 
-## Full Setup Guide (Cloudflare + D1 + Paddle)
+**CiteSignal** is a full-stack **Generative Engine Optimization (GEO)** and indexed PR article distribution SaaS platform engineered natively for **Cloudflare Workers**, **Cloudflare D1 (SQLite)**, **Hono**, and **Paddle Billing** (Merchant of Record with automated global VAT/sales tax compliance across 200+ markets).
 
-### 1. Cloudflare D1 & Workers
+---
+
+## Key Capabilities
+
+- **Live Website & AI Crawler Readiness Scanner (`POST /api/scan`)**
+  Fetches live HTML, metadata, OpenGraph tags, JSON-LD structured data, and `robots.txt` policies for `GPTBot`, `PerplexityBot`, `ClaudeBot`, and `Google-Extended`. Calculates a transparent **0–100 GEO Readiness Score** across four weighted dimensions (Entity Clarity, Structured Data, AI Crawler Access, and Third-Party Corroboration).
+- **5-Article AI GEO Preview Studio**
+  Automatically drafts 5 tailored editorial & PR formats per brand (*Entity Authority Profile*, *Buyer Comparison Guide*, *Data & Benchmark Brief*, *Answer-Engine FAQ Digest*, and *Regional Market Spotlight*) using a resilient **Gemini 2.5 Flash → Free Web LLM → Deterministic Template** fallback pipeline.
+- **Global Multi-Currency Billing (`USD`, `EUR`, `GBP`) via Paddle MoR**
+  Supports one-time PR distribution packs (5, 10, 25 articles) and recurring **Citation Guard** subscriptions via Paddle.js v2 Overlay Checkout, complete with Web Crypto **HMAC-SHA256 `Paddle-Signature`** verification (`timingSafeEqual`) and zero-key sandbox demo mode.
+- **Cloudflare D1 Relational Persistence & Live Network Feed**
+  Six indexed SQLite tables (`scans`, `orders`, `order_articles`, `activity_feed`, `analytics_events`, `contact_messages`) managed via versioned Wrangler D1 migrations.
+- **Customer Order Tracking Portal & Admin Fulfillment Console**
+  Customers track live publication and citation status across Google, ChatGPT, Gemini, and Perplexity; operators manage fulfillment, trigger AI draft regeneration, and receive automated daily digest emails via **Cloudflare Cron Triggers (`0 7 * * *`)** and **Resend**.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  User["Browser / PWA"] --> Edge["Cloudflare Worker (Hono API + Static Assets)"]
+  Edge --> Scanner["Live HTML / JSON-LD / robots.txt Scanner"]
+  Edge --> AI["AI Pipeline (Gemini 2.5 Flash -> Fallback)"]
+  Edge --> D1["Cloudflare D1 (SQLite)"]
+  Edge --> Paddle["Paddle Billing API & Verified Webhooks"]
+  Cron["Cloudflare Cron (Daily 07:00 UTC)"] --> Edge
+  Edge --> Resend["Resend Transactional & Digest Email"]
+```
+
+### Project Structure
+
+```text
+citesignal/
+├── migrations/
+│   ├── 0001_init.sql                    # Core scans, orders, articles & activity schema
+│   └── 0002_analytics_and_contact.sql   # Analytics events & contact submissions
+├── public/                              # Static PWA frontend, legal pages & admin UI
+├── src/
+│   ├── index.ts                         # Hono Worker entrypoint, asset routing & Cron handler
+│   ├── types.ts                         # Cloudflare Env bindings & domain TypeScript interfaces
+│   ├── routes/
+│   │   ├── scan.ts                      # POST /api/scan, GET /api/scans/:id
+│   │   ├── checkout.ts                  # Plans, Paddle checkout, verified webhooks & order lookup
+│   │   ├── admin.ts                     # Secret-guarded admin overview, fulfillment & digest trigger
+│   │   ├── activity.ts                  # Live network activity feed & aggregate stats
+│   │   └── analytics.ts                 # Public config, event tracking & contact intake
+│   └── services/
+│       ├── scanner.ts                   # Live HTML/JSON-LD/robots.txt parser & GEO scoring
+│       ├── ai.ts                        # Gemini 2.5 Flash + resilient fallback article generator
+│       ├── paddle.ts                    # Paddle REST transaction client & HMAC webhook verifier
+│       ├── catalog.ts                   # Pricing tiers & multi-currency conversion
+│       └── email.ts                     # Resend transactional notifications & daily digest builder
+├── wrangler.toml                        # Cloudflare Worker, D1 binding, custom domain & Cron config
+└── .github/workflows/                   # Automated CI verification & Cloudflare D1/Worker deploy
+```
+
+---
+
+## API Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Worker health check and service status |
+| `POST` | `/api/scan` | Run a live GEO crawl, score calculation, and 5-article preview generation |
+| `GET` | `/api/scans/:id` | Retrieve a persisted scan report from D1 |
+| `GET` | `/api/plans` | List available PR distribution packs and Citation Guard subscription pricing |
+| `POST` | `/api/checkout` | Create an order and initialize a Paddle Billing transaction |
+| `POST` | `/api/webhooks/paddle` | Receive and HMAC-verify Paddle payment and subscription webhooks |
+| `GET` | `/api/orders` & `/api/orders/:id` | Customer order & article publication/citation tracking lookup |
+| `GET` | `/api/activity` & `/api/stats` | Live global network activity feed and metrics |
+| `POST` | `/api/track` & `/api/contact` | Lightweight privacy-friendly analytics & contact form submission |
+| `GET/PATCH/POST` | `/api/admin/*` | Admin-secret-protected dashboard, fulfillment updates, AI article drafting & manual digest |
+
+---
+
+## Local Development & Setup
+
+### Prerequisites
+- Node.js `>= 20`
+- Cloudflare account & Wrangler CLI (`npx wrangler login`)
+
+### 1. Install & Run Locally
 ```bash
 npm install
+cp .dev.vars.example .dev.vars   # Add optional local secrets (runs in demo mode without keys)
+npm run db:migrate:local
+npm run dev
+```
+
+### 2. Typecheck
+```bash
+npm run typecheck
+```
+
+### 3. Production Deployment (Cloudflare Workers + D1)
+```bash
 npx wrangler d1 create citesignal-db
-# Copy the returned database_id into wrangler.toml
+# Update database_id in wrangler.toml
 npm run db:migrate:remote
 npm run deploy
 ```
 
-### 2. Paddle Billing Setup (Sandbox & Production)
-1. Create a Paddle account at https://vendors.paddle.com (or Sandbox at https://sandbox-vendors.paddle.com).
-2. In **Checkout → Checkout Settings**, set your **Default Payment Link** to your deployed site URL (e.g. `https://citesignal.<subdomain>.workers.dev`).
-3. In **Developer Tools → Authentication**, create:
-   - An **API Key** (`PADDLE_API_KEY`)
-   - A **Client-Side Token** (`PADDLE_CLIENT_TOKEN`)
-4. In **Developer Tools → Notifications**, add a Webhook destination:
-   - URL: `https://<your-worker-domain>/api/webhooks/paddle`
-   - Events: `transaction.completed`, `transaction.paid`, `subscription.canceled`
-   - Copy the **Secret Key** (`PADDLE_WEBHOOK_SECRET`, starts with `pdl_ntfset_`).
-5. Upload secrets to Cloudflare Workers:
-   ```bash
-   npx wrangler secret put PADDLE_API_KEY
-   npx wrangler secret put PADDLE_CLIENT_TOKEN
-   npx wrangler secret put PADDLE_WEBHOOK_SECRET
-   npx wrangler secret put ADMIN_SECRET
-   ```
-6. When ready for live paying customers, change `PADDLE_ENV = "production"` in `wrangler.toml` and run `npm run deploy`.
+### 4. Configure Secrets
+Upload secrets via Wrangler (never commit `.dev.vars` or live credentials):
+```bash
+npx wrangler secret put PADDLE_API_KEY
+npx wrangler secret put PADDLE_CLIENT_TOKEN
+npx wrangler secret put PADDLE_WEBHOOK_SECRET
+npx wrangler secret put GEMINI_API_KEY
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ADMIN_SECRET
+```
+
+---
+
+## Security & Privacy
+
+See [SECURITY.md](./SECURITY.md) for webhook signature verification, admin authentication controls, and vulnerability disclosure guidelines.
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
