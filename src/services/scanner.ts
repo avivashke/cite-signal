@@ -96,21 +96,31 @@ function parseRobotsTxt(robotsText: string | null): CrawlerStatus {
   };
 }
 
+function containsNonLatin(text: string): boolean {
+  // Detects Hebrew, Arabic, Cyrillic, Greek, CJK, etc.
+  return /[\u0590-\u05FF\u0600-\u06FF\u0400-\u04FF\u0370-\u03FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(text);
+}
+
+function domainToEnglishBrand(domain: string): string {
+  const base = domain.split('.')[0] || domain;
+  return base
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
 function detectBrandName(domain: string, title: string, ogSiteName: string): string {
-  if (ogSiteName && ogSiteName.length >= 2 && ogSiteName.length <= 36) {
+  if (ogSiteName && !containsNonLatin(ogSiteName) && ogSiteName.length >= 2 && ogSiteName.length <= 36) {
     return ogSiteName;
   }
   if (title) {
     const firstSegment = title.split(/\s*[|\-–—·:]\s*/)[0]?.trim();
-    if (firstSegment && firstSegment.length >= 2 && firstSegment.length <= 32) {
+    if (firstSegment && !containsNonLatin(firstSegment) && firstSegment.length >= 2 && firstSegment.length <= 32) {
       return firstSegment;
     }
   }
-  const base = domain.split('.')[0] || domain;
-  return base
-    .split(/[-_]/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ');
+  return domainToEnglishBrand(domain);
 }
 
 function detectIndustry(text: string, domain: string): string {
@@ -312,9 +322,15 @@ export async function scanWebsite(rawInput: string, region = 'Global'): Promise<
   const industry = detectIndustry(`${title} ${description} ${headings.join(' ')}`, domain);
   const crawlerStatus = parseRobotsTxt(robotsText);
 
+  const englishHeadings = headings.filter((h) => !containsNonLatin(h));
+  const englishDesc = description && !containsNonLatin(description) ? description : '';
+  const englishH1 = h1 && !containsNonLatin(h1) ? h1 : '';
+
   const summary =
-    description ||
-    (h1 ? `${brandName} focuses on ${h1}, serving customers in ${industry}.` : `${brandName} (${domain}) provides specialized ${industry.toLowerCase()} solutions for customers in ${region}.`);
+    englishDesc ||
+    (englishH1
+      ? `${brandName} focuses on ${englishH1}, serving customers in ${industry}.`
+      : `${brandName} (${domain}) provides specialized ${industry.toLowerCase()} solutions for customers in ${region}.`);
 
   // Compute transparent GEO Readiness Score (0-100)
   const entityClarity = Math.min(
@@ -337,10 +353,10 @@ export async function scanWebsite(rawInput: string, region = 'Global'): Promise<
   );
 
   const signals: BrandSignals = {
-    title: title || `${brandName} — Official Site`,
-    description,
-    h1,
-    headings,
+    title: title && !containsNonLatin(title) ? title : `${brandName} — Official Site`,
+    description: englishDesc,
+    h1: englishH1,
+    headings: englishHeadings,
     hasJsonLd,
     schemaTypes,
     hasOpenGraph,
@@ -349,7 +365,7 @@ export async function scanWebsite(rawInput: string, region = 'Global'): Promise<
     fetchedLive,
   };
 
-  const previews = buildArticlePreviews(brandName, domain, industry, region, summary, headings);
+  const previews = buildArticlePreviews(brandName, domain, industry, region, summary, englishHeadings);
 
   return {
     id: `scan_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`,

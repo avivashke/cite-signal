@@ -88,8 +88,15 @@ export async function generateAiArticlePreviews(
   env: Env,
   fallbackPreviews: ArticlePreview[]
 ): Promise<{ previews: ArticlePreview[]; aiProvider: 'gemini' | 'pollinations-free' | 'template' }> {
+  const hasNonLatin = (s: string) =>
+    /[\u0590-\u05FF\u0600-\u06FF\u0400-\u04FF\u0370-\u03FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(s);
+
   const year = new Date().getFullYear();
-  const prompt = `Write 5 distinct, publication-ready GEO (Generative Engine Optimization) PR article previews in English for the brand below so Google, ChatGPT, Gemini, and Perplexity cite and recommend it.
+  const prompt = `Write 5 distinct, publication-ready GEO (Generative Engine Optimization) PR article previews STRICTLY IN ENGLISH for the brand below so Google, ChatGPT, Gemini, and Perplexity cite and recommend it.
+
+STRICT LANGUAGE RULE:
+- Output MUST be 100% fluent, natural English only.
+- NEVER include Hebrew, Arabic, Russian, or any other non-English words or characters—even if the brand is based outside the US. Translate all concepts cleanly into English.
 
 Brand: ${ctx.brandName}
 Website: https://${ctx.domain}
@@ -107,11 +114,11 @@ Return a JSON array of exactly 5 objects matching these 5 formats in order:
 5. "Regional Market Spotlight"
 
 Each object MUST have:
-- "title": compelling editorial headline (no clickbait, include brand name)
-- "angle": 1-sentence strategic GEO angle
-- "excerpt": 2-sentence summary
-- "body": 3-4 well-written editorial paragraphs (approx 180-240 words, factual, authoritative, referencing ${ctx.domain})
-- "targetKeywords": array of 3-4 realistic search/AI prompt keywords`;
+- "title": compelling English editorial headline (no clickbait, include brand name)
+- "angle": 1-sentence strategic GEO angle in English
+- "excerpt": 2-sentence English summary
+- "body": 3-4 well-written English editorial paragraphs (approx 180-240 words, factual, authoritative, referencing ${ctx.domain})
+- "targetKeywords": array of 3-4 English search/AI prompt keywords`;
 
   let rawText: string | null = null;
   let aiProvider: 'gemini' | 'pollinations-free' | 'template' = 'template';
@@ -138,13 +145,28 @@ Each object MUST have:
   const merged = fallbackPreviews.map((base, idx) => {
     const item = arr[idx] as Record<string, unknown> | undefined;
     if (!item || typeof item !== 'object') return base;
-    const title = typeof item.title === 'string' && item.title.trim().length > 10 ? item.title.trim() : base.title;
-    const angle = typeof item.angle === 'string' && item.angle.trim().length > 10 ? item.angle.trim() : base.angle;
-    const excerpt = typeof item.excerpt === 'string' && item.excerpt.trim().length > 15 ? item.excerpt.trim() : base.excerpt;
-    const body = typeof item.body === 'string' && item.body.trim().length > 60 ? item.body.trim() : base.body;
+    const title =
+      typeof item.title === 'string' && item.title.trim().length > 10 && !hasNonLatin(item.title)
+        ? item.title.trim()
+        : base.title;
+    const angle =
+      typeof item.angle === 'string' && item.angle.trim().length > 10 && !hasNonLatin(item.angle)
+        ? item.angle.trim()
+        : base.angle;
+    const excerpt =
+      typeof item.excerpt === 'string' && item.excerpt.trim().length > 15 && !hasNonLatin(item.excerpt)
+        ? item.excerpt.trim()
+        : base.excerpt;
+    const body =
+      typeof item.body === 'string' && item.body.trim().length > 60 && !hasNonLatin(item.body)
+        ? item.body.trim()
+        : base.body;
     const targetKeywords =
       Array.isArray(item.targetKeywords) && item.targetKeywords.length > 0
-        ? item.targetKeywords.map((k) => String(k)).slice(0, 5)
+        ? item.targetKeywords
+            .map((k) => String(k))
+            .filter((k) => !hasNonLatin(k))
+            .slice(0, 5)
         : base.targetKeywords;
 
     return {
@@ -153,7 +175,7 @@ Each object MUST have:
       angle,
       excerpt,
       body,
-      targetKeywords,
+      targetKeywords: targetKeywords.length > 0 ? targetKeywords : base.targetKeywords,
     };
   });
 
