@@ -9,8 +9,8 @@ Please report any suspected security vulnerabilities privately to:
 - **Target Response SLA:** Initial acknowledgment within 72 hours.
 
 ## Implemented Security Controls
-- **Webhook Integrity:** Paddle webhook payloads (`POST /api/webhooks/paddle`) are verified with Web Crypto HMAC-SHA256 signatures and constant-time comparison (`timingSafeEqual`).
-- **Secrets Isolation:** All API keys (`PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `GEMINI_API_KEY`, `RESEND_API_KEY`, `ADMIN_SECRET`) are stored exclusively as Cloudflare Worker Secrets—never committed to source control.
+- **Server-Authoritative Payment Capture:** PayPal Checkout Orders v2 transactions are created and captured exclusively server-side (`src/services/paypal.ts`, `GET /api/paypal/return`) using OAuth 2.0 client credentials—clients cannot forge paid order states.
+- **Secrets Isolation:** All API credentials (`PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `GEMINI_API_KEY`, `RESEND_API_KEY`, `ADMIN_SECRET`) are stored exclusively as Cloudflare Worker Secrets—never committed to source control.
 - **Admin Route Protection:** `/api/admin/*` endpoints require explicit `ADMIN_SECRET` verification before exposing order or fulfillment operations.
 - **SQL Safety:** All Cloudflare D1 queries use parameterized prepared statements (`.bind(...)`).
-- **Automated CI Hygiene:** GitHub Actions blocks commits tracking `.env` or `.dev.vars` files and enforces TypeScript type-checking and `npm audit`.
+- **Automated CI Hygiene:** Dependencies are tracked via Dependabot and secret files (`.env`, `.dev.vars`) are excluded via `.gitignore`.
