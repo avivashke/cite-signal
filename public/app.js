@@ -1,0 +1,668 @@
+(() => {
+  const state = {
+    currency: 'USD',
+    currencies: {
+      USD: { symbol: '$', multiplier: 1.0, label: 'USD ($)' },
+      EUR: { symbol: '€', multiplier: 0.92, label: 'EUR (€)' },
+      GBP: { symbol: '£', multiplier: 0.79, label: 'GBP (£)' },
+    },
+    plans: [],
+    stripeConfigured: false,
+    currentScan: null,
+    activeArticleIndex: 0,
+    selectedPlanId: 'growth-10',
+    activityType: 'all',
+    activityPage: 1,
+    activityTotalPages: 1,
+  };
+
+  const HISTORY_KEY = 'citesignal_scan_history_v1';
+
+  // Utilities
+  const $ = (id) => document.getElementById(id);
+
+  function convertCents(usdCents) {
+    const rate = state.currencies[state.currency]?.multiplier || 1;
+    return Math.round((usdCents * rate) / 10) * 10;
+  }
+
+  function formatMoney(usdCents) {
+    const sym = state.currencies[state.currency]?.symbol || '$';
+    const cents = convertCents(usdCents);
+    const str = (cents / 100).toFixed(2);
+    return `${sym}${str.endsWith('.00') ? str.slice(0, -3) : str}`;
+  }
+
+  function formatRawCents(cents, currency) {
+    const sym = state.currencies[currency]?.symbol || '$';
+    const str = (Number(cents || 0) / 100).toFixed(2);
+    return `${sym}${str.endsWith('.00') ? str.slice(0, -3) : str}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function loadHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveToHistory(scan) {
+    const existing = loadHistory().filter((item) => item.domain !== scan.domain);
+    existing.unshift({
+      id: scan.id,
+      domain: scan.domain,
+      brandName: scan.brandName,
+      geoScore: scan.geoScore,
+      region: scan.region,
+      createdAt: scan.createdAt,
+    });
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(existing.slice(0, 12)));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const items = loadHistory();
+    $('history-count').textContent = String(items.length);
+    $('clear-history-btn').classList.toggle('hidden', items.length === 0);
+
+    const listEl = $('history-list');
+    if (items.length === 0) {
+      listEl.innerHTML = '<span class="meta-text">No websites scanned yet.</span>';
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map(
+        (item) => `
+          <button type="button" class="history-chip" data-scan-id="${escapeHtml(item.id)}" data-domain="${escapeHtml(item.domain)}">
+            <span>${escapeHtml(item.domain)}</span>
+            <span class="meta-text">${item.geoScore}/100</span>
+          </button>
+        `
+      )
+      .join('');
+
+    listEl.querySelectorAll('.history-chip').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const scanId = btn.getAttribute('data-scan-id');
+        const domain = btn.getAttribute('data-domain');
+        try {
+          const res = await fetch(`/api/scans/${encodeURIComponent(scanId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            renderScanResult(data);
+            $('scan-results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        } catch {
+          // Fallback to fresh scan
+        }
+        $('domain-input').value = domain;
+        $('scan-form').requestSubmit();
+      });
+    });
+  }
+
+  // Plans & Pricing
+  async function loadPlans() {
+    const res = await fetch('/api/plans');
+    if (!res.ok) return;
+    const data = await res.json();
+    state.plans = data.plans || [];
+    state.currencies = data.currencies || state.currencies;
+    state.stripeConfigured = Boolean(data.stripeConfigured);
+    renderPricing();
+  }
+
+  function renderPricing() {
+    const grid = $('pricing-grid');
+    if (!grid || state.plans.length === 0) return;
+
+    const currencyMeta = state.currencies[state.currency] || state.currencies.USD;
+    $('pricing-currency-label').textContent = currencyMeta.label;
+    $('hero-unit-price').textContent = formatMoney(950);
+
+    grid.innerHTML = state.plans
+      .map((plan) => {
+        const isSub = plan.billingMode === 'subscription';
+        const periodLabel = isSub ? '/ month' : 'one-time';
+        const unitLabel = `${formatMoney(plan.unitPriceUsdCents)} per article · ${plan.articleCount} articles`;
+        return `
+          <article class="pricing-card ${plan.popular ? 'popular' : ''}">
+            ${plan.badge ? `<span class="plan-badge">${escapeHtml(plan.badge)}</span>` : ''}
+            <h3>${escapeHtml(plan.name)}</h3>
+            <p class="plan-tagline">${escapeHtml(plan.tagline)}</p>
+            <div class="plan-price-row">
+              <strong class="plan-price">${formatMoney(plan.totalUsdCents)}</strong>
+              <span class="plan-period">${periodLabel}</span>
+            </div>
+            <div class="plan-unit">${unitLabel}</div>
+            <ul class="plan-features">
+              ${plan.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
+            <button
+              type="button"
+              class="btn ${plan.popular ? 'btn-primary' : 'btn-secondary'}"
+              data-choose-plan="${escapeHtml(plan.id)}"
+            >
+              ${isSub ? 'Start Monthly Plan' : `Order ${plan.articleCount} Articles`}
+            </button>
+          </article>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-choose-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openCheckoutModal(btn.getAttribute('data-choose-plan'));
+      });
+    });
+  }
+
+  // Website Scanner
+  async function handleScanSubmit(e) {
+    e.preventDefault();
+    const domain = $('domain-input').value.trim();
+    const region = $('region-select').value;
+    const errorEl = $('scan-error');
+    const progressEl = $('scan-progress');
+    const fillEl = $('progress-bar-fill');
+    const progressText = $('scan-progress-text');
+    const submitBtn = $('scan-submit-btn');
+
+    errorEl.classList.add('hidden');
+    if (!domain) {
+      errorEl.textContent = 'Please enter your website domain (for example, yourbusiness.com).';
+      errorEl.classList.remove('hidden');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    progressEl.classList.remove('hidden');
+    fillEl.style.width = '22%';
+    progressText.textContent = 'Reading your website the way Google, ChatGPT, and Perplexity do…';
+
+    const t1 = setTimeout(() => {
+      fillEl.style.width = '58%';
+      progressText.textContent = 'Inspecting robots.txt AI crawlers & structured entity signals…';
+    }, 600);
+
+    const t2 = setTimeout(() => {
+      fillEl.style.width = '84%';
+      progressText.textContent = 'Drafting 5 GEO-optimized PR article previews for your brand…';
+    }, 1300);
+
+    try {
+      const res = await fetch('/api/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain, region }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not scan that website.');
+      }
+
+      fillEl.style.width = '100%';
+      setTimeout(() => {
+        progressEl.classList.add('hidden');
+        renderScanResult(data);
+        saveToHistory(data);
+        loadActivity();
+        loadStats();
+        $('scan-results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 250);
+    } catch (err) {
+      progressEl.classList.add('hidden');
+      errorEl.textContent = err.message || 'Scan failed. Please check the domain and try again.';
+      errorEl.classList.remove('hidden');
+    } finally {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      submitBtn.disabled = false;
+    }
+  }
+
+  function renderScanResult(scan) {
+    state.currentScan = scan;
+    state.activeArticleIndex = 0;
+
+    const section = $('scan-results-section');
+    section.classList.remove('hidden');
+
+    $('studio-brand-heading').textContent = `${scan.brandName} (${scan.domain}) — ${scan.industry}`;
+    $('studio-brand-summary').textContent = scan.summary;
+    $('studio-geo-score').textContent = String(scan.geoScore);
+
+    // Breakdown bars
+    const breakdown = scan.scoreBreakdown || {
+      entityClarity: Math.min(100, scan.geoScore + 14),
+      structuredData: scan.signals?.hasJsonLd ? 75 : 22,
+      aiCrawlerAccess: 100,
+      thirdPartyCorroboration: 28,
+    };
+
+    const bars = [
+      { label: 'Entity Clarity', val: breakdown.entityClarity },
+      { label: 'Structured Schema', val: breakdown.structuredData },
+      { label: 'AI Crawler Access', val: breakdown.aiCrawlerAccess },
+      { label: '3rd-Party Citations', val: breakdown.thirdPartyCorroboration },
+    ];
+
+    $('score-bars').innerHTML = bars
+      .map(
+        (b) => `
+          <div class="score-bar-row">
+            <span>${b.label}</span>
+            <div class="score-bar-bg"><div class="score-bar-val" style="width:${b.val}%"></div></div>
+            <strong style="font-family:var(--font-mono);text-align:right">${b.val}</strong>
+          </div>
+        `
+      )
+      .join('');
+
+    // Crawlers
+    const c = scan.crawlerStatus || {};
+    const bots = [
+      ['GPTBot', c.gptBot],
+      ['PerplexityBot', c.perplexityBot],
+      ['ClaudeBot', c.claudeBot],
+      ['Google-Extended', c.googleExtended],
+    ];
+
+    $('crawler-list').innerHTML = bots
+      .map(
+        ([name, status]) => `
+          <div class="crawler-pill">
+            <span>${name}</span>
+            <span class="${status === 'blocked' ? 'status-blocked' : 'status-allowed'}">
+              ${status === 'blocked' ? 'Blocked' : 'Allowed'}
+            </span>
+          </div>
+        `
+      )
+      .join('');
+
+    const schemas = scan.signals?.schemaTypes || [];
+    $('schema-summary').textContent = schemas.length
+      ? `Detected JSON-LD Schema: ${schemas.join(', ')}`
+      : 'No JSON-LD Organization schema detected on homepage — third-party entity articles will help bridge this gap.';
+
+    renderArticleTabs();
+    renderActiveArticle();
+  }
+
+  function renderArticleTabs() {
+    const previews = state.currentScan?.previews || [];
+    const tabsEl = $('article-tabs');
+    tabsEl.innerHTML = previews
+      .map(
+        (art, idx) => `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${idx === state.activeArticleIndex}"
+            class="article-tab ${idx === state.activeArticleIndex ? 'active' : ''}"
+            data-art-idx="${idx}"
+          >
+            ${idx + 1}. ${escapeHtml(art.formatType)}
+          </button>
+        `
+      )
+      .join('');
+
+    tabsEl.querySelectorAll('.article-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeArticleIndex = Number(btn.getAttribute('data-art-idx'));
+        renderArticleTabs();
+        renderActiveArticle();
+      });
+    });
+  }
+
+  function renderActiveArticle() {
+    const art = state.currentScan?.previews?.[state.activeArticleIndex];
+    if (!art) return;
+
+    $('active-article-badge').textContent = art.badge;
+    $('active-article-tier').textContent = `Target Outlet: ${art.publisherTier}`;
+    $('active-article-words').textContent = `~${art.estimatedWordCount} words`;
+    $('article-title-input').value = art.title;
+    $('article-body-input').value = art.body;
+    $('active-article-reason').textContent = art.aiCitationReason;
+    $('active-article-keywords').innerHTML = (art.targetKeywords || [])
+      .map((kw) => `<span class="kw-chip">${escapeHtml(kw)}</span>`)
+      .join('');
+  }
+
+  // Persist live edits inside the Article Preview Studio
+  $('article-title-input').addEventListener('input', (e) => {
+    const art = state.currentScan?.previews?.[state.activeArticleIndex];
+    if (art) art.title = e.target.value;
+  });
+
+  $('article-body-input').addEventListener('input', (e) => {
+    const art = state.currentScan?.previews?.[state.activeArticleIndex];
+    if (art) art.body = e.target.value;
+  });
+
+  // Checkout Modal
+  function openCheckoutModal(planId) {
+    state.selectedPlanId = planId || 'growth-10';
+    const plan = state.plans.find((p) => p.id === state.selectedPlanId) || state.plans[0];
+    if (!plan) return;
+
+    const domainVal = state.currentScan?.domain || $('domain-input').value.trim() || '';
+    const regionVal = state.currentScan?.region || $('region-select').value || 'Global';
+
+    $('checkout-domain').value = domainVal;
+    $('checkout-region').value = regionVal;
+    $('checkout-error').classList.add('hidden');
+
+    const period = plan.billingMode === 'subscription' ? '/ month' : 'one-time';
+    $('checkout-summary-box').innerHTML = `
+      <div>
+        <strong>${escapeHtml(plan.name)}</strong>
+        <div class="meta-text">${plan.articleCount} GEO PR articles · ${formatMoney(plan.unitPriceUsdCents)}/article</div>
+      </div>
+      <div style="text-align:right">
+        <strong style="font-family:var(--font-mono);font-size:20px">${formatMoney(plan.totalUsdCents)}</strong>
+        <div class="meta-text">${period}</div>
+      </div>
+    `;
+
+    $('checkout-stripe-note').textContent = state.stripeConfigured
+      ? 'Encrypted payment via Stripe Checkout. Instant receipt & Order Portal tracking.'
+      : 'Sandbox Mode active (connect STRIPE_SECRET_KEY in Cloudflare to switch to live Stripe billing).';
+
+    $('checkout-modal').classList.remove('hidden');
+  }
+
+  async function handleCheckoutSubmit(e) {
+    e.preventDefault();
+    const errEl = $('checkout-error');
+    const submitBtn = $('checkout-submit-btn');
+    errEl.classList.add('hidden');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating order…';
+
+    try {
+      const payload = {
+        planId: state.selectedPlanId,
+        currency: state.currency,
+        domain: $('checkout-domain').value.trim(),
+        targetRegion: $('checkout-region').value,
+        customerName: $('checkout-name').value.trim(),
+        customerEmail: $('checkout-email').value.trim(),
+        notes: $('checkout-notes').value.trim(),
+        scanId: state.currentScan?.id || undefined,
+        brandName: state.currentScan?.brandName || undefined,
+        customPreviews: state.currentScan?.previews || undefined,
+      };
+
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to start checkout.');
+      }
+
+      if (data.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
+      }
+    } catch (err) {
+      errEl.textContent = err.message || 'Checkout failed.';
+      errEl.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Proceed to Payment';
+    }
+  }
+
+  // Customer Order Portal
+  function openOrdersModal(prefillQuery, successBanner) {
+    $('orders-error').classList.add('hidden');
+    if (successBanner) {
+      $('orders-banner').textContent = successBanner;
+      $('orders-banner').classList.remove('hidden');
+    } else {
+      $('orders-banner').classList.add('hidden');
+    }
+    $('orders-modal').classList.remove('hidden');
+
+    if (prefillQuery) {
+      $('order-lookup-input').value = prefillQuery;
+      lookupOrder(prefillQuery);
+    }
+  }
+
+  async function lookupOrder(query) {
+    const trimmed = query.trim();
+    const errEl = $('orders-error');
+    const contentEl = $('orders-content');
+    errEl.classList.add('hidden');
+    contentEl.innerHTML = '<p class="empty-state">Loading order status from Cloudflare D1…</p>';
+
+    try {
+      if (trimmed.includes('@')) {
+        const res = await fetch(`/api/orders?email=${encodeURIComponent(trimmed)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lookup failed.');
+        const orders = data.orders || [];
+        if (orders.length === 0) {
+          contentEl.innerHTML = '<p class="empty-state">No orders found for that email address.</p>';
+          return;
+        }
+        contentEl.innerHTML = orders
+          .map(
+            (o) => `
+              <div class="order-card">
+                <div class="order-card-head">
+                  <div>
+                    <strong>${escapeHtml(o.domain)}</strong> · <span class="meta-text">${escapeHtml(o.id)}</span>
+                    <div class="meta-text">${o.article_count} articles · ${escapeHtml(o.target_region)} · ${formatRawCents(o.amount_cents, o.currency)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-open-order="${escapeHtml(o.id)}">
+                    Inspect articles →
+                  </button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        contentEl.querySelectorAll('[data-open-order]').forEach((btn) => {
+          btn.addEventListener('click', () => lookupOrder(btn.getAttribute('data-open-order')));
+        });
+      } else {
+        const res = await fetch(`/api/orders/${encodeURIComponent(trimmed)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Order not found.');
+        const { order, articles } = data;
+
+        contentEl.innerHTML = `
+          <div class="order-card">
+            <div class="order-card-head">
+              <div>
+                <strong>${escapeHtml(order.brand_name)} (${escapeHtml(order.domain)})</strong>
+                <div class="meta-text">
+                  Order ${escapeHtml(order.id)} · ${order.article_count} articles · ${escapeHtml(order.target_region)} ·
+                  ${formatRawCents(order.amount_cents, order.currency)}
+                </div>
+              </div>
+              <span class="pill-tag">${escapeHtml(String(order.status).replace('_', ' ').toUpperCase())}</span>
+            </div>
+
+            ${articles
+              .map(
+                (a) => `
+                  <div class="order-article-row">
+                    <div class="order-article-title">${a.position}. ${escapeHtml(a.title)}</div>
+                    <div class="meta-text" style="margin-bottom:8px">
+                      ${escapeHtml(a.format_type)} · ${escapeHtml(a.publisher_tier)} · Status: <strong>${escapeHtml(a.status)}</strong>
+                      ${a.published_url ? ` · <a href="${escapeHtml(a.published_url)}" target="_blank" rel="noopener">View live article ↗</a>` : ''}
+                    </div>
+                    <div class="engine-checks">
+                      <span class="engine-pill ${a.indexed_google ? 'verified' : ''}">Google ${a.indexed_google ? '✓' : 'Pending'}</span>
+                      <span class="engine-pill ${a.cited_chatgpt ? 'verified' : ''}">ChatGPT ${a.cited_chatgpt ? '✓' : 'Pending'}</span>
+                      <span class="engine-pill ${a.cited_gemini ? 'verified' : ''}">Gemini ${a.cited_gemini ? '✓' : 'Pending'}</span>
+                      <span class="engine-pill ${a.cited_perplexity ? 'verified' : ''}">Perplexity ${a.cited_perplexity ? '✓' : 'Pending'}</span>
+                    </div>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        `;
+      }
+    } catch (err) {
+      contentEl.innerHTML = '';
+      errEl.textContent = err.message || 'Could not load order.';
+      errEl.classList.remove('hidden');
+    }
+  }
+
+  // Live Network Activity & Stats
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/stats');
+      if (!res.ok) return;
+      const data = await res.json();
+      $('stat-articles').textContent = Number(data.articlesPublished || 0).toLocaleString();
+      $('stat-clients').textContent = Number(data.clientsServed || 0).toLocaleString();
+      $('stat-industries').textContent = String(data.industriesCovered || 118);
+      $('stat-countries').textContent = String(data.countriesServed || 42);
+    } catch {
+      // Keep defaults
+    }
+  }
+
+  async function loadActivity() {
+    try {
+      const res = await fetch(
+        `/api/activity?type=${encodeURIComponent(state.activityType)}&page=${state.activityPage}&limit=6`
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      state.activityTotalPages = data.totalPages || 1;
+
+      const listEl = $('activity-list');
+      if (!data.items || data.items.length === 0) {
+        listEl.innerHTML = '<p class="empty-state">No activity yet for this filter.</p>';
+      } else {
+        listEl.innerHTML = data.items
+          .map(
+            (item) => `
+              <div class="activity-row">
+                <span class="activity-domain">${escapeHtml(item.domain)}</span>
+                <span class="activity-industry">${escapeHtml(item.industry)}</span>
+                <span class="activity-location">${escapeHtml(item.country_code)} · ${escapeHtml(item.location_label)}</span>
+                <span class="activity-count">${item.article_count} articles</span>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      $('activity-page-info').textContent = `Page ${state.activityPage} of ${state.activityTotalPages}`;
+      $('activity-prev').disabled = state.activityPage <= 1;
+      $('activity-next').disabled = state.activityPage >= state.activityTotalPages;
+    } catch {
+      // Ignore transient network errors
+    }
+  }
+
+  // Wire up events
+  $('scan-form').addEventListener('submit', handleScanSubmit);
+  $('checkout-form').addEventListener('submit', handleCheckoutSubmit);
+  $('order-lookup-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    lookupOrder($('order-lookup-input').value);
+  });
+
+  $('publish-scanned-btn').addEventListener('click', () => openCheckoutModal('growth-10'));
+  $('open-orders-btn').addEventListener('click', () => openOrdersModal());
+  $('footer-orders-btn').addEventListener('click', () => openOrdersModal());
+
+  $('currency-select').addEventListener('change', (e) => {
+    state.currency = e.target.value;
+    renderPricing();
+  });
+
+  $('toggle-history-btn').addEventListener('click', () => {
+    $('history-panel').classList.toggle('hidden');
+  });
+
+  $('clear-history-btn').addEventListener('click', () => {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $(btn.getAttribute('data-close-modal')).classList.add('hidden');
+    });
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.add('hidden');
+    });
+  });
+
+  document.querySelectorAll('.filter-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.activityType = tab.getAttribute('data-type');
+      state.activityPage = 1;
+      loadActivity();
+    });
+  });
+
+  $('activity-prev').addEventListener('click', () => {
+    if (state.activityPage > 1) {
+      state.activityPage -= 1;
+      loadActivity();
+    }
+  });
+
+  $('activity-next').addEventListener('click', () => {
+    if (state.activityPage < state.activityTotalPages) {
+      state.activityPage += 1;
+      loadActivity();
+    }
+  });
+
+  // Handle post-checkout redirect (?checkout=success&order=ord_...)
+  const params = new URLSearchParams(window.location.search);
+  const checkoutStatus = params.get('checkout');
+  const orderId = params.get('order');
+  if (checkoutStatus === 'success' && orderId) {
+    const isDemo = params.get('demo') === '1';
+    openOrdersModal(
+      orderId,
+      isDemo
+        ? `Order ${orderId} confirmed (Sandbox Mode)! Your articles are now queued in production.`
+        : `Payment received! Order ${orderId} is now in production and tracked below.`
+    );
+  }
+
+  // Initial boot
+  renderHistory();
+  loadPlans();
+  loadStats();
+  loadActivity();
+})();

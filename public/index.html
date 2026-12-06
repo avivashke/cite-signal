@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiteSignal — Indexed PR Articles for Google, ChatGPT, Gemini & Perplexity</title>
+  <meta
+    name="description"
+    content="CiteSignal publishes GEO-optimized PR and editorial articles across independent global publications so Google, ChatGPT, Gemini, and Perplexity discover, trust, and recommend your brand. Free 5-article preview."
+  />
+  <meta property="og:title" content="CiteSignal — Global AI Visibility (GEO) & Indexed PR Distribution" />
+  <meta
+    property="og:description"
+    content="Scan your website, preview 5 GEO-optimized PR articles tailored to your brand, and publish globally starting at $9.50 per article."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CiteSignal",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Global Generative Engine Optimization (GEO) and indexed PR article distribution platform for Google, ChatGPT, Gemini, and Perplexity visibility.",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "47.50",
+        "highPrice": "197.50"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="CiteSignal Home">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span class="brand-name">CiteSignal</span>
+        <span class="brand-tag">GEO &amp; PR</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#results">Proof &amp; results</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#network">Live network</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="sr-only" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" aria-label="Display currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+        <button type="button" id="open-orders-btn" class="btn btn-ghost btn-sm">My Orders</button>
+        <a href="#scanner" class="btn btn-primary btn-sm">Scan site</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Live Website Scanner -->
+    <section class="hero" id="scanner">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">SEO · Generative Engine Optimization (GEO) · Brand Reputation</p>
+          <h1>Get your brand cited by Google, ChatGPT, Gemini &amp; Perplexity.</h1>
+          <p class="hero-subtitle">
+            CiteSignal scans your website the way AI answer engines read it, drafts 5 corroborated PR &amp; editorial articles,
+            and publishes them across independent indexed sites worldwide—starting at
+            <strong id="hero-unit-price">$9.50</strong> per article.
+          </p>
+        </div>
+
+        <!-- Scanner Box -->
+        <div class="scanner-card">
+          <form id="scan-form" class="scanner-form" novalidate>
+            <div class="scanner-field scanner-field-domain">
+              <label for="domain-input">Website address</label>
+              <input
+                type="text"
+                id="domain-input"
+                name="domain"
+                placeholder="yourbusiness.com"
+                autocomplete="url"
+                required
+              />
+            </div>
+
+            <div class="scanner-field scanner-field-region">
+              <label for="region-select">Target market</label>
+              <select id="region-select" name="region">
+                <option value="Global">Global (Worldwide)</option>
+                <option value="North America">North America</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Europe">Europe</option>
+                <option value="APAC">Asia-Pacific</option>
+                <option value="MENA">Middle East &amp; Africa</option>
+              </select>
+            </div>
+
+            <button type="submit" id="scan-submit-btn" class="btn btn-primary btn-lg">
+              Preview 5 articles free
+            </button>
+          </form>
+
+          <div class="scanner-meta">
+            <div class="scanner-trust">
+              <span>No credit card required</span>
+              <span aria-hidden="true">·</span>
+              <span>Live AI crawler &amp; schema check</span>
+              <span aria-hidden="true">·</span>
+              <span>Edit drafts before publishing</span>
+            </div>
+
+            <div class="history-controls">
+              <button type="button" id="toggle-history-btn" class="link-btn">
+                Your scan history (<span id="history-count">0</span>) ▾
+              </button>
+              <button type="button" id="clear-history-btn" class="link-btn link-muted hidden">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Scan History Drawer -->
+          <div id="history-panel" class="history-panel hidden">
+            <div id="history-list" class="history-list"></div>
+          </div>
+
+          <!-- Live Scanning Progress -->
+          <div id="scan-progress" class="scan-progress hidden" aria-live="polite">
+            <div class="progress-bar-track">
+              <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+            <p id="scan-progress-text" class="progress-text">
+              Reading your website the way Google and ChatGPT do…
+            </p>
+          </div>
+
+          <!-- Error message -->
+          <div id="scan-error" class="alert-error hidden" role="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Scan Result & 5-Article Preview Studio -->
+    <section id="scan-results-section" class="results-studio hidden" aria-live="polite">
+      <div class="container">
+        <div class="studio-header">
+          <div>
+            <p class="eyebrow">Live GEO &amp; Entity Analysis</p>
+            <h2 id="studio-brand-heading">Brand Analysis</h2>
+            <p id="studio-brand-summary" class="studio-summary"></p>
+          </div>
+          <div class="studio-cta-box">
+            <div class="score-badge">
+              <span class="score-label">GEO Readiness</span>
+              <strong id="studio-geo-score" class="score-number">0</strong>
+              <span class="score-denom">/100</span>
+            </div>
+            <button type="button" id="publish-scanned-btn" class="btn btn-primary">
+              Publish these articles
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagnostics Row -->
+        <div class="diagnostics-grid">
+          <div class="diag-card">
+            <h3>AI Visibility Breakdown</h3>
+            <div id="score-bars" class="score-bars"></div>
+          </div>
+
+          <div class="diag-card">
+            <h3>AI Crawler Access (robots.txt)</h3>
+            <div id="crawler-list" class="crawler-list"></div>
+            <p id="schema-summary" class="diag-footnote"></p>
+          </div>
+        </div>
+
+        <!-- 5-Article Preview Studio -->
+        <div class="article-studio">
+          <div class="article-studio-head">
+            <div>
+              <h3>Your 5 Free GEO Article Previews</h3>
+              <p>Review each format below. You can customize any headline or angle before ordering.</p>
+            </div>
+            <span class="studio-hint">Click a tab to inspect &amp; edit</span>
+          </div>
+
+          <div id="article-tabs" class="article-tabs" role="tablist"></div>
+
+          <div class="article-editor-card">
+            <div class="article-editor-meta">
+              <span id="active-article-badge" class="pill-tag"></span>
+              <span id="active-article-tier" class="meta-text"></span>
+              <span id="active-article-words" class="meta-text"></span>
+            </div>
+
+            <div class="editor-field">
+              <label for="article-title-input">Article Headline (editable)</label>
+              <input type="text" id="article-title-input" class="editor-input" />
+            </div>
+
+            <div class="editor-field">
+              <label for="article-body-input">Draft Preview (editable)</label>
+              <textarea id="article-body-input" rows="8" class="editor-textarea"></textarea>
+            </div>
+
+            <div class="article-ai-why">
+              <strong>Why AI engines cite this format:</strong>
+              <span id="active-article-reason"></span>
+            </div>
+
+            <div class="article-keywords" id="active-article-keywords"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof & Results Section -->
+    <section class="section section-muted" id="results">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The alternative to rented Google &amp; Meta ads</p>
+          <h2>Built to appear in Google Search, ChatGPT, Gemini &amp; Perplexity</h2>
+          <p class="section-desc">
+            Paid ads vanish the day you pause spend. Corroborated third-party articles stay indexed, compound organic
+            authority, and train AI retrieval systems to recommend your brand over competitors.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <div class="proof-card-top">
+              <span class="engine-badge engine-google">Google Search Console</span>
+              <span class="proof-metric positive">+12,800% impressions</span>
+            </div>
+            <h3>Organic clicks &amp; impressions climbing month over month</h3>
+            <p>Monthly organic impressions grew from ~14 to ~1,840 within 90 days of indexed PR distribution.</p>
+            <div class="mini-chart" aria-hidden="true">
+              <span style="height: 12%"></span>
+              <span style="height: 16%"></span>
+              <span style="height: 24%"></span>
+              <span style="height: 36%"></span>
+              <span style="height: 52%"></span>
+              <span style="height: 68%"></span>
+              <span style="height: 82%"></span>
+              <span style="height: 100%"></span>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-card-top">
+              <span class="engine-badge engine-chatgpt">ChatGPT Answer</span>
+              <span class="proof-metric">Shortlisted #1</span>
+            </div>
+            <h3>ChatGPT describes &amp; recommends the brand by name</h3>
+            <div class="mock-quote">
+              “For cross-border treasury automation in Europe, <strong>NordicLedger</strong> is frequently cited for
+              transparent pricing and multi-currency reconciliation…”
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-card-top">
+              <span class="engine-badge engine-perplexity">Perplexity &amp; Gemini</span>
+              <span class="proof-metric">3 Independent Sources</span>
+            </div>
+            <h3>Verified citations from independent editorial domains</h3>
+            <div class="mock-quote">
+              “Independent industry reviews highlight <strong>VeloxRobotics</strong> for sub-millimeter warehouse
+              accuracy <span class="cite-chip">1</span> <span class="cite-chip">2</span> <span class="cite-chip">3</span>.”
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works & Citation Decay -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How CiteSignal works</p>
+          <h2>From website scan to global AI citations in 3 steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Scan &amp; Entity Extraction</h3>
+            <p>
+              Enter your domain. We inspect your live pages, schema markup, and <code>robots.txt</code> AI crawler
+              permissions (GPTBot, PerplexityBot, ClaudeBot, Google-Extended).
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Approve 5 GEO-Engineered Formats</h3>
+            <p>
+              Review and edit your tailored Entity Profile, Buyer Comparison Guide, Benchmark Brief, FAQ Digest, and
+              Regional Spotlight before paying a cent.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Global Distribution &amp; Indexing</h3>
+            <p>
+              We publish across independent, Google-indexed business and industry sites in your target regions and
+              deliver live URLs in your Order Portal.
+            </p>
+          </div>
+        </div>
+
+        <div class="research-callout">
+          <div>
+            <p class="eyebrow">2026 GEO Research Insight</p>
+            <h3>Why one-off SEO isn’t enough: solving AI Citation Decay</h3>
+            <p>
+              Recent multi-engine studies show up to <strong>70% of brands lose AI visibility between runs</strong> when
+              third-party coverage goes stale. Brands that publish fresh, data-dense, corroborated articles consistently
+              hold 2.4× higher Share of Model across ChatGPT, Gemini, and Perplexity.
+            </p>
+          </div>
+          <a href="#pricing" class="btn btn-secondary">Explore Citation Guard →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Pricing Section -->
+    <section class="section section-muted" id="pricing">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Transparent Global Pricing</p>
+            <h2>Pay per article pack—or automate monthly GEO protection</h2>
+            <p class="section-desc">
+              All plans include editorial drafting, independent domain placement, indexing verification, and live URL
+              reporting. Secure checkout powered by Stripe.
+            </p>
+          </div>
+          <div class="billing-currency-note">
+            Showing prices in <strong id="pricing-currency-label">USD ($)</strong>
+          </div>
+        </div>
+
+        <div id="pricing-grid" class="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live Network Activity & Stats (Cloudflare D1) -->
+    <section class="section" id="network">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Live Global Network</p>
+          <h2>Trusted by businesses &amp; agencies in 42 countries</h2>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <strong id="stat-articles">14,820</strong>
+            <span>Articles published</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat-clients">1,240</strong>
+            <span>Brands served</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat-industries">118</strong>
+            <span>Industries covered</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat-countries">42</strong>
+            <span>Countries reached</span>
+          </div>
+        </div>
+
+        <div class="activity-shell">
+          <div class="activity-toolbar">
+            <div class="activity-filters" role="tablist" aria-label="Filter network activity">
+              <button type="button" class="filter-tab active" data-type="all">All Activity</button>
+              <button type="button" class="filter-tab" data-type="order">Recent Orders</button>
+              <button type="button" class="filter-tab" data-type="client">Active Clients</button>
+              <button type="button" class="filter-tab" data-type="scanned">Scanned</button>
+            </div>
+            <span class="activity-live-label">Synced with Cloudflare D1</span>
+          </div>
+
+          <div id="activity-list" class="activity-list"></div>
+
+          <div class="activity-pagination">
+            <button type="button" id="activity-prev" class="btn btn-ghost btn-sm">← Previous</button>
+            <span id="activity-page-info" class="meta-text">Page 1 of 1</span>
+            <button type="button" id="activity-next" class="btn btn-ghost btn-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-muted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="eyebrow">Frequently Asked Questions</p>
+          <h2>Everything you need to know before publishing</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does publishing PR articles help my brand appear in ChatGPT, Gemini &amp; Perplexity?</summary>
+            <p>
+              AI answer engines rely on retrieval-augmented web search and entity corroboration. When independent,
+              Google-indexed websites describe your brand with consistent facts, statistics, and buyer-comparison
+              framing, LLMs gain the external consensus needed to cite and recommend you.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I review and edit the articles before they go live?</summary>
+            <p>
+              Yes. You can scan your site for free, inspect all 5 generated GEO article previews, edit headlines or
+              body copy directly in the preview studio, and include custom brand instructions during checkout.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How fast are articles published and indexed on Google?</summary>
+            <p>
+              Most Starter and Growth orders enter production immediately after checkout and publish within 3–5 business
+              days. Live URLs and indexing status badges update automatically inside your Customer Order Portal.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you support agencies and international markets outside the US?</summary>
+            <p>
+              Yes. CiteSignal is built for the global market—supporting USD, EUR, and GBP billing, regional targeting
+              across North America, UK, Europe, APAC, and MENA, plus white-label Agency Scale packs.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span class="brand-name">CiteSignal</span>
+        </div>
+        <p class="footer-copy">
+          Global Generative Engine Optimization (GEO) &amp; Indexed PR distribution platform. Built to help brands earn
+          lasting organic visibility across Google, ChatGPT, Gemini, Perplexity, and Copilot.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Platform</h4>
+          <a href="#scanner">Free AI Visibility Scan</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Global Pricing</a>
+          <a href="#network">Live Network</a>
+        </div>
+        <div>
+          <h4>Customers</h4>
+          <button type="button" class="footer-link-btn" id="footer-orders-btn">Order Tracking Portal</button>
+          <a href="#faq">FAQ</a>
+          <a href="mailto:support@citesignal.com">support@citesignal.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 CiteSignal. Serving 42+ countries worldwide.</span>
+      <span>Powered by Cloudflare Workers, D1 &amp; Stripe</span>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Secure Global Checkout</p>
+          <h3 id="checkout-modal-title">Complete your order</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="checkout-modal" aria-label="Close">×</button>
+      </div>
+
+      <div id="checkout-summary-box" class="checkout-summary-box"></div>
+
+      <form id="checkout-form" class="modal-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="checkout-domain">Website domain</label>
+            <input type="text" id="checkout-domain" required placeholder="yourbusiness.com" />
+          </div>
+          <div class="form-field">
+            <label for="checkout-region">Target region</label>
+            <select id="checkout-region">
+              <option value="Global">Global (Worldwide)</option>
+              <option value="North America">North America</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Europe">Europe</option>
+              <option value="APAC">Asia-Pacific</option>
+              <option value="MENA">Middle East &amp; Africa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="checkout-name">Your name</label>
+            <input type="text" id="checkout-name" placeholder="Alex Morgan" />
+          </div>
+          <div class="form-field">
+            <label for="checkout-email">Work email (for receipts &amp; live links)</label>
+            <input type="email" id="checkout-email" required placeholder="alex@company.com" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="checkout-notes">Editorial brief or key talking points (optional)</label>
+          <textarea id="checkout-notes" rows="3" placeholder="Mention our SOC2 certification, key product launch, or preferred brand phrasing..."></textarea>
+        </div>
+
+        <div id="checkout-error" class="alert-error hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="checkout-modal">Cancel</button>
+          <button type="submit" id="checkout-submit-btn" class="btn btn-primary">
+            Proceed to Payment
+          </button>
+        </div>
+
+        <p id="checkout-stripe-note" class="checkout-footnote">
+          Encrypted payment via Stripe. Instant order confirmation &amp; tracking link.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Order Tracking Portal Modal -->
+  <div id="orders-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="orders-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Customer Portal</p>
+          <h3 id="orders-modal-title">Track Orders &amp; Live AI Citations</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="orders-modal" aria-label="Close">×</button>
+      </div>
+
+      <form id="order-lookup-form" class="lookup-bar">
+        <input
+          type="text"
+          id="order-lookup-input"
+          placeholder="Enter Order ID (ord_...) or your email address"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-sm">Look up</button>
+      </form>
+
+      <div id="orders-banner" class="alert-success hidden"></div>
+      <div id="orders-error" class="alert-error hidden"></div>
+      <div id="orders-content" class="orders-content">
+        <p class="empty-state">Enter your Order ID or email above to inspect publication status and live indexed URLs.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

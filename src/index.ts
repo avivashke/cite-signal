@@ -1,0 +1,33 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import type { Env } from './types';
+import { scanRoutes } from './routes/scan';
+import { checkoutRoutes } from './routes/checkout';
+import { activityRoutes } from './routes/activity';
+import { adminRoutes } from './routes/admin';
+
+const app = new Hono<{ Bindings: Env }>();
+
+app.use('/api/*', cors());
+
+app.get('/api/health', (c) => {
+  return c.json({
+    ok: true,
+    service: c.env.APP_NAME || 'CiteSignal',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.route('/api', scanRoutes);
+app.route('/api', checkoutRoutes);
+app.route('/api', activityRoutes);
+app.route('/api/admin', adminRoutes);
+
+app.all('*', async (c) => {
+  if (c.env.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+  return c.text('Not Found', 404);
+});
+
+export default app;

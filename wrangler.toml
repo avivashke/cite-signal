@@ -1,0 +1,18 @@
+name = "citesignal"
+main = "src/index.ts"
+compatibility_date = "2025-01-29"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "citesignal-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+APP_NAME = "CiteSignal"
+APP_URL = "https://citesignal.workers.dev"
+DEFAULT_CURRENCY = "USD"
