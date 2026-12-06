@@ -25,6 +25,11 @@ app.route('/api/admin', adminRoutes);
 
 app.all('*', async (c) => {
   if (c.env.ASSETS) {
+    const url = new URL(c.req.url);
+    if (url.pathname === '/terms' || url.pathname === '/privacy' || url.pathname === '/refunds') {
+      url.pathname = `${url.pathname}.html`;
+      return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));
+    }
     return c.env.ASSETS.fetch(c.req.raw);
   }
   return c.text('Not Found', 404);
