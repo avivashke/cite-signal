@@ -16,7 +16,7 @@ const ALLOWED_EVENTS = new Set([
 
 analyticsRoutes.get('/public-config', (c) => {
   return c.json({
-    ownerEmail: c.env.OWNER_EMAIL || 'avivashke95@gmail.com',
+    supportEmail: 'support@cite-signal.com',
     whatsappNumber: (c.env.WHATSAPP_NUMBER || '').replace(/[^\d]/g, ''),
     hasGemini: Boolean(c.env.GEMINI_API_KEY),
   });
