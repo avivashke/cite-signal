@@ -690,30 +690,113 @@
     }
   }
 
-  // Load public WhatsApp & contact config
+  // Load public WhatsApp & contact config + wire in-page WhatsApp Chat Bubble Widget
+  let whatsappNumber = '972586735953';
+
+  function buildWhatsAppUrl(text) {
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+  }
+
   async function loadPublicConfig() {
     try {
       const res = await fetch('/api/public-config');
       if (!res.ok) return;
       const cfg = await res.json();
-      const waBtn = $('whatsapp-float-btn');
-      if (waBtn && cfg.whatsappNumber) {
-        const msg = encodeURIComponent('Hi CiteSignal team, I have a question about AI Visibility & PR articles.');
-        waBtn.href = `https://wa.me/${cfg.whatsappNumber}?text=${msg}`;
-        waBtn.target = '_blank';
+      if (cfg.whatsappNumber) {
+        whatsappNumber = cfg.whatsappNumber;
+      }
+      const extLink = $('wa-open-external');
+      if (extLink) {
+        extLink.href = buildWhatsAppUrl('Hi CiteSignal team, I have a question about AI Visibility & PR articles.');
       }
     } catch {
-      // Keep fallback link to #contact
+      // Keep default WhatsApp number
     }
   }
 
-  // Track button clicks & WhatsApp clicks
-  document.addEventListener('click', (e) => {
-    const wa = e.target.closest('#whatsapp-float-btn');
-    if (wa) {
-      trackEvent('whatsapp_click', 'Floating WhatsApp');
-      return;
+  const waToggleBtn = $('whatsapp-float-btn');
+  const waWidget = $('wa-chat-widget');
+  const waCloseBtn = $('wa-widget-close');
+  const waForm = $('wa-chat-form');
+  const waInput = $('wa-chat-input');
+  const waMessages = $('wa-chat-messages');
+
+  function toggleWaWidget(forceState) {
+    if (!waWidget || !waToggleBtn) return;
+    const willOpen = forceState !== undefined ? forceState : waWidget.classList.contains('hidden');
+    waWidget.classList.toggle('hidden', !willOpen);
+    waToggleBtn.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      trackEvent('whatsapp_click', 'Open In-Page Chat Widget');
+      waInput?.focus();
     }
+  }
+
+  if (waToggleBtn) {
+    waToggleBtn.addEventListener('click', () => toggleWaWidget());
+  }
+  if (waCloseBtn) {
+    waCloseBtn.addEventListener('click', () => toggleWaWidget(false));
+  }
+
+  function appendWaBubble(text, isOutgoing) {
+    if (!waMessages) return;
+    const div = document.createElement('div');
+    div.className = `wa-bubble ${isOutgoing ? 'wa-bubble-out' : 'wa-bubble-in'}`;
+    div.textContent = text;
+    waMessages.appendChild(div);
+    waMessages.scrollTop = waMessages.scrollHeight;
+  }
+
+  async function sendInPageChatMessage(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    appendWaBubble(clean, true);
+    if (waInput) waInput.value = '';
+    trackEvent('whatsapp_click', 'Sent Chat Bubble Message');
+
+    const extLink = $('wa-open-external');
+    if (extLink) extLink.href = buildWhatsAppUrl(clean);
+
+    // Save message to D1 & alert owner email while keeping user on the page
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Website Chat Visitor',
+          email: 'chat-visitor@cite-signal.com',
+          domain: state.currentScan?.domain || '',
+          message: `[WhatsApp Bubble] ${clean}`,
+        }),
+      });
+    } catch {
+      // Non-blocking
+    }
+
+    const replyDiv = document.createElement('div');
+    replyDiv.className = 'wa-bubble wa-bubble-in';
+    replyDiv.innerHTML = `Got it! We received your message right here. Want an instant live WhatsApp reply? <a href="${escapeHtml(buildWhatsAppUrl(clean))}" target="_blank" rel="noopener noreferrer" style="color:#075e54;font-weight:700">Continue in WhatsApp ↗</a>`;
+    waMessages.appendChild(replyDiv);
+    waMessages.scrollTop = waMessages.scrollHeight;
+  }
+
+  if (waForm) {
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendInPageChatMessage(waInput?.value || '');
+    });
+  }
+
+  document.querySelectorAll('[data-wa-quick]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      sendInPageChatMessage(chip.getAttribute('data-wa-quick') || '');
+    });
+  });
+
+  // Track button clicks
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#whatsapp-float-btn')) return;
     const btn = e.target.closest('button, a.btn');
     if (btn) {
       const label = (btn.textContent || btn.getAttribute('aria-label') || '').trim().slice(0, 80);
