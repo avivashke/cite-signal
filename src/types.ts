@@ -4,6 +4,9 @@ export interface Env {
   APP_NAME: string;
   APP_URL: string;
   DEFAULT_CURRENCY: string;
+  OWNER_EMAIL: string;
+  WHATSAPP_NUMBER: string;
+  EMAIL_FROM?: string;
   PADDLE_ENV?: 'sandbox' | 'production';
   PADDLE_CLIENT_TOKEN?: string;
   PADDLE_API_KEY?: string;
@@ -12,6 +15,8 @@ export interface Env {
   PADDLE_PRICE_GROWTH_10?: string;
   PADDLE_PRICE_SCALE_25?: string;
   PADDLE_PRICE_CITATION_GUARD?: string;
+  GEMINI_API_KEY?: string;
+  RESEND_API_KEY?: string;
   ADMIN_SECRET?: string;
 }
 
@@ -61,6 +66,7 @@ export interface ScanResult {
   region: string;
   summary: string;
   geoScore: number;
+  aiProvider?: 'gemini' | 'pollinations-free' | 'template';
   scoreBreakdown: {
     entityClarity: number;
     structuredData: number;

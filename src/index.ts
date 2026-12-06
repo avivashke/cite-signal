@@ -5,6 +5,8 @@ import { scanRoutes } from './routes/scan';
 import { checkoutRoutes } from './routes/checkout';
 import { activityRoutes } from './routes/activity';
 import { adminRoutes } from './routes/admin';
+import { analyticsRoutes } from './routes/analytics';
+import { buildAndSendDailyDigest } from './services/email';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -21,12 +23,18 @@ app.get('/api/health', (c) => {
 app.route('/api', scanRoutes);
 app.route('/api', checkoutRoutes);
 app.route('/api', activityRoutes);
+app.route('/api', analyticsRoutes);
 app.route('/api/admin', adminRoutes);
 
 app.all('*', async (c) => {
   if (c.env.ASSETS) {
     const url = new URL(c.req.url);
-    if (url.pathname === '/terms' || url.pathname === '/privacy' || url.pathname === '/refunds') {
+    if (
+      url.pathname === '/terms' ||
+      url.pathname === '/privacy' ||
+      url.pathname === '/refunds' ||
+      url.pathname === '/admin'
+    ) {
       url.pathname = `${url.pathname}.html`;
       return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));
     }
@@ -35,4 +43,9 @@ app.all('*', async (c) => {
   return c.text('Not Found', 404);
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(buildAndSendDailyDigest(env));
+  },
+};

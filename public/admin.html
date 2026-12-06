@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CiteSignal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .admin-wrap { padding: 36px 0 80px; }
+    .admin-login-card { max-width: 420px; margin: 72px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md); }
+    .admin-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+    .admin-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+    .admin-kpi strong { display: block; font-family: var(--font-mono); font-size: 26px; }
+    .admin-kpi span { font-size: 12.5px; color: var(--ink-muted); }
+    .admin-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .admin-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 22px; }
+    .admin-section h2 { font-size: 18px; margin-bottom: 14px; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .admin-table th, .admin-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .admin-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .art-edit-box { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-top: 12px; background: var(--bg); }
+    .art-edit-row { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; margin-bottom: 10px; }
+    .art-checks { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin: 10px 0; }
+    .art-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .status-chip { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: var(--surface-muted); }
+    @media (max-width: 900px) { .admin-grid { grid-template-columns: repeat(2, 1fr); } .art-edit-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <span class="brand-mark">CS</span>
+        <span class="brand-name">CiteSignal</span>
+        <span class="brand-tag">Admin</span>
+      </a>
+      <div class="header-actions">
+        <a href="/" class="btn btn-ghost btn-sm">← Live Site</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="container">
+      <!-- Login -->
+      <section id="login-view" class="admin-login-card">
+        <p class="eyebrow">Protected Access</p>
+        <h1 style="font-family:var(--font-serif);font-size:28px;font-weight:500;margin-bottom:8px">Admin Dashboard</h1>
+        <p class="meta-text" style="margin-bottom:18px">Enter your CiteSignal Admin Secret to manage orders, AI articles, analytics, and daily digests.</p>
+        <form id="admin-login-form" class="modal-form">
+          <div class="form-field">
+            <label for="admin-secret-input">Admin Secret</label>
+            <input type="password" id="admin-secret-input" required placeholder="••••••••••••" />
+          </div>
+          <div id="login-error" class="alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary">Unlock Dashboard</button>
+        </form>
+      </section>
+
+      <!-- Main Dashboard -->
+      <section id="dashboard-view" class="hidden">
+        <div class="admin-bar">
+          <div>
+            <p class="eyebrow">Operations &amp; Analytics (Last 24h)</p>
+            <h1 style="font-family:var(--font-serif);font-size:32px;font-weight:500">CiteSignal Command Center</h1>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <span id="cfg-badges" class="meta-text" style="align-self:center"></span>
+            <button type="button" id="send-digest-btn" class="btn btn-secondary btn-sm">Send Daily Digest Email Now</button>
+            <button type="button" id="refresh-btn" class="btn btn-ghost btn-sm">Refresh</button>
+          </div>
+        </div>
+
+        <div id="admin-toast" class="alert-success hidden"></div>
+
+        <div class="admin-grid">
+          <div class="admin-kpi"><strong id="kpi-views">0</strong><span>Pageviews (24h)</span></div>
+          <div class="admin-kpi"><strong id="kpi-clicks">0</strong><span>Button Clicks (24h)</span></div>
+          <div class="admin-kpi"><strong id="kpi-scans">0</strong><span>Sites Scanned (24h)</span></div>
+          <div class="admin-kpi"><strong id="kpi-wa">0</strong><span>WhatsApp Clicks (24h)</span></div>
+          <div class="admin-kpi"><strong id="kpi-orders">0</strong><span>Total Orders</span></div>
+        </div>
+
+        <!-- Orders -->
+        <div class="admin-section">
+          <h2>Orders &amp; Article Fulfillment</h2>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Domain</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+          <div id="order-detail-panel" class="hidden" style="margin-top:20px"></div>
+        </div>
+
+        <!-- Contact Messages -->
+        <div class="admin-section">
+          <h2>Contact Form Messages</h2>
+          <div id="contacts-list"></div>
+        </div>
+
+        <!-- Recent Scans -->
+        <div class="admin-section">
+          <h2>Recent Scanned Websites</h2>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Industry</th>
+                  <th>Region</th>
+                  <th>GEO Score</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="scans-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'citesignal_admin_secret';
+      const $ = (id) => document.getElementById(id);
+      let adminSecret = sessionStorage.getItem(STORAGE_KEY) || '';
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-secret': adminSecret,
+            ...(opts.headers || {}),
+          },
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Request failed');
+        return data;
+      }
+
+      function toast(msg) {
+        const el = $('admin-toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 5000);
+      }
+
+      async function loadOverview() {
+        const data = await api('/api/admin/overview');
+        $('login-view').classList.add('hidden');
+        $('dashboard-view').classList.remove('hidden');
+        $('logout-btn').classList.remove('hidden');
+
+        const a24 = data.analytics24h || {};
+        $('kpi-views').textContent = String(a24.pageview || 0);
+        $('kpi-clicks').textContent = String(a24.click || 0);
+        $('kpi-scans').textContent = String(a24.scan || 0);
+        $('kpi-wa').textContent = String(a24.whatsapp_click || 0);
+        $('kpi-orders').textContent = String((data.orders || []).length);
+
+        const cfg = data.config || {};
+        $('cfg-badges').textContent = `AI: ${cfg.hasGemini ? 'Gemini Connected' : 'Free Web AI'} · Email: ${cfg.hasResend ? 'Resend Connected' : 'Not configured'}`;
+
+        const orders = data.orders || [];
+        $('orders-tbody').innerHTML = orders.length
+          ? orders
+              .map(
+                (o) => `
+                  <tr>
+                    <td><code>${esc(o.id)}</code></td>
+                    <td>${esc(o.customer_email)}</td>
+                    <td><strong>${esc(o.domain)}</strong></td>
+                    <td>${esc(o.plan_id)} (${o.article_count})</td>
+                    <td>${(Number(o.amount_cents || 0) / 100).toFixed(2)} ${esc(o.currency)}</td>
+                    <td><span class="status-chip">${esc(o.status)}</span></td>
+                    <td><button type="button" class="btn btn-ghost btn-sm" data-inspect="${esc(o.id)}">Manage</button></td>
+                  </tr>
+                `
+              )
+              .join('')
+          : '<tr><td colspan="7" class="meta-text">No orders yet.</td></tr>';
+
+        document.querySelectorAll('[data-inspect]').forEach((btn) => {
+          btn.addEventListener('click', () => inspectOrder(btn.getAttribute('data-inspect')));
+        });
+
+        const contacts = data.contacts || [];
+        $('contacts-list').innerHTML = contacts.length
+          ? contacts
+              .map(
+                (m) => `
+                  <div class="art-edit-box">
+                    <strong>${esc(m.name)}</strong> (${esc(m.email)}) ${m.domain ? `· <code>${esc(m.domain)}</code>` : ''}
+                    <div class="meta-text" style="margin:4px 0 8px">${esc(m.created_at)}</div>
+                    <p style="margin:0;font-size:14px">${esc(m.message)}</p>
+                  </div>
+                `
+              )
+              .join('')
+          : '<p class="meta-text">No contact messages yet.</p>';
+
+        const scans = data.recentScans || [];
+        $('scans-tbody').innerHTML = scans.length
+          ? scans
+              .map(
+                (s) => `
+                  <tr>
+                    <td><strong>${esc(s.domain)}</strong></td>
+                    <td>${esc(s.industry)}</td>
+                    <td>${esc(s.region)}</td>
+                    <td><code>${s.geo_score}/100</code></td>
+                    <td class="meta-text">${esc(s.created_at)}</td>
+                  </tr>
+                `
+              )
+              .join('')
+          : '<tr><td colspan="5" class="meta-text">No scans yet.</td></tr>';
+      }
+
+      async function inspectOrder(orderId) {
+        const { order, articles } = await api(`/api/admin/orders/${encodeURIComponent(orderId)}`);
+        const panel = $('order-detail-panel');
+        panel.classList.remove('hidden');
+
+        panel.innerHTML = `
+          <div style="border-top:2px solid var(--border);padding-top:18px">
+            <div class="admin-bar" style="margin-bottom:10px">
+              <h3>Order ${esc(order.id)} — ${esc(order.domain)} (${esc(order.customer_email)})</h3>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select id="order-status-select" class="currency-select">
+                  ${['pending', 'paid', 'in_production', 'published', 'canceled']
+                    .map((st) => `<option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>`)
+                    .join('')}
+                </select>
+                <button type="button" id="save-order-status-btn" class="btn btn-primary btn-sm">Update Order Status</button>
+              </div>
+            </div>
+            ${articles
+              .map(
+                (a) => `
+                  <div class="art-edit-box" data-article-box="${esc(a.id)}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+                      <strong>${a.position}. ${esc(a.format_type)}</strong>
+                      <button type="button" class="btn btn-secondary btn-sm" data-gen-ai="${esc(a.id)}">✨ Write Full 800-Word AI Article</button>
+                    </div>
+                    <div class="art-edit-row">
+                      <input type="text" data-field="title" value="${esc(a.title)}" class="editor-input" style="font-size:15px;font-family:var(--font-sans)" />
+                      <select data-field="status" class="currency-select">
+                        ${['queued', 'writing', 'review', 'published', 'indexed']
+                          .map((st) => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`)
+                          .join('')}
+                      </select>
+                      <button type="button" class="btn btn-primary btn-sm" data-save-art="${esc(a.id)}">Save</button>
+                    </div>
+                    <input type="url" data-field="published_url" value="${esc(a.published_url || '')}" placeholder="https://publisher-site.com/live-article-url" class="editor-input" style="font-size:13.5px;font-family:var(--font-mono);margin-bottom:8px" />
+                    <textarea data-field="body" rows="5" class="editor-textarea" style="font-size:13.5px">${esc(a.body)}</textarea>
+                    <div class="art-checks">
+                      <label><input type="checkbox" data-field="indexed_google" ${a.indexed_google ? 'checked' : ''} /> Google Indexed</label>
+                      <label><input type="checkbox" data-field="cited_chatgpt" ${a.cited_chatgpt ? 'checked' : ''} /> ChatGPT Cited</label>
+                      <label><input type="checkbox" data-field="cited_gemini" ${a.cited_gemini ? 'checked' : ''} /> Gemini Cited</label>
+                      <label><input type="checkbox" data-field="cited_perplexity" ${a.cited_perplexity ? 'checked' : ''} /> Perplexity Cited</label>
+                    </div>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        `;
+
+        $('save-order-status-btn').addEventListener('click', async () => {
+          await api(`/api/admin/orders/${encodeURIComponent(order.id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: $('order-status-select').value }),
+          });
+          toast('Order status updated!');
+          loadOverview();
+        });
+
+        panel.querySelectorAll('[data-save-art]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const artId = btn.getAttribute('data-save-art');
+            const box = panel.querySelector(`[data-article-box="${artId}"]`);
+            await api(`/api/admin/articles/${encodeURIComponent(artId)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({
+                title: box.querySelector('[data-field="title"]').value,
+                status: box.querySelector('[data-field="status"]').value,
+                published_url: box.querySelector('[data-field="published_url"]').value,
+                body: box.querySelector('[data-field="body"]').value,
+                indexed_google: box.querySelector('[data-field="indexed_google"]').checked,
+                cited_chatgpt: box.querySelector('[data-field="cited_chatgpt"]').checked,
+                cited_gemini: box.querySelector('[data-field="cited_gemini"]').checked,
+                cited_perplexity: box.querySelector('[data-field="cited_perplexity"]').checked,
+              }),
+            });
+            toast('Article saved to Cloudflare D1!');
+          });
+        });
+
+        panel.querySelectorAll('[data-gen-ai]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const artId = btn.getAttribute('data-gen-ai');
+            const box = panel.querySelector(`[data-article-box="${artId}"]`);
+            btn.disabled = true;
+            btn.textContent = 'Generating with AI…';
+            try {
+              const res = await api(`/api/admin/articles/${encodeURIComponent(artId)}/generate`, {
+                method: 'POST',
+              });
+              box.querySelector('[data-field="body"]').value = res.body;
+              toast(`Full article written via ${res.provider}!`);
+            } catch (err) {
+              toast(err.message);
+            } finally {
+              btn.disabled = false;
+              btn.textContent = '✨ Write Full 800-Word AI Article';
+            }
+          });
+        });
+      }
+
+      $('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('login-error').classList.add('hidden');
+        adminSecret = $('admin-secret-input').value.trim();
+        try {
+          await loadOverview();
+          sessionStorage.setItem(STORAGE_KEY, adminSecret);
+        } catch (err) {
+          $('login-error').textContent = err.message || 'Invalid Admin Secret.';
+          $('login-error').classList.remove('hidden');
+        }
+      });
+
+      $('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem(STORAGE_KEY);
+        window.location.reload();
+      });
+
+      $('refresh-btn').addEventListener('click', () => loadOverview());
+
+      $('send-digest-btn').addEventListener('click', async () => {
+        const btn = $('send-digest-btn');
+        btn.disabled = true;
+        try {
+          const res = await api('/api/admin/digest/send', { method: 'POST' });
+          toast(
+            res.sent
+              ? 'Daily digest email sent to your inbox!'
+              : `Digest compiled (${res.summary.pageviews} views), but email not sent yet: ${res.error}`
+          );
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      if (adminSecret) {
+        loadOverview().catch(() => {
+          sessionStorage.removeItem(STORAGE_KEY);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

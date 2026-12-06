@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { Env } from '../types';
 import { scanWebsite } from '../services/scanner';
+import { generateAiArticlePreviews } from '../services/ai';
 
 export const scanRoutes = new Hono<{ Bindings: Env }>();
 
@@ -10,7 +11,27 @@ scanRoutes.post('/scan', async (c) => {
     const rawDomain = body.domain || '';
     const region = body.region || 'Global';
 
-    const result = await scanWebsite(rawDomain, region);
+    const baseResult = await scanWebsite(rawDomain, region);
+
+    // Upgrade previews using Gemini API (primary) or Pollinations Free Web AI (fallback)
+    const { previews: aiPreviews, aiProvider } = await generateAiArticlePreviews(
+      {
+        brandName: baseResult.brandName,
+        domain: baseResult.domain,
+        industry: baseResult.industry,
+        region: baseResult.region,
+        summary: baseResult.summary,
+        headings: baseResult.signals.headings,
+      },
+      c.env,
+      baseResult.previews
+    );
+
+    const result = {
+      ...baseResult,
+      previews: aiPreviews,
+      aiProvider,
+    };
 
     // Persist scan in Cloudflare D1
     await c.env.DB.prepare(
@@ -35,14 +56,22 @@ scanRoutes.post('/scan', async (c) => {
       )
       .run();
 
-    // Record in live global activity feed
+    // Record in live global activity feed & analytics
     const actId = `act_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
-    await c.env.DB.prepare(
-      `INSERT INTO activity_feed (id, domain, industry, country_code, location_label, event_type, article_count)
-       VALUES (?, ?, ?, ?, ?, 'scanned', 5)`
-    )
-      .bind(actId, result.domain, result.industry, 'GL', region)
-      .run();
+    const cf = (c.req.raw as unknown as { cf?: { country?: string } }).cf;
+    const country = cf?.country || 'GL';
+    const evtId = `evt_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`;
+
+    await c.env.DB.batch([
+      c.env.DB.prepare(
+        `INSERT INTO activity_feed (id, domain, industry, country_code, location_label, event_type, article_count)
+         VALUES (?, ?, ?, ?, ?, 'scanned', 5)`
+      ).bind(actId, result.domain, result.industry, country, region),
+      c.env.DB.prepare(
+        `INSERT INTO analytics_events (id, event_type, label, path, country)
+         VALUES (?, 'scan', ?, '/', ?)`
+      ).bind(evtId, result.domain, country),
+    ]);
 
     return c.json(result, 200);
   } catch (err) {

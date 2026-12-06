@@ -704,9 +704,105 @@
     );
   }
 
+  // Lightweight Analytics Tracker (stored in Cloudflare D1 for Daily Digest)
+  function trackEvent(eventType, label) {
+    try {
+      const payload = JSON.stringify({
+        eventType,
+        label: label || '',
+        path: window.location.pathname,
+        referrer: document.referrer || '',
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        });
+      }
+    } catch {
+      // Never block UI on analytics
+    }
+  }
+
+  // Load public WhatsApp & contact config
+  async function loadPublicConfig() {
+    try {
+      const res = await fetch('/api/public-config');
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const waBtn = $('whatsapp-float-btn');
+      if (waBtn && cfg.whatsappNumber) {
+        const msg = encodeURIComponent('Hi CiteSignal team, I have a question about AI Visibility & PR articles.');
+        waBtn.href = `https://wa.me/${cfg.whatsappNumber}?text=${msg}`;
+        waBtn.target = '_blank';
+      }
+    } catch {
+      // Keep fallback link to #contact
+    }
+  }
+
+  // Track button clicks & WhatsApp clicks
+  document.addEventListener('click', (e) => {
+    const wa = e.target.closest('#whatsapp-float-btn');
+    if (wa) {
+      trackEvent('whatsapp_click', 'Floating WhatsApp');
+      return;
+    }
+    const btn = e.target.closest('button, a.btn');
+    if (btn) {
+      const label = (btn.textContent || btn.getAttribute('aria-label') || '').trim().slice(0, 80);
+      if (label) trackEvent('click', label);
+    }
+  });
+
+  // Contact Form Submission
+  const contactForm = $('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('contact-submit-btn');
+      const okEl = $('contact-success');
+      const errEl = $('contact-error');
+      okEl.classList.add('hidden');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: $('contact-name').value.trim(),
+            email: $('contact-email').value.trim(),
+            domain: $('contact-domain').value.trim(),
+            message: $('contact-message').value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not send message.');
+        okEl.textContent = 'Message sent! Our team will reply to your email shortly.';
+        okEl.classList.remove('hidden');
+        contactForm.reset();
+      } catch (err) {
+        errEl.textContent = err.message || 'Could not send message.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+      }
+    });
+  }
+
   // Initial boot
   renderHistory();
   loadPlans();
   loadStats();
   loadActivity();
+  loadPublicConfig();
+  trackEvent('pageview', document.title);
 })();

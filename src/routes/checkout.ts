@@ -9,6 +9,7 @@ import {
 } from '../services/catalog';
 import { normalizeDomainInput, scanWebsite } from '../services/scanner';
 import { createPaddleTransaction, verifyPaddleWebhookSignature } from '../services/paddle';
+import { sendEmail } from '../services/email';
 
 export const checkoutRoutes = new Hono<{ Bindings: Env }>();
 
@@ -284,10 +285,20 @@ checkoutRoutes.post('/webhooks/paddle', async (c) => {
         .run();
 
       const orderRow = await c.env.DB.prepare(
-        'SELECT domain, target_region, article_count FROM orders WHERE id = ?'
+        'SELECT id, customer_email, domain, brand_name, plan_id, target_region, article_count, amount_cents, currency FROM orders WHERE id = ?'
       )
         .bind(orderId)
-        .first<{ domain: string; target_region: string; article_count: number }>();
+        .first<{
+          id: string;
+          customer_email: string;
+          domain: string;
+          brand_name: string;
+          plan_id: string;
+          target_region: string;
+          article_count: number;
+          amount_cents: number;
+          currency: string;
+        }>();
 
       if (orderRow) {
         const actId = `act_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
@@ -297,6 +308,41 @@ checkoutRoutes.post('/webhooks/paddle', async (c) => {
         )
           .bind(actId, orderRow.domain, orderRow.target_region, orderRow.article_count)
           .run();
+
+        const amountText = `${(orderRow.amount_cents / 100).toFixed(2)} ${orderRow.currency}`;
+        const ownerEmail = c.env.OWNER_EMAIL || 'avivashke95@gmail.com';
+        const appUrl = c.env.APP_URL || 'https://cite-signal.com';
+
+        await Promise.all([
+          sendEmail(c.env, {
+            to: ownerEmail,
+            subject: `[CiteSignal PAID ORDER] ${orderRow.domain} — ${amountText} (${orderRow.article_count} articles)`,
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
+                <h2>New Paid Order on CiteSignal!</h2>
+                <p><strong>Order ID:</strong> ${orderRow.id}</p>
+                <p><strong>Customer:</strong> ${orderRow.customer_email}</p>
+                <p><strong>Domain:</strong> ${orderRow.domain} (${orderRow.target_region})</p>
+                <p><strong>Plan:</strong> ${orderRow.plan_id} (${orderRow.article_count} articles)</p>
+                <p><strong>Amount Paid:</strong> ${amountText}</p>
+                <p><a href="${appUrl}/admin">Open Admin Dashboard to fulfill &amp; publish →</a></p>
+              </div>
+            `,
+          }),
+          sendEmail(c.env, {
+            to: orderRow.customer_email,
+            subject: `Order Confirmed — Your ${orderRow.article_count} GEO PR Articles for ${orderRow.domain}`,
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
+                <h2>Thank you for ordering with CiteSignal!</h2>
+                <p>We have received your payment (${amountText}) for <strong>${orderRow.domain}</strong>. Your ${orderRow.article_count} GEO-optimized PR articles are now in production.</p>
+                <p><strong>Order ID:</strong> ${orderRow.id}</p>
+                <p>Track publication status and live indexed links anytime in your Customer Portal:</p>
+                <p><a href="${appUrl}/?checkout=success&order=${orderRow.id}">Track Your Order →</a></p>
+              </div>
+            `,
+          }),
+        ]);
       }
     }
   } else if (eventType === 'subscription.canceled') {
