@@ -1,0 +1,24 @@
+{
+  "name": "CiteSignal — Global AI Visibility & PR",
+  "short_name": "CiteSignal",
+  "description": "Get your brand cited by Google, ChatGPT, Gemini & Perplexity. Scan any site and preview 5 GEO PR articles free.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf9f6",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

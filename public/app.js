@@ -798,6 +798,99 @@
     });
   }
 
+  // Mobile Navigation Drawer
+  const mobileMenuBtn = $('mobile-menu-btn');
+  const mobileDrawer = $('mobile-nav-drawer');
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const mobileOrdersBtn = $('mobile-orders-btn');
+  if (mobileOrdersBtn) {
+    mobileOrdersBtn.addEventListener('click', () => openOrdersModal());
+  }
+
+  // PWA Service Worker & Mobile Install App Experience (Android + iOS)
+  let deferredInstallPrompt = null;
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const isMobileViewport = window.matchMedia('(max-width: 900px)').matches;
+  const installDismissed = localStorage.getItem('citesignal_install_dismissed') === '1';
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+
+  function showInstallUi() {
+    if (isStandalone) return;
+    const headerBtn = $('header-install-btn');
+    if (headerBtn) headerBtn.classList.remove('hidden');
+    if (isMobileViewport && !installDismissed) {
+      const bar = $('mobile-install-bar');
+      if (bar) {
+        bar.classList.remove('hidden');
+        document.body.classList.add('has-install-bar');
+      }
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    showInstallUi();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    $('mobile-install-bar')?.classList.add('hidden');
+    $('header-install-btn')?.classList.add('hidden');
+    document.body.classList.remove('has-install-bar');
+    trackEvent('click', 'PWA Installed');
+  });
+
+  // Show install bar on mobile Safari (iOS) or mobile browsers even before prompt fires
+  if (!isStandalone && (isIos || isMobileViewport)) {
+    showInstallUi();
+  }
+
+  document.querySelectorAll('.install-trigger').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      trackEvent('click', 'Install Mobile App');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (isIos) {
+        $('ios-install-modal')?.classList.remove('hidden');
+        return;
+      }
+      $('ios-install-modal')?.classList.remove('hidden');
+    });
+  });
+
+  const dismissBarBtn = $('dismiss-install-bar');
+  if (dismissBarBtn) {
+    dismissBarBtn.addEventListener('click', () => {
+      $('mobile-install-bar')?.classList.add('hidden');
+      document.body.classList.remove('has-install-bar');
+      localStorage.setItem('citesignal_install_dismissed', '1');
+    });
+  }
+
   // Initial boot
   renderHistory();
   loadPlans();
