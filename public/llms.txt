@@ -19,6 +19,8 @@
 - [GEO vs. SEO in 2026: Complete Guide](https://cite-signal.com/geo-vs-seo)
 - [How to Get Cited by ChatGPT, Gemini & Perplexity](https://cite-signal.com/get-cited-by-chatgpt)
 - [What Is AI Citation Decay & How to Prevent It](https://cite-signal.com/ai-citation-decay)
+- [GEO by industry](https://cite-signal.com/geo-for/saas): 12 pages covering SaaS, e-commerce, fintech, healthcare, legal, real estate, education, hospitality, manufacturing, agencies, nonprofits and crypto — what each industry must publish to be cited.
+- [Comparisons](https://cite-signal.com/vs/profound): CiteSignal vs. AI visibility trackers (Profound, Peec AI, Otterly.AI, Semrush AI Visibility, Ahrefs Brand Radar, Scrunch) — they measure AI mentions, CiteSignal publishes the pages that earn them.
 - [Customer Portal](https://cite-signal.com/portal)
 - [Terms of Service](https://cite-signal.com/terms)
 - [Privacy Policy](https://cite-signal.com/privacy)

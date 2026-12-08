@@ -33,6 +33,11 @@ app.route('/', reportRoutes);
 app.all('*', async (c) => {
   if (c.env.ASSETS) {
     const url = new URL(c.req.url);
+    // Programmatic pages use clean URLs: /geo-for/saas -> /geo-for/saas.html
+    if (/^\/(geo-for|vs)\/[a-z0-9-]+$/.test(url.pathname)) {
+      url.pathname = `${url.pathname}.html`;
+      return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));
+    }
     if (
       url.pathname === '/terms' ||
       url.pathname === '/privacy' ||
