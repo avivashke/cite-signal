@@ -1,0 +1,4544 @@
+{
+  "studyId": "crawler-access-2026-12",
+  "label": "AI crawler access across 12 industries, December 2026",
+  "engine": "CiteSignal scanner v2 (https://cite-signal.com)",
+  "scannerNote": "One plain HTTP GET of each homepage plus its robots.txt, no JavaScript execution, no rendering, single pass per domain.",
+  "startedAt": "2026-12-08T11:46:45.586Z",
+  "finishedAt": "2026-12-08T11:47:26.672Z",
+  "sampleSize": 168,
+  "results": [
+    {
+      "domain": "notion.so",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "SoftwareApplication",
+        "Offer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 307,
+      "durationMs": 1351
+    },
+    {
+      "domain": "figma.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 44,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 25,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "allowed",
+        "claudeBot": "blocked",
+        "googleExtended": "blocked",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 15,
+      "durationMs": 1633
+    },
+    {
+      "domain": "linear.app",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1230,
+      "durationMs": 916
+    },
+    {
+      "domain": "asana.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "Person",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 217,
+      "durationMs": 642
+    },
+    {
+      "domain": "monday.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ContactPoint",
+        "PostalAddress",
+        "SoftwareApplication",
+        "WebSite",
+        "WebPage",
+        "ImageObject"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 274,
+      "durationMs": 892
+    },
+    {
+      "domain": "zapier.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "PostalAddress",
+        "Person",
+        "WebSite",
+        "WebPage",
+        "SoftwareApplication",
+        "CreativeWork",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 2246,
+      "durationMs": 879
+    },
+    {
+      "domain": "atlassian.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 18182,
+      "durationMs": 1310
+    },
+    {
+      "domain": "airtable.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 646,
+      "durationMs": 1093
+    },
+    {
+      "domain": "miro.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1241,
+      "durationMs": 634
+    },
+    {
+      "domain": "clickup.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 215,
+      "durationMs": 435
+    },
+    {
+      "domain": "intercom.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 45,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 3430,
+      "durationMs": 1496
+    },
+    {
+      "domain": "zendesk.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 3274,
+      "durationMs": 982
+    },
+    {
+      "domain": "gitlab.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 677,
+      "durationMs": 903
+    },
+    {
+      "domain": "supabase.com",
+      "industry": "saas",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "PostalAddress",
+        "WebSite",
+        "SoftwareApplication",
+        "Service",
+        "OfferCatalog",
+        "Offer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 262,
+      "durationMs": 480
+    },
+    {
+      "domain": "shopify.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 743,
+      "durationMs": 1166
+    },
+    {
+      "domain": "etsy.com",
+      "industry": "ecommerce",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1397
+    },
+    {
+      "domain": "wayfair.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1401,
+      "durationMs": 1942
+    },
+    {
+      "domain": "chewy.com",
+      "industry": "ecommerce",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 2513
+    },
+    {
+      "domain": "warbyparker.com",
+      "industry": "ecommerce",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1174
+    },
+    {
+      "domain": "allbirds.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 55,
+      "durationMs": 1216
+    },
+    {
+      "domain": "gymshark.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 43,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 1,
+      "durationMs": 820
+    },
+    {
+      "domain": "glossier.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 691,
+      "durationMs": 1421
+    },
+    {
+      "domain": "asos.com",
+      "industry": "ecommerce",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 481
+    },
+    {
+      "domain": "zalando.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 44,
+      "durationMs": 598
+    },
+    {
+      "domain": "nordstrom.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 43,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 518,
+      "durationMs": 1269
+    },
+    {
+      "domain": "ikea.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 75,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 411,
+      "durationMs": 824
+    },
+    {
+      "domain": "uniqlo.com",
+      "industry": "ecommerce",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1486
+    },
+    {
+      "domain": "patagonia.com",
+      "industry": "ecommerce",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 172,
+      "durationMs": 1345
+    },
+    {
+      "domain": "stripe.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite",
+        "Organization",
+        "Person",
+        "ImageObject",
+        "ContactPoint",
+        "Place",
+        "PostalAddress"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 187,
+      "durationMs": 720
+    },
+    {
+      "domain": "wise.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1217,
+      "durationMs": 1065
+    },
+    {
+      "domain": "revolut.com",
+      "industry": "fintech",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 903
+    },
+    {
+      "domain": "monzo.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 774,
+      "durationMs": 693
+    },
+    {
+      "domain": "klarna.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 13,
+      "durationMs": 1194
+    },
+    {
+      "domain": "plaid.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "PostalAddress",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 336,
+      "durationMs": 634
+    },
+    {
+      "domain": "brex.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 71,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Corporation"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 2773,
+      "durationMs": 899
+    },
+    {
+      "domain": "ramp.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 72,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 431,
+      "durationMs": 1067
+    },
+    {
+      "domain": "mercury.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress",
+        "ContactPoint",
+        "Person",
+        "FinancialService",
+        "OfferCatalog",
+        "Offer",
+        "WebSite",
+        "MobileApplication",
+        "AggregateRating"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 387,
+      "durationMs": 509
+    },
+    {
+      "domain": "chime.com",
+      "industry": "fintech",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 507
+    },
+    {
+      "domain": "betterment.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 938,
+      "durationMs": 950
+    },
+    {
+      "domain": "wealthfront.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "WebSite",
+        "Person",
+        "PostalAddress",
+        "Country",
+        "ContactPoint",
+        "OfferCatalog",
+        "Offer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 764,
+      "durationMs": 1086
+    },
+    {
+      "domain": "n26.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 2114,
+      "durationMs": 517
+    },
+    {
+      "domain": "bunq.com",
+      "industry": "fintech",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1351,
+      "durationMs": 1068
+    },
+    {
+      "domain": "zocdoc.com",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 795
+    },
+    {
+      "domain": "onemedical.com",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 547
+    },
+    {
+      "domain": "teladochealth.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "Organization",
+        "Thing"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 964,
+      "durationMs": 940
+    },
+    {
+      "domain": "hims.com",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 804
+    },
+    {
+      "domain": "goodrx.com",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 958
+    },
+    {
+      "domain": "headspace.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "SoftwareApplication",
+        "AggregateRating",
+        "Offer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 406,
+      "durationMs": 2256
+    },
+    {
+      "domain": "calm.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "Product",
+        "Brand",
+        "Offer",
+        "UnitPriceSpecification",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 2481,
+      "durationMs": 1642
+    },
+    {
+      "domain": "talkspace.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "MedicalOrganization",
+        "ImageObject",
+        "Country",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1084,
+      "durationMs": 917
+    },
+    {
+      "domain": "betterhelp.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "MedicalOrganization",
+        "Person",
+        "SearchAction",
+        "PostalAddress",
+        "ContactPoint"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1424,
+      "durationMs": 1539
+    },
+    {
+      "domain": "walgreens.com",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 513,
+      "durationMs": 1491
+    },
+    {
+      "domain": "mayoclinic.org",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1693
+    },
+    {
+      "domain": "clevelandclinic.org",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "MedicalOrganization",
+        "QuantitativeValue"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1220,
+      "durationMs": 1463
+    },
+    {
+      "domain": "kaiserpermanente.org",
+      "industry": "healthcare-clinics",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Article",
+        "ImageObject",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 359,
+      "durationMs": 3506
+    },
+    {
+      "domain": "bupa.co.uk",
+      "industry": "healthcare-clinics",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1469
+    },
+    {
+      "domain": "findlaw.com",
+      "industry": "legal",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 417
+    },
+    {
+      "domain": "justia.com",
+      "industry": "legal",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1280
+    },
+    {
+      "domain": "nolo.com",
+      "industry": "legal",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 360
+    },
+    {
+      "domain": "avvo.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 72,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 100,
+        "aiCrawlerAccess": 75,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite",
+        "Organization",
+        "PostalAddress",
+        "Corporation",
+        "WebPage"
+      ],
+      "hasOpenGraph": false,
+      "wordCount": 1424,
+      "durationMs": 841
+    },
+    {
+      "domain": "legalzoom.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 606,
+      "durationMs": 1086
+    },
+    {
+      "domain": "rocketlawyer.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 342,
+      "durationMs": 1151
+    },
+    {
+      "domain": "dentons.com",
+      "industry": "legal",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 899
+    },
+    {
+      "domain": "bakermckenzie.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 621,
+      "durationMs": 2102
+    },
+    {
+      "domain": "cliffordchance.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1113,
+      "durationMs": 1419
+    },
+    {
+      "domain": "whitecase.com",
+      "industry": "legal",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 684
+    },
+    {
+      "domain": "skadden.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 2277,
+      "durationMs": 2130
+    },
+    {
+      "domain": "lw.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1149,
+      "durationMs": 2594
+    },
+    {
+      "domain": "freshfields.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 2047,
+      "durationMs": 1126
+    },
+    {
+      "domain": "osborneclarke.com",
+      "industry": "legal",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ContactPoint"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1287,
+      "durationMs": 1209
+    },
+    {
+      "domain": "zillow.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 445,
+      "durationMs": 988
+    },
+    {
+      "domain": "redfin.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 69,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization"
+      ],
+      "hasOpenGraph": false,
+      "wordCount": 339,
+      "durationMs": 946
+    },
+    {
+      "domain": "realtor.com",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1935
+    },
+    {
+      "domain": "rightmove.co.uk",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 51,
+      "scoreBreakdown": {
+        "entityClarity": 78,
+        "structuredData": 22,
+        "aiCrawlerAccess": 75,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 251,
+      "durationMs": 787
+    },
+    {
+      "domain": "zoopla.co.uk",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 909
+    },
+    {
+      "domain": "idealista.com",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 759
+    },
+    {
+      "domain": "century21.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 49,
+      "scoreBreakdown": {
+        "entityClarity": 55,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 2,
+      "durationMs": 1464
+    },
+    {
+      "domain": "remax.com",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1108
+    },
+    {
+      "domain": "kellerwilliams.com",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 5001
+    },
+    {
+      "domain": "coldwellbanker.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 72,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Corporation"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 104,
+      "durationMs": 1871
+    },
+    {
+      "domain": "savills.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 2768,
+      "durationMs": 785
+    },
+    {
+      "domain": "knightfrank.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 904,
+      "durationMs": 1596
+    },
+    {
+      "domain": "jll.com",
+      "industry": "real-estate",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 75,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 346,
+      "durationMs": 1793
+    },
+    {
+      "domain": "cbre.com",
+      "industry": "real-estate",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1714
+    },
+    {
+      "domain": "coursera.org",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1215,
+      "durationMs": 1634
+    },
+    {
+      "domain": "udemy.com",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 401
+    },
+    {
+      "domain": "edx.org",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "PostalAddress",
+        "ItemList",
+        "ListItem",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 955,
+      "durationMs": 812
+    },
+    {
+      "domain": "khanacademy.org",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 49,
+      "scoreBreakdown": {
+        "entityClarity": 55,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 37,
+      "durationMs": 787
+    },
+    {
+      "domain": "duolingo.com",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1,
+      "durationMs": 1378
+    },
+    {
+      "domain": "skillshare.com",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1024
+    },
+    {
+      "domain": "masterclass.com",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 986
+    },
+    {
+      "domain": "futurelearn.com",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1393
+    },
+    {
+      "domain": "harvard.edu",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ImageObject",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1692,
+      "durationMs": 1221
+    },
+    {
+      "domain": "mit.edu",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 403,
+      "durationMs": 1585
+    },
+    {
+      "domain": "stanford.edu",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 834,
+      "durationMs": 2133
+    },
+    {
+      "domain": "ox.ac.uk",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1140
+    },
+    {
+      "domain": "cam.ac.uk",
+      "industry": "education",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 72,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "CollegeOrUniversity"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 527,
+      "durationMs": 804
+    },
+    {
+      "domain": "springboard.com",
+      "industry": "education",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 475
+    },
+    {
+      "domain": "airbnb.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 50,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "allowed",
+        "claudeBot": "blocked",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite",
+        "SearchAction"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 179,
+      "durationMs": 1300
+    },
+    {
+      "domain": "booking.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 46,
+      "scoreBreakdown": {
+        "entityClarity": 47,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 583
+    },
+    {
+      "domain": "marriott.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 791
+    },
+    {
+      "domain": "hilton.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 1,
+      "durationMs": 1647
+    },
+    {
+      "domain": "hyatt.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 648
+    },
+    {
+      "domain": "accor.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 447,
+      "durationMs": 1556
+    },
+    {
+      "domain": "ihg.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 313
+    },
+    {
+      "domain": "fourseasons.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1453
+    },
+    {
+      "domain": "mandarinoriental.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 5723,
+      "durationMs": 2807
+    },
+    {
+      "domain": "royalcaribbean.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite",
+        "SearchAction",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 183,
+      "durationMs": 959
+    },
+    {
+      "domain": "expedia.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1089
+    },
+    {
+      "domain": "tripadvisor.com",
+      "industry": "hospitality",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 37,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 75,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "blocked",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1080
+    },
+    {
+      "domain": "lonelyplanet.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 69,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 75,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "WebPage"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 299,
+      "durationMs": 830
+    },
+    {
+      "domain": "timeout.com",
+      "industry": "hospitality",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 1417,
+      "durationMs": 799
+    },
+    {
+      "domain": "siemens.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1002,
+      "durationMs": 1158
+    },
+    {
+      "domain": "bosch.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 610,
+      "durationMs": 759
+    },
+    {
+      "domain": "ge.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 257
+    },
+    {
+      "domain": "3m.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 696
+    },
+    {
+      "domain": "honeywell.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "WebPage",
+        "PostalAddress",
+        "Brand",
+        "ContactPoint"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1249,
+      "durationMs": 2057
+    },
+    {
+      "domain": "se.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 915,
+      "durationMs": 2009
+    },
+    {
+      "domain": "abb.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1231
+    },
+    {
+      "domain": "rockwellautomation.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1827
+    },
+    {
+      "domain": "emerson.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 71,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1,
+      "durationMs": 1104
+    },
+    {
+      "domain": "parker.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1126
+    },
+    {
+      "domain": "thyssenkrupp.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 198,
+      "durationMs": 763
+    },
+    {
+      "domain": "basf.com",
+      "industry": "manufacturing",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 55,
+      "scoreBreakdown": {
+        "entityClarity": 77,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 170,
+      "durationMs": 924
+    },
+    {
+      "domain": "dupont.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 499
+    },
+    {
+      "domain": "caterpillar.com",
+      "industry": "manufacturing",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1080
+    },
+    {
+      "domain": "ogilvy.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 887,
+      "durationMs": 1007
+    },
+    {
+      "domain": "wpp.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 454,
+      "durationMs": 973
+    },
+    {
+      "domain": "edelman.com",
+      "industry": "marketing-agencies",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 999
+    },
+    {
+      "domain": "dentsu.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 39,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 0,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "blocked",
+        "claudeBot": "blocked",
+        "googleExtended": "blocked",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 51,
+      "durationMs": 1403
+    },
+    {
+      "domain": "publicisgroupe.com",
+      "industry": "marketing-agencies",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 5000
+    },
+    {
+      "domain": "hugeinc.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "PostalAddress",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "WebSite",
+        "WebPage"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 198,
+      "durationMs": 1023
+    },
+    {
+      "domain": "ahrefs.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 274,
+      "durationMs": 470
+    },
+    {
+      "domain": "semrush.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1134,
+      "durationMs": 807
+    },
+    {
+      "domain": "moz.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ImageObject",
+        "Organization",
+        "PostalAddress",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 2656,
+      "durationMs": 426
+    },
+    {
+      "domain": "searchenginejournal.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 61,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 637,
+      "durationMs": 1090
+    },
+    {
+      "domain": "neilpatel.com",
+      "industry": "marketing-agencies",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 519
+    },
+    {
+      "domain": "backlinko.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ImageObject",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1415,
+      "durationMs": 935
+    },
+    {
+      "domain": "wearecollins.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 167,
+      "durationMs": 609
+    },
+    {
+      "domain": "instrument.com",
+      "industry": "marketing-agencies",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1393,
+      "durationMs": 2208
+    },
+    {
+      "domain": "unicef.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 78,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "WebPage",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 366,
+      "durationMs": 1195
+    },
+    {
+      "domain": "redcross.org",
+      "industry": "nonprofits",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 2127
+    },
+    {
+      "domain": "doctorswithoutborders.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "ImageObject",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1169,
+      "durationMs": 1017
+    },
+    {
+      "domain": "savethechildren.org",
+      "industry": "nonprofits",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1058
+    },
+    {
+      "domain": "wwf.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 58,
+      "scoreBreakdown": {
+        "entityClarity": 78,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 702,
+      "durationMs": 1315
+    },
+    {
+      "domain": "greenpeace.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 72,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "NGO"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 19,
+      "durationMs": 1743
+    },
+    {
+      "domain": "oxfam.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "NGO",
+        "ContactPoint",
+        "ImageObject",
+        "PostalAddress",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 892,
+      "durationMs": 1604
+    },
+    {
+      "domain": "habitat.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 62,
+      "scoreBreakdown": {
+        "entityClarity": 90,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 1179,
+      "durationMs": 2056
+    },
+    {
+      "domain": "kiva.org",
+      "industry": "nonprofits",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1076
+    },
+    {
+      "domain": "charitywater.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 630,
+      "durationMs": 1444
+    },
+    {
+      "domain": "amnesty.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 73,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 75,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "blocked",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 432,
+      "durationMs": 1087
+    },
+    {
+      "domain": "gatesfoundation.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1382,
+      "durationMs": 1038
+    },
+    {
+      "domain": "mercycorps.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 85,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "NGO",
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 675,
+      "durationMs": 885
+    },
+    {
+      "domain": "care.org",
+      "industry": "nonprofits",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 77,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 11497,
+      "durationMs": 2970
+    },
+    {
+      "domain": "binance.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 46,
+      "scoreBreakdown": {
+        "entityClarity": 47,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1539
+    },
+    {
+      "domain": "crypto.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 70,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1802,
+      "durationMs": 798
+    },
+    {
+      "domain": "gemini.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 65,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 737,
+      "durationMs": 646
+    },
+    {
+      "domain": "bitstamp.net",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 43,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 1632
+    },
+    {
+      "domain": "okx.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "VideoObject",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 932,
+      "durationMs": 1499
+    },
+    {
+      "domain": "bybit.com",
+      "industry": "crypto-web3",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 42,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": false
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 574
+    },
+    {
+      "domain": "ledger.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "WebPage",
+        "ReadAction",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PropertyValueSpecification",
+        "Organization",
+        "ItemList"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 810,
+      "durationMs": 793
+    },
+    {
+      "domain": "metamask.io",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "ItemList",
+        "SiteNavigationElement",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 842,
+      "durationMs": 997
+    },
+    {
+      "domain": "uniswap.org",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 2,
+      "durationMs": 778
+    },
+    {
+      "domain": "aave.com",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SoftwareApplication"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 962,
+      "durationMs": 510
+    },
+    {
+      "domain": "chain.link",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 74,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "Person",
+        "Product",
+        "Thing",
+        "AdministrativeArea",
+        "WebSite",
+        "Language",
+        "ReadAction",
+        "ViewAction",
+        "JoinAction",
+        "SubscribeAction",
+        "WebPage"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 414,
+      "durationMs": 529
+    },
+    {
+      "domain": "ethereum.org",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 80,
+      "scoreBreakdown": {
+        "entityClarity": 100,
+        "structuredData": 100,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 34
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": true,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "EducationalAudience",
+        "Thing"
+      ],
+      "hasOpenGraph": true,
+      "wordCount": 1557,
+      "durationMs": 710
+    },
+    {
+      "domain": "bitcoin.org",
+      "industry": "crypto-web3",
+      "ok": true,
+      "fetchedLive": true,
+      "geoScore": 59,
+      "scoreBreakdown": {
+        "entityClarity": 88,
+        "structuredData": 22,
+        "aiCrawlerAccess": 100,
+        "thirdPartyCorroboration": 26
+      },
+      "crawlerStatus": {
+        "gptBot": "allowed",
+        "perplexityBot": "allowed",
+        "claudeBot": "allowed",
+        "googleExtended": "allowed",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": true,
+      "wordCount": 452,
+      "durationMs": 959
+    },
+    {
+      "domain": "coindesk.com",
+      "industry": "crypto-web3",
+      "ok": false,
+      "fetchedLive": false,
+      "geoScore": 22,
+      "scoreBreakdown": {
+        "entityClarity": 35,
+        "structuredData": 22,
+        "aiCrawlerAccess": 0,
+        "thirdPartyCorroboration": 24
+      },
+      "crawlerStatus": {
+        "gptBot": "blocked",
+        "perplexityBot": "blocked",
+        "claudeBot": "blocked",
+        "googleExtended": "blocked",
+        "hasRobotsTxt": true
+      },
+      "hasJsonLd": false,
+      "schemaTypes": [],
+      "hasOpenGraph": false,
+      "wordCount": 0,
+      "durationMs": 830
+    }
+  ]
+}

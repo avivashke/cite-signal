@@ -19,6 +19,7 @@
 - [GEO vs. SEO in 2026: Complete Guide](https://cite-signal.com/geo-vs-seo)
 - [How to Get Cited by ChatGPT, Gemini & Perplexity](https://cite-signal.com/get-cited-by-chatgpt)
 - [What Is AI Citation Decay & How to Prevent It](https://cite-signal.com/ai-citation-decay)
+- [Data study: do sites block AI crawlers?](https://cite-signal.com/data-study/ai-crawler-access-2026-12): monthly CiteSignal Research study. December 2026 edition fetched 168 homepages across 12 industries once, without JavaScript: 6% of the 116 readable sites block at least one AI crawler in robots.txt, 5.2% block GPTBot, 31% of requested domains returned no readable HTML (mostly HTTP 403 bot mitigation), 50% expose JSON-LD and 26.7% serve under 300 words of raw HTML. Row-level dataset published as CSV.
 - [GEO by industry](https://cite-signal.com/geo-for/saas): 12 pages covering SaaS, e-commerce, fintech, healthcare, legal, real estate, education, hospitality, manufacturing, agencies, nonprofits and crypto — what each industry must publish to be cited.
 - [Comparisons](https://cite-signal.com/vs/profound): CiteSignal vs. AI visibility trackers (Profound, Peec AI, Otterly.AI, Semrush AI Visibility, Ahrefs Brand Radar, Scrunch) — they measure AI mentions, CiteSignal publishes the pages that earn them.
 - [Customer Portal](https://cite-signal.com/portal)

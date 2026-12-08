@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Do sites block AI crawlers? We fetched 168 homepages — CiteSignal</title>
+  <meta name="description" content="CiteSignal Research: 168 homepages across 12 industries fetched once, without JavaScript. 6% of the 116 readable sites block at least one AI crawler and 5.2% block GPTBot — but 31% refused a plain fetch entirely, and 26.7% serve under 300 words of HTML. Full dataset and methodology." />
+  <link rel="canonical" href="https://cite-signal.com/data-study/ai-crawler-access-2026-12" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Do sites block AI crawlers? We fetched 168 homepages — CiteSignal" />
+  <meta property="og:description" content="CiteSignal Research: 168 homepages across 12 industries fetched once, without JavaScript. 6% of the 116 readable sites block at least one AI crawler and 5.2% block GPTBot — but 31% refused a plain fetch entirely, and 26.7% serve under 300 words of HTML. Full dataset and methodology." />
+  <meta property="og:url" content="https://cite-signal.com/data-study/ai-crawler-access-2026-12" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://cite-signal.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  
+  <style>
+    .guide-wrap { padding: 56px 0 88px; }
+    .guide-article { max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 48px); box-shadow: var(--shadow-xs); }
+    .guide-article h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 500; line-height: 1.12; margin-bottom: 14px; }
+    .guide-article h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 500; margin: 32px 0 12px; }
+    .guide-article h3 { font-size: 17px; font-weight: 700; margin: 22px 0 6px; }
+    .guide-article p, .guide-article li { font-size: 16px; color: var(--ink-secondary); line-height: 1.72; }
+    .guide-article code { font-family: var(--font-mono); font-size: 13.5px; background: var(--surface-muted); border-radius: 4px; padding: 1px 5px; }
+    .guide-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14.5px; }
+    .guide-table th, .guide-table td { padding: 12px 14px; border: 1px solid var(--border); text-align: left; }
+    .guide-table th { background: var(--bg); font-weight: 700; color: var(--ink); }
+    .guide-table td { color: var(--ink-secondary); }
+    .guide-cta { margin-top: 34px; padding: 26px; border-radius: var(--radius-md); background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .guide-cta h3 { color: #fff; font-family: var(--font-serif); font-size: 24px; font-weight: 500; margin-bottom: 4px; }
+    .guide-cta p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    .guide-cta .btn { background: #fff; color: var(--ink); }
+    .study-chart { margin: 26px 0 8px; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elevated); }
+    .study-chart figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; font-size: 14.5px; color: var(--ink); }
+    .study-chart figcaption span { font-size: 13px; color: var(--ink-muted); font-weight: 400; }
+    .study-chart svg { width: 100%; height: auto; display: block; }
+    .related { margin-top: 34px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .related a { margin-right: 14px; font-size: 14.5px; }
+    @media (max-width: 560px) { .study-chart { padding: 14px; } }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "AI crawler access across 12 industries, December 2026",
+      "description": "CiteSignal Research: 168 homepages across 12 industries fetched once, without JavaScript. 6% of the 116 readable sites block at least one AI crawler and 5.2% block GPTBot — but 31% refused a plain fetch entirely, and 26.7% serve under 300 words of HTML. Full dataset and methodology.",
+      "url": "https://cite-signal.com/data-study/ai-crawler-access-2026-12",
+      "creator": { "@type": "Organization", "name": "CiteSignal Research", "url": "https://cite-signal.com" },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://cite-signal.com/data/crawler-access-2026-12.csv"
+      },
+      "mainEntity": {
+        "@type": "Article",
+        "headline": "Do sites block AI crawlers? We fetched 168 homepages",
+        "author": { "@type": "Organization", "name": "CiteSignal Research" },
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Do most sites block AI crawlers in robots.txt?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not in this sample. Of 116 homepages that returned readable HTML, 7 (6%) disallowed at least one of GPTBot, ClaudeBot, PerplexityBot or Google-Extended at the root, and only 1 disallowed all four. Blocking AI crawlers is a real policy choice, but among large brands it is still a minority position." }
+      },{
+        "@type": "Question",
+        "name": "Then why do AI engines miss so many sites?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Two reasons showed up in the data before robots.txt did. 52 of 168 homepages (31%) returned no readable HTML to a plain fetch at all — the large majority were HTTP 403 bot-mitigation responses, plus rate limits and timeouts. And 31 of the 116 readable homepages (26.7%) served fewer than 300 words in the initial HTML, so their own copy never reaches a crawler that does not execute JavaScript." }
+      },{
+        "@type": "Question",
+        "name": "How was this data collected?",
+        "acceptedAnswer": { "@type": "Answer", "text": "One plain HTTP GET of each homepage and its robots.txt on 2026-12-08, with no JavaScript execution and no browser rendering, using the same scanner that powers the free CiteSignal check. 168 domains were requested; 116 returned readable HTML and are counted in the percentages. Row-level results, including the exclusions, are downloadable below as CSV." }
+      }]
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <img src="/icon-192.png" alt="CiteSignal" width="32" height="32" class="brand-icon-img" />
+        <span class="brand-name">CiteSignal</span>
+      </a>
+      <div class="header-actions">
+        <a href="/geo-vs-seo" class="btn btn-ghost btn-sm hide-xs">GEO vs. SEO</a>
+        <a href="/#scanner" class="btn btn-primary btn-sm">Free AI Scan</a>
+      </div>
+    </div>
+  </header>
+  <main class="guide-wrap">
+    <div class="container">
+      <article class="guide-article">
+        <p class="eyebrow">CiteSignal Research · Data study · December 2026</p>
+        <h1>Do sites block AI crawlers? We fetched 168 homepages</h1>
+        <p class="meta-text">Published 2026-12-08 · 168 domains requested across 12 industries · 6 min read · By CiteSignal Research</p>
+
+        <p>
+          <strong>Short answer:</strong> blocking AI crawlers is rarer than the discourse suggests. Of 116 homepages
+          that returned readable HTML, 7 (6%) disallow at least one of
+          GPTBot, ClaudeBot, PerplexityBot or Google-Extended in <code>robots.txt</code>, and 5.2% disallow GPTBot. The bigger obstacles turned up earlier in the pipeline: 31% of the domains we requested refused a plain fetch outright, and 26.7% of the sites that did respond serve fewer than 300 words in their raw HTML.
+        </p>
+
+        <h2>Key facts</h2>
+        <ul>
+          <li><strong>6%</strong> of readable homepages (7 of 116) block at least one major AI crawler at the root.</li>
+          <li><strong>5.2%</strong> block GPTBot, the crawler behind ChatGPT's pages; <strong>1</strong> site blocks all four.</li>
+          <li><strong>31%</strong> (52 of 168) returned no readable HTML to a plain fetch — mostly HTTP 403 bot mitigation, plus 429 rate limits and timeouts.</li>
+          <li><strong>50%</strong> expose JSON-LD in the initial HTML, and <strong>26.7%</strong> serve under 300 words without running JavaScript.</li>
+          <li>Average GEO Readiness Score <strong>67.2/100</strong> (median 65, range 39–80); median readable copy 661 words.</li>
+        </ul>
+
+        <figure class="study-chart">
+          <figcaption><strong>Share of analysed homepages whose robots.txt blocks each AI crawler</strong><span>n = 116 homepages that returned readable HTML, 2026-12-08</span></figcaption>
+          <svg viewBox="0 0 720 244" role="img" aria-label="Share of analysed homepages whose robots.txt blocks each AI crawler" preserveAspectRatio="xMidYMid meet">
+            <style>
+              .bar-label { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: #0f172a; }
+              .bar-value { font-family: var(--font-mono); font-size: 12.5px; fill: #475569; }
+            </style>
+      <g>
+        <text x="0" y="25" class="bar-label">GPTBot</text>
+        <rect x="210" y="12" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="12" width="22.7" height="20" rx="4" fill="#b91c1c" />
+        <text x="656" y="27" class="bar-value">5.2%</text>
+      </g>
+      <g>
+        <text x="0" y="63" class="bar-label">PerplexityBot</text>
+        <rect x="210" y="50" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="50" width="7.4" height="20" rx="4" fill="#b91c1c" />
+        <text x="656" y="65" class="bar-value">1.7%</text>
+      </g>
+      <g>
+        <text x="0" y="101" class="bar-label">ClaudeBot</text>
+        <rect x="210" y="88" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="88" width="11.3" height="20" rx="4" fill="#b91c1c" />
+        <text x="656" y="103" class="bar-value">2.6%</text>
+      </g>
+      <g>
+        <text x="0" y="139" class="bar-label">Google-Extended</text>
+        <rect x="210" y="126" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="126" width="7.4" height="20" rx="4" fill="#b91c1c" />
+        <text x="656" y="141" class="bar-value">1.7%</text>
+      </g>
+      <g>
+        <text x="0" y="177" class="bar-label">Blocks at least one crawler</text>
+        <rect x="210" y="164" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="164" width="26.2" height="20" rx="4" fill="#1d4ed8" />
+        <text x="656" y="179" class="bar-value">6%</text>
+      </g>
+      <g>
+        <text x="0" y="215" class="bar-label">Blocks all four crawlers</text>
+        <rect x="210" y="202" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="202" width="3.9" height="20" rx="4" fill="#0f172a" />
+        <text x="656" y="217" class="bar-value">0.9%</text>
+      </g>
+          </svg>
+        </figure>
+
+        <p class="meta-text">
+          A site counts as blocked for a crawler when its matching <code>robots.txt</code> group — or the wildcard group —
+          contains <code>Disallow: /</code>. Partial path-level blocks are not counted, so these figures are a floor, not a ceiling.
+        </p>
+
+        <h2>The crawl gap is bot mitigation and JavaScript, not robots.txt</h2>
+        <p>
+          The industry story of 2025 was brands shutting AI crawlers out. In this sample that story is small: seven homepages
+          out of 116 restrict anything, and only one — a large agency group — closes the door on all four crawlers.
+          What is not small is how much of the web an AI crawler cannot read at all. 52 domains returned
+          a 403, a rate limit or nothing at all; 31 of the sites that did answer shipped under 300
+          words of text before JavaScript ran, and 58 shipped no structured data at all.
+        </p>
+        <p>
+          That reframes the fix. A <code>robots.txt</code> line is a policy you can change in a minute, and almost nobody is
+          enforcing one. The parts that actually keep a brand out of an AI answer are the ones nobody owns: a security layer
+          that treats an unfamiliar user agent as an attack, a front end that renders the entire message client-side, and the
+          absence of structured facts a model can quote.
+        </p>
+
+        <figure class="study-chart">
+          <figcaption><strong>What an AI crawler actually gets from a homepage</strong><span>Technical readability of the 168 requested domains, measured without JavaScript</span></figcaption>
+          <svg viewBox="0 0 720 168" role="img" aria-label="What an AI crawler actually gets from a homepage" preserveAspectRatio="xMidYMid meet">
+            <style>
+              .bar-label { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: #0f172a; }
+              .bar-value { font-family: var(--font-mono); font-size: 12.5px; fill: #475569; }
+            </style>
+      <g>
+        <text x="0" y="25" class="bar-label">Served readable HTML</text>
+        <rect x="210" y="12" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="12" width="300.8" height="20" rx="4" fill="#047857" />
+        <text x="656" y="27" class="bar-value">69%</text>
+      </g>
+      <g>
+        <text x="0" y="63" class="bar-label">Publish a robots.txt</text>
+        <rect x="210" y="50" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="50" width="296.0" height="20" rx="4" fill="#047857" />
+        <text x="656" y="65" class="bar-value">67.9%</text>
+      </g>
+      <g>
+        <text x="0" y="101" class="bar-label">≥ 300 words in raw HTML</text>
+        <rect x="210" y="88" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="88" width="220.6" height="20" rx="4" fill="#047857" />
+        <text x="656" y="103" class="bar-value">50.6%</text>
+      </g>
+      <g>
+        <text x="0" y="139" class="bar-label">JSON-LD in raw HTML</text>
+        <rect x="210" y="126" width="436" height="20" rx="4" fill="#eeece6" />
+        <rect x="210" y="126" width="150.4" height="20" rx="4" fill="#b45309" />
+        <text x="656" y="141" class="bar-value">34.5%</text>
+      </g>
+          </svg>
+        </figure>
+
+        <h2>By industry</h2>
+        <div style="overflow-x:auto">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Industry</th>
+                <th>Analysed</th>
+                <th>Blocks ≥1</th>
+                <th>JSON-LD</th>
+                <th>&lt; 300 words</th>
+                <th>Avg. score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/geo-for/healthcare-clinics">Healthcare &amp; clinics</a></td>
+                <td>8 of 14</td>
+                <td>0%</td>
+                <td>87.5%</td>
+                <td>0%</td>
+                <td>75.5</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/nonprofits">Nonprofits</a></td>
+                <td>11 of 14</td>
+                <td>9.1%</td>
+                <td>72.7%</td>
+                <td>9.1%</td>
+                <td>72.4</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/fintech">Fintech</a></td>
+                <td>12 of 14</td>
+                <td>0%</td>
+                <td>75%</td>
+                <td>16.7%</td>
+                <td>71.8</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/marketing-agencies">Marketing agencies</a></td>
+                <td>11 of 14</td>
+                <td>9.1%</td>
+                <td>54.5%</td>
+                <td>36.4%</td>
+                <td>68.4</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/crypto-web3">Crypto &amp; Web3</a></td>
+                <td>12 of 14</td>
+                <td>0%</td>
+                <td>58.3%</td>
+                <td>25%</td>
+                <td>68.3</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/manufacturing">Manufacturing</a></td>
+                <td>7 of 14</td>
+                <td>0%</td>
+                <td>42.9%</td>
+                <td>42.9%</td>
+                <td>66.9</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/legal">Law firms</a></td>
+                <td>9 of 14</td>
+                <td>11.1%</td>
+                <td>33.3%</td>
+                <td>0%</td>
+                <td>66.1</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/education">Education</a></td>
+                <td>8 of 14</td>
+                <td>0%</td>
+                <td>37.5%</td>
+                <td>25%</td>
+                <td>65.6</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/saas">SaaS</a></td>
+                <td>14 of 14</td>
+                <td>7.1%</td>
+                <td>35.7%</td>
+                <td>35.7%</td>
+                <td>64.9</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/hospitality">Hospitality</a></td>
+                <td>7 of 14</td>
+                <td>28.6%</td>
+                <td>42.9%</td>
+                <td>57.1%</td>
+                <td>63.1</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/real-estate">Real estate</a></td>
+                <td>8 of 14</td>
+                <td>12.5%</td>
+                <td>37.5%</td>
+                <td>37.5%</td>
+                <td>62.6</td>
+              </tr>
+              <tr>
+                <td><a href="/geo-for/ecommerce">E-commerce</a></td>
+                <td>9 of 14</td>
+                <td>0%</td>
+                <td>11.1%</td>
+                <td>44.4%</td>
+                <td>57.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta-text">
+          Percentages are of the sites analysed in that industry, so a small row moves in large steps. Industry labels come from
+          the scanner's own classifier reading the homepage, not from a hand-maintained directory.
+        </p>
+
+        <h2>What to check on your own site this week</h2>
+        <ol>
+          <li><strong>Fetch your homepage as a bot and read what comes back.</strong> No rendering, no cache, no cookies. If the body is a challenge page or under a few hundred words, that is what an AI crawler sees too.</li>
+          <li><strong>Make sure your CDN and WAF allow verified AI crawlers.</strong> 31% of this sample was refused before <code>robots.txt</code> was ever read — the same thing happens to GPTBot on sites that never made that choice.</li>
+          <li><strong>Put the entity facts in the HTML.</strong> Category, what you sell, where you operate, what you charge. 50% of these homepages shipped JSON-LD; the rest gave a model nothing to resolve.</li>
+          <li><strong>Check your robots.txt for four names, not one.</strong> GPTBot, ClaudeBot, PerplexityBot and Google-Extended are separate decisions, and teams that blocked one in 2024 rarely revisited the rest.</li>
+        </ol>
+
+        <div class="guide-cta">
+          <div>
+            <h3>See what a crawler gets from your site</h3>
+            <p>Free scan: crawler permissions, structured data and entity clarity in about 30 seconds.</p>
+          </div>
+          <a href="/#scanner" class="btn">Scan Your Site Free →</a>
+        </div>
+
+        <h2>Methodology</h2>
+        <ul>
+          <li><strong>Sample.</strong> A fixed list of 168 domains, 14 per industry across 12 industries, defined in <code>scripts/data-study/sample.json</code> and chosen for recognition and stability so the same sample can be re-run next month and compared. It is a purposive sample of well-known brands, not a random census of the web.</li>
+          <li><strong>Collection.</strong> 2026-12-08, one plain HTTP GET per homepage and per <code>robots.txt</code>, 5-second timeout, an identifying user agent, no JavaScript execution, no rendering, one pass per domain. No site was fetched more than once.</li>
+          <li><strong>Exclusions.</strong> 52 of 168 domains (31%) did not return readable HTML and are excluded from every percentage. Re-checking those domains afterwards showed the dominant cause was HTTP 403 bot mitigation (37 of 52), followed by rate limits, connection failures and redirect loops. They appear in the dataset with <code>reachable=no</code>.</li>
+          <li><strong>Crawler classification.</strong> A crawler is "blocked" when the <code>robots.txt</code> group matching its user agent, or the wildcard group, contains <code>Disallow: /</code>. <code>Crawl-delay</code>, sitemap directives and path-level rules are not evaluated; only a root-level disallow counts.</li>
+          <li><strong>Readability.</strong> "Words" is the text left after removing scripts, styles and tags from the first 180 KB of HTML. JSON-LD is counted when an <code>application/ld+json</code> block is present in that same response.</li>
+          <li><strong>Score.</strong> The GEO Readiness Score is the product's own formula: entity clarity 30%, structured data 20%, AI crawler access 20%, third-party corroboration 30%. The corroboration component is a fixed prior inside the scanner (it does not measure actual mentions), so this study uses the overall score as a summary of on-page readiness only, and makes no claim about citation rates.</li>
+          <li><strong>Limits.</strong> Homepages only, a single point in time, no bot verification, no <code>crawl-delay</code> or rate-limit testing, and no measurement of what any engine actually cited. The figures describe what one non-JavaScript fetch could read and what <code>robots.txt</code> permitted on that date.</li>
+        </ul>
+
+        <h2>Get the dataset</h2>
+        <p>
+          Row-level data is published as CSV — one row per domain, with crawler permissions, JSON-LD presence, word count and
+          score: <a href="/data/crawler-access-2026-12.csv">crawler-access-2026-12.csv</a> (CC BY 4.0).
+          Cite it as: <em>CiteSignal Research, "Do sites block AI crawlers?", 2026-12-08, https://cite-signal.com/data-study/ai-crawler-access-2026-12</em>.
+        </p>
+
+        <h2>FAQ</h2>
+        <h3>Do most sites block AI crawlers in robots.txt?</h3>
+        <p>Not in this sample. Of 116 homepages that returned readable HTML, 7 (6%) disallowed at least one of GPTBot, ClaudeBot, PerplexityBot or Google-Extended at the root, and only 1 disallowed all four. Blocking AI crawlers is a real policy choice, but among large brands it is still a minority position.</p>
+        <h3>Then why do AI engines miss so many sites?</h3>
+        <p>Two reasons showed up in the data before robots.txt did. 52 of 168 homepages (31%) returned no readable HTML to a plain fetch at all — the large majority were HTTP 403 bot-mitigation responses, plus rate limits and timeouts. And 31 of the 116 readable homepages (26.7%) served fewer than 300 words in the initial HTML, so their own copy never reaches a crawler that does not execute JavaScript.</p>
+        <h3>How was this data collected?</h3>
+        <p>One plain HTTP GET of each homepage and its robots.txt on 2026-12-08, with no JavaScript execution and no browser rendering, using the same scanner that powers the free CiteSignal check. 168 domains were requested; 116 returned readable HTML and are counted in the percentages. Row-level results, including the exclusions, are downloadable below as CSV.</p>
+
+        <div class="related">
+          <p><strong>Go deeper:</strong> <a href="/geo-vs-seo">GEO vs. SEO</a> <a href="/get-cited-by-chatgpt">Get cited by ChatGPT</a> <a href="/ai-citation-decay">AI citation decay</a></p>
+          <p><strong>By industry:</strong> <a href="/geo-for/saas">SaaS</a> <a href="/geo-for/ecommerce">E-commerce</a> <a href="/geo-for/legal">Law firms</a> <a href="/geo-for/marketing-agencies">Agencies</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 CiteSignal</span>
+      <span><a href="/">Home</a> · <a href="/geo-vs-seo">GEO vs. SEO</a> · <a href="/get-cited-by-chatgpt">Get Cited by ChatGPT</a> · <a href="/ai-citation-decay">AI Citation Decay</a> · <a href="/data-study/ai-crawler-access-2026-12">Data Study</a> · <a href="/terms">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

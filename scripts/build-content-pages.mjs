@@ -6,7 +6,7 @@
 //
 // Run with: node scripts/build-content-pages.mjs
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 
 const BASE = 'https://cite-signal.com';
 const TODAY = '2026-12-08';
@@ -456,7 +456,7 @@ const footer = (extra = '') => `
   <footer class="site-footer">
     <div class="container footer-bottom">
       <span>© 2026 CiteSignal</span>
-      <span><a href="/">Home</a> · <a href="/geo-vs-seo">GEO vs. SEO</a> · <a href="/get-cited-by-chatgpt">Get Cited by ChatGPT</a> · <a href="/ai-citation-decay">AI Citation Decay</a>${extra} · <a href="/terms">Terms</a></span>
+      <span><a href="/">Home</a> · <a href="/geo-vs-seo">GEO vs. SEO</a> · <a href="/get-cited-by-chatgpt">Get Cited by ChatGPT</a> · <a href="/ai-citation-decay">AI Citation Decay</a> · <a href="/data-study/ai-crawler-access-2026-12">Data Study</a>${extra} · <a href="/terms">Terms</a></span>
     </div>
   </footer>`;
 
@@ -772,6 +772,12 @@ const base = [
   ['/get-cited-by-chatgpt', '0.9', 'monthly'],
   ['/ai-citation-decay', '0.8', 'monthly'],
 ];
+// Monthly data study — only listed once its generator has produced the page.
+const STUDY_PATH = '/data-study/ai-crawler-access-2026-12';
+if (existsSync(`public${STUDY_PATH}.html`)) {
+  base.push([STUDY_PATH, '0.9', 'monthly']);
+}
+
 const generated = [
   ...industries.map((i) => [`/geo-for/${i.slug}`, '0.8', 'monthly']),
   ...tools.map((t) => [`/vs/${t.slug}`, '0.7', 'monthly']),

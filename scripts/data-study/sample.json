@@ -1,0 +1,18 @@
+{
+  "studyId": "crawler-access-2026-12",
+  "label": "AI crawler access across 12 industries, December 2026",
+  "industries": {
+    "saas": ["notion.so", "figma.com", "linear.app", "asana.com", "monday.com", "zapier.com", "atlassian.com", "airtable.com", "miro.com", "clickup.com", "intercom.com", "zendesk.com", "gitlab.com", "supabase.com"],
+    "ecommerce": ["shopify.com", "etsy.com", "wayfair.com", "chewy.com", "warbyparker.com", "allbirds.com", "gymshark.com", "glossier.com", "asos.com", "zalando.com", "nordstrom.com", "ikea.com", "uniqlo.com", "patagonia.com"],
+    "fintech": ["stripe.com", "wise.com", "revolut.com", "monzo.com", "klarna.com", "plaid.com", "brex.com", "ramp.com", "mercury.com", "chime.com", "betterment.com", "wealthfront.com", "n26.com", "bunq.com"],
+    "healthcare-clinics": ["zocdoc.com", "onemedical.com", "teladochealth.com", "hims.com", "goodrx.com", "headspace.com", "calm.com", "talkspace.com", "betterhelp.com", "walgreens.com", "mayoclinic.org", "clevelandclinic.org", "kaiserpermanente.org", "bupa.co.uk"],
+    "legal": ["findlaw.com", "justia.com", "nolo.com", "avvo.com", "legalzoom.com", "rocketlawyer.com", "dentons.com", "bakermckenzie.com", "cliffordchance.com", "whitecase.com", "skadden.com", "lw.com", "freshfields.com", "osborneclarke.com"],
+    "real-estate": ["zillow.com", "redfin.com", "realtor.com", "rightmove.co.uk", "zoopla.co.uk", "idealista.com", "century21.com", "remax.com", "kellerwilliams.com", "coldwellbanker.com", "savills.com", "knightfrank.com", "jll.com", "cbre.com"],
+    "education": ["coursera.org", "udemy.com", "edx.org", "khanacademy.org", "duolingo.com", "skillshare.com", "masterclass.com", "futurelearn.com", "harvard.edu", "mit.edu", "stanford.edu", "ox.ac.uk", "cam.ac.uk", "springboard.com"],
+    "hospitality": ["airbnb.com", "booking.com", "marriott.com", "hilton.com", "hyatt.com", "accor.com", "ihg.com", "fourseasons.com", "mandarinoriental.com", "royalcaribbean.com", "expedia.com", "tripadvisor.com", "lonelyplanet.com", "timeout.com"],
+    "manufacturing": ["siemens.com", "bosch.com", "ge.com", "3m.com", "honeywell.com", "se.com", "abb.com", "rockwellautomation.com", "emerson.com", "parker.com", "thyssenkrupp.com", "basf.com", "dupont.com", "caterpillar.com"],
+    "marketing-agencies": ["ogilvy.com", "wpp.com", "edelman.com", "dentsu.com", "publicisgroupe.com", "hugeinc.com", "ahrefs.com", "semrush.com", "moz.com", "searchenginejournal.com", "neilpatel.com", "backlinko.com", "wearecollins.com", "instrument.com"],
+    "nonprofits": ["unicef.org", "redcross.org", "doctorswithoutborders.org", "savethechildren.org", "wwf.org", "greenpeace.org", "oxfam.org", "habitat.org", "kiva.org", "charitywater.org", "amnesty.org", "gatesfoundation.org", "mercycorps.org", "care.org"],
+    "crypto-web3": ["binance.com", "crypto.com", "gemini.com", "bitstamp.net", "okx.com", "bybit.com", "ledger.com", "metamask.io", "uniswap.org", "aave.com", "chain.link", "ethereum.org", "bitcoin.org", "coindesk.com"]
+  }
+}

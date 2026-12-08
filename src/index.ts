@@ -34,7 +34,7 @@ app.all('*', async (c) => {
   if (c.env.ASSETS) {
     const url = new URL(c.req.url);
     // Programmatic pages use clean URLs: /geo-for/saas -> /geo-for/saas.html
-    if (/^\/(geo-for|vs)\/[a-z0-9-]+$/.test(url.pathname)) {
+    if (/^\/(geo-for|vs|data-study)\/[a-z0-9-]+$/.test(url.pathname)) {
       url.pathname = `${url.pathname}.html`;
       return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw));
     }
