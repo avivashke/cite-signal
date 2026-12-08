@@ -17,6 +17,8 @@ const industries = [
   {
     slug: 'saas',
     name: 'SaaS',
+    noun: 'SaaS brand',
+    poss: 'SaaS',
     title: 'GEO for SaaS: Get Your Product Cited in ChatGPT & Perplexity',
     desc: 'How B2B SaaS companies get named inside AI buying answers: the pages that earn citations, the prompts that matter, and what to publish first.',
     answer:
@@ -44,6 +46,8 @@ const industries = [
   {
     slug: 'ecommerce',
     name: 'E-commerce',
+    noun: 'e-commerce store',
+    poss: 'e-commerce',
     title: 'GEO for E-commerce: Get Your Store Into AI Shopping Answers',
     desc: 'Why ChatGPT and Perplexity recommend some stores and not others, and the product, shipping and comparison pages that earn the citation.',
     answer:
@@ -71,6 +75,8 @@ const industries = [
   {
     slug: 'fintech',
     name: 'Fintech',
+    noun: 'fintech',
+    poss: 'fintech',
     title: 'GEO for Fintech: Be the Brand AI Engines Trust With Money Questions',
     desc: 'AI answers about payments, lending and accounting lean on licensing, regulation and independent coverage. Here is how to earn that citation.',
     answer:
@@ -98,6 +104,8 @@ const industries = [
   {
     slug: 'healthcare-clinics',
     name: 'Healthcare & Clinics',
+    noun: 'clinic',
+    poss: 'clinic',
     title: 'GEO for Clinics: Show Up When Patients Ask AI for a Doctor',
     desc: 'Patients increasingly ask ChatGPT and Google AI Overviews for providers, treatments and wait times. What a clinic must publish to be named.',
     answer:
@@ -125,6 +133,8 @@ const industries = [
   {
     slug: 'legal',
     name: 'Law Firms',
+    noun: 'law firm',
+    poss: 'law firm',
     title: 'GEO for Law Firms: Win the AI Answer Before the Referral',
     desc: 'How law firms get cited when clients ask AI engines for representation, jurisdictions and fee structures — without advertising claims.',
     answer:
@@ -152,6 +162,8 @@ const industries = [
   {
     slug: 'real-estate',
     name: 'Real Estate',
+    noun: 'real estate agency',
+    poss: 'real estate',
     title: 'GEO for Real Estate: Be the Agency AI Recommends in a New City',
     desc: 'Relocation and investment questions are now asked to AI engines. What agencies and developers must publish to be named in the answer.',
     answer:
@@ -179,6 +191,8 @@ const industries = [
   {
     slug: 'education',
     name: 'Education',
+    noun: 'education provider',
+    poss: 'education',
     title: 'GEO for Education: Get Your Program Into AI Course Recommendations',
     desc: 'Prospective students ask AI which course, bootcamp or school fits their budget and schedule. Here is what institutions must publish.',
     answer:
@@ -206,6 +220,8 @@ const industries = [
   {
     slug: 'hospitality',
     name: 'Hospitality',
+    noun: 'hotel or restaurant',
+    poss: 'hospitality',
     title: 'GEO for Hotels & Restaurants: Be Named in AI Trip Planning',
     desc: 'Travel planning has moved into ChatGPT and AI Overviews. What hotels, restaurants and tour operators must publish to be recommended.',
     answer:
@@ -233,6 +249,8 @@ const industries = [
   {
     slug: 'manufacturing',
     name: 'Manufacturing',
+    noun: 'manufacturer',
+    poss: 'manufacturing',
     title: 'GEO for Manufacturers: Get Specified in AI Sourcing Answers',
     desc: 'Procurement teams now use AI to shortlist suppliers. What manufacturers and industrial suppliers must publish to be found and specified.',
     answer:
@@ -260,6 +278,8 @@ const industries = [
   {
     slug: 'marketing-agencies',
     name: 'Marketing Agencies',
+    noun: 'agency',
+    poss: 'agency',
     title: 'GEO for Agencies: Win Clients Who Ask AI for an Agency',
     desc: 'Buyers now ask AI engines to shortlist agencies. What SEO, content and performance agencies must publish to be recommended.',
     answer:
@@ -287,6 +307,8 @@ const industries = [
   {
     slug: 'nonprofits',
     name: 'Nonprofits',
+    noun: 'nonprofit',
+    poss: 'nonprofit',
     title: 'GEO for Nonprofits: Be Found by Donors, Grants and Volunteers',
     desc: 'Donors and grant officers ask AI engines which organizations work on what, where. What a nonprofit must publish to be named.',
     answer:
@@ -314,6 +336,8 @@ const industries = [
   {
     slug: 'crypto-web3',
     name: 'Crypto & Web3',
+    noun: 'crypto project',
+    poss: 'crypto',
     title: 'GEO for Crypto: Earn Citations in a Category AI Treats Carefully',
     desc: 'AI engines answer crypto questions with heavy caveats. What exchanges, protocols and infrastructure teams must publish to be cited at all.',
     answer:
@@ -537,17 +561,18 @@ function cta(headline, text) {
 /* ------------------------------------------------------------ industry */
 
 function industryPage(ind, all) {
+  const article = /^[aeiou]/i.test(ind.noun) ? 'an' : 'a';
   const faq = [
     {
-      q: `How long does GEO take to work for a ${ind.name.toLowerCase()} business?`,
+      q: `How long does GEO take to work for ${article} ${ind.noun}?`,
       a: 'The first citations usually appear once two or three independent, indexed pages state the same entity facts and the site itself is readable by AI crawlers — typically four to eight weeks after publication, depending on how often engines refresh their sources.',
     },
     {
-      q: `Do I still need SEO if I do GEO for ${ind.name.toLowerCase()}?`,
+      q: `Do I still need SEO if I do GEO for ${ind.name}?`,
       a: 'Yes. GEO sits on top of technical SEO: crawler access, structured data and clean canonicals are prerequisites. The difference is that rankings bring visits, while corroborated third-party pages bring mentions inside AI answers.',
     },
     {
-      q: `What should a ${ind.name.toLowerCase()} site publish first?`,
+      q: `What should ${article} ${ind.noun} publish first?`,
       a: 'Start with one canonical entity page that states who you are, what you do, where you operate and what you charge, then the one comparison page your buyers actually search for. Those two pages carry most of the citation weight.',
     },
   ];
@@ -579,7 +604,7 @@ ${ind.assets
 ${ind.facts.map((f) => `          <li>${esc(f)}</li>`).join('\n')}
         </ul>
 
-        <h2>How CiteSignal helps a ${ind.name.toLowerCase()} brand</h2>
+        <h2>How CiteSignal helps ${article} ${ind.noun}</h2>
         <p>
           The free scan checks whether AI crawlers can read your site and scores entity clarity and structured data out of 100.
           Then CiteSignal drafts five editorial article previews written for your business — the entity profile, the buyer comparison,
@@ -587,7 +612,7 @@ ${ind.facts.map((f) => `          <li>${esc(f)}</li>`).join('\n')}
           in 42+ countries. That is the corroboration layer AI engines quote.
         </p>
 
-${cta(`Scan your ${ind.name.toLowerCase()} site free`, 'Score in 30 seconds. Five article previews included, no card required.')}
+${cta(`Scan your ${ind.poss} site free`, 'Score in 30 seconds. Five article previews included, no card required.')}
 
         <h2>FAQ</h2>
 ${faq
