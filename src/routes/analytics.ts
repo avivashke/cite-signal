@@ -12,6 +12,8 @@ const ALLOWED_EVENTS = new Set([
   'checkout_submit',
   'whatsapp_click',
   'contact_submit',
+  'report_email',
+  'report_share',
 ]);
 
 analyticsRoutes.get('/public-config', (c) => {

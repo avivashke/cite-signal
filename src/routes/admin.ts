@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { Env } from '../types';
-import { generateFullArticleWithAi } from '../services/ai';
+import { generateFullArticleWithAi, getConfiguredProviders, testAiChain } from '../services/ai';
+import { describePool, resetPoolState } from '../services/aiPool';
 import { buildAndSendDailyDigest } from '../services/email';
 import { getSessionUser } from '../services/auth';
 
@@ -24,7 +25,7 @@ adminRoutes.use('*', async (c, next) => {
 });
 
 adminRoutes.get('/overview', async (c) => {
-  const [orders, events24h, events7d, contacts, recentScans, users] = await Promise.all([
+  const [orders, events24h, events7d, contacts, recentScans, users, leads] = await Promise.all([
     c.env.DB.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 50').all(),
     c.env.DB.prepare(
       `SELECT event_type, COUNT(*) as cnt FROM analytics_events
@@ -41,6 +42,9 @@ adminRoutes.get('/overview', async (c) => {
     c.env.DB.prepare(
       'SELECT id, email, name, role, created_at FROM users ORDER BY created_at DESC LIMIT 50'
     ).all(),
+    c.env.DB.prepare(
+      'SELECT id, email, domain, geo_score, source, created_at FROM scan_leads ORDER BY created_at DESC LIMIT 50'
+    ).all(),
   ]);
 
   const toMap = (rows: Array<{ event_type: string; cnt: number }>) => {
@@ -56,12 +60,31 @@ adminRoutes.get('/overview', async (c) => {
     contacts: contacts.results || [],
     recentScans: recentScans.results || [],
     users: users.results || [],
+    leads: leads.results || [],
     config: {
+      aiProviders: getConfiguredProviders(c.env),
+      hasFreebuff: Boolean(c.env.OPENAI_API_KEY),
+      freebuffModel: c.env.FREEBUFF_MODEL || 'deepseek/deepseek-v4-flash',
       hasGemini: Boolean(c.env.GEMINI_API_KEY),
       hasResend: Boolean(c.env.RESEND_API_KEY),
       ownerEmail: c.env.OWNER_EMAIL || 'avivashke95@gmail.com',
     },
   });
+});
+
+adminRoutes.get('/ai/test', async (c) => {
+  const result = await testAiChain(c.env);
+  return c.json(result);
+});
+
+adminRoutes.get('/ai/pool', async (c) => {
+  const pool = await describePool(c.env);
+  return c.json(pool);
+});
+
+adminRoutes.post('/ai/pool/reset', async (c) => {
+  await resetPoolState(c.env);
+  return c.json({ ok: true, message: 'Cooldowns and failure counters cleared.' });
 });
 
 adminRoutes.get('/orders', async (c) => {

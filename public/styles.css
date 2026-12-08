@@ -2053,3 +2053,58 @@ body.has-install-bar .whatsapp-float {
     padding: 11px 15px;
   }
 }
+
+/* Shareable report & email capture (results studio) */
+.report-capture {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid rgba(243, 128, 32, 0.32);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(243, 128, 32, 0.12), rgba(15, 23, 42, 0.03));
+}
+.report-capture h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.report-capture p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.78;
+}
+.report-email-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.report-email-form input {
+  flex: 1 1 240px;
+  min-width: 200px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.report-email-status {
+  min-height: 18px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media print {
+  .site-header,
+  .whatsapp-float,
+  .report-capture,
+  .article-tabs,
+  .btn {
+    display: none !important;
+  }
+}

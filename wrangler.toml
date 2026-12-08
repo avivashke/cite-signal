@@ -15,6 +15,10 @@ crons = ["0 7 * * *"]
 directory = "./public"
 binding = "ASSETS"
 
+# Cloudflare Workers AI — free daily allocation, used as an AI fallback with no API key.
+[ai]
+binding = "AI"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "citesignal-db"
@@ -28,3 +32,5 @@ PAYPAL_ENV = "live"
 OWNER_EMAIL = "avivashke95@gmail.com"
 WHATSAPP_NUMBER = "972586735953"
 EMAIL_FROM = "CiteSignal <onboarding@resend.dev>"
+FREEBUFF_MODEL = "deepseek/deepseek-v4-flash"
+WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"

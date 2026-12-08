@@ -1,6 +1,8 @@
 node_modules/
 .wrangler/
 .dev.vars
+ai-pool.json
+ai-pool.local.json
 dist/
 .DS_Store
 *.log

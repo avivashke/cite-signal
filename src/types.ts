@@ -11,11 +11,29 @@ export interface Env {
   PAYPAL_CLIENT_ID?: string;
   PAYPAL_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
+  OPENAI_API_KEY?: string;
+  FREEBUFF_MODEL?: string;
+  FREEBUFF_API_URL?: string;
+  AI_API_KEY?: string;
+  AI_BASE_URL?: string;
+  AI_MODEL?: string;
+  /** JSON array of pool providers. See docs/ai-pool.md. */
+  AI_POOL_JSON?: string;
+  WORKERS_AI_MODEL?: string;
+  AI?: Ai;
   RESEND_API_KEY?: string;
   ADMIN_SECRET?: string;
 }
 
 export type SupportedCurrency = 'USD' | 'EUR' | 'GBP';
+
+export type AiProvider =
+  | 'freebuff'
+  | 'custom-openai'
+  | 'gemini'
+  | 'workers-ai'
+  | 'pollinations-free'
+  | 'template';
 
 export interface ArticlePreview {
   index: number;
@@ -61,7 +79,7 @@ export interface ScanResult {
   region: string;
   summary: string;
   geoScore: number;
-  aiProvider?: 'gemini' | 'pollinations-free' | 'template';
+  aiProvider?: AiProvider;
   scoreBreakdown: {
     entityClarity: number;
     structuredData: number;

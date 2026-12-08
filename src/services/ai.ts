@@ -1,4 +1,9 @@
-import type { ArticlePreview, Env } from '../types';
+import type { AiProvider, ArticlePreview, Env } from '../types';
+import { poolFamilies, runPool } from './aiPool';
+
+export type { AiProvider } from '../types';
+
+export type ArticleProvider = Exclude<AiProvider, 'template'> | 'fallback';
 
 export interface AiGenerateContext {
   brandName: string;
@@ -7,6 +12,12 @@ export interface AiGenerateContext {
   region: string;
   summary: string;
   headings: string[];
+  /** Verified scan facts, passed to the model so it cannot invent them. */
+  geoScore?: number;
+  schemaTypes?: string[];
+  hasJsonLd?: boolean;
+  blockedCrawlers?: string[];
+  wordCount?: number;
 }
 
 function extractJsonArray(raw: string): unknown[] | null {
@@ -22,72 +33,55 @@ function extractJsonArray(raw: string): unknown[] | null {
   }
 }
 
-async function callGemini(prompt: string, apiKey: string): Promise<string | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 14_000);
-  try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      signal: controller.signal,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.7,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+/** Which provider families this deployment can use right now (admin panel). */
+export function getConfiguredProviders(env: Env): AiProvider[] {
+  return poolFamilies(env);
 }
 
-async function callFreeWebAi(prompt: string): Promise<string | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 11_000);
-  try {
-    const res = await fetch('https://text.pollinations.ai/openai', {
-      method: 'POST',
-      signal: controller.signal,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'openai',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are an expert PR & Generative Engine Optimization (GEO) editor. Return ONLY valid JSON.',
-          },
-          { role: 'user', content: prompt },
-        ],
-        temperature: 0.7,
-      }),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    return data.choices?.[0]?.message?.content || null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+/** Tiny round-trip used by the admin panel to prove the pool is working. */
+export async function testAiChain(env: Env): Promise<{
+  ok: boolean;
+  provider: AiProvider;
+  providerId: string;
+  cached: boolean;
+  sample: string | null;
+  attempts: Array<{ id: string; ok: boolean; error?: string }>;
+  configured: AiProvider[];
+}> {
+  const result = await runPool('Return exactly this JSON: {"ok":true}', env, { budgetMs: 20_000 });
+  return {
+    ok: Boolean(result.raw),
+    provider: result.family,
+    providerId: result.providerId,
+    cached: result.cached,
+    sample: result.raw ? result.raw.slice(0, 160) : null,
+    attempts: result.attempts,
+    configured: poolFamilies(env),
+  };
+}
+
+function buildScanFacts(ctx: AiGenerateContext): string {
+  const lines: string[] = [];
+  if (typeof ctx.geoScore === 'number') lines.push(`- GEO readiness score: ${ctx.geoScore}/100`);
+  lines.push(
+    `- JSON-LD structured data: ${
+      ctx.hasJsonLd ? `yes (${ctx.schemaTypes?.join(', ') || 'schema detected'})` : 'none detected'
+    }`
+  );
+  lines.push(
+    `- AI crawlers blocked in robots.txt: ${
+      ctx.blockedCrawlers?.length ? ctx.blockedCrawlers.join(', ') : 'none'
+    }`
+  );
+  if (typeof ctx.wordCount === 'number') lines.push(`- Homepage word count: ${ctx.wordCount}`);
+  return lines.join('\n');
 }
 
 export async function generateAiArticlePreviews(
   ctx: AiGenerateContext,
   env: Env,
   fallbackPreviews: ArticlePreview[]
-): Promise<{ previews: ArticlePreview[]; aiProvider: 'gemini' | 'pollinations-free' | 'template' }> {
+): Promise<{ previews: ArticlePreview[]; aiProvider: AiProvider }> {
   const hasNonLatin = (s: string) =>
     /[\u0590-\u05FF\u0600-\u06FF\u0400-\u04FF\u0370-\u03FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(s);
 
@@ -106,6 +100,9 @@ Website Summary: ${ctx.summary}
 Detected Headings: ${ctx.headings.slice(0, 5).join(' | ') || 'N/A'}
 Year: ${year}
 
+Verified scan facts (use these, never contradict them, never invent other metrics):
+${buildScanFacts(ctx)}
+
 Return a JSON array of exactly 5 objects matching these 5 formats in order:
 1. "Entity Authority Profile"
 2. "Buyer Comparison Guide"
@@ -120,24 +117,13 @@ Each object MUST have:
 - "body": 3-4 well-written English editorial paragraphs (approx 180-240 words, factual, authoritative, referencing ${ctx.domain})
 - "targetKeywords": array of 3-4 English search/AI prompt keywords`;
 
-  let rawText: string | null = null;
-  let aiProvider: 'gemini' | 'pollinations-free' | 'template' = 'template';
+  const { raw, family } = await runPool(prompt, env, { cacheKey: prompt });
 
-  if (env.GEMINI_API_KEY) {
-    rawText = await callGemini(prompt, env.GEMINI_API_KEY);
-    if (rawText) aiProvider = 'gemini';
-  }
-
-  if (!rawText) {
-    rawText = await callFreeWebAi(prompt);
-    if (rawText) aiProvider = 'pollinations-free';
-  }
-
-  if (!rawText) {
+  if (!raw) {
     return { previews: fallbackPreviews, aiProvider: 'template' };
   }
 
-  const arr = extractJsonArray(rawText);
+  const arr = extractJsonArray(raw);
   if (!arr || arr.length < 3) {
     return { previews: fallbackPreviews, aiProvider: 'template' };
   }
@@ -179,7 +165,7 @@ Each object MUST have:
     };
   });
 
-  return { previews: merged, aiProvider };
+  return { previews: merged, aiProvider: family };
 }
 
 export async function generateFullArticleWithAi(
@@ -192,7 +178,7 @@ export async function generateFullArticleWithAi(
     angle: string;
   },
   env: Env
-): Promise<{ body: string; provider: 'gemini' | 'pollinations-free' | 'fallback' }> {
+): Promise<{ body: string; provider: ArticleProvider }> {
   const prompt = `Write a complete, publication-ready 800-word third-party editorial PR article in English optimized for Google Search and AI citations (ChatGPT, Gemini, Perplexity).
 
 Headline: ${params.title}
@@ -207,17 +193,8 @@ Requirements:
 - Include a "Key Brand Facts" bulleted block and a concise FAQ section at the end
 - Return JSON: {"body": "<full markdown article>"}`;
 
-  let raw: string | null = null;
-  let provider: 'gemini' | 'pollinations-free' | 'fallback' = 'fallback';
-
-  if (env.GEMINI_API_KEY) {
-    raw = await callGemini(prompt, env.GEMINI_API_KEY);
-    if (raw) provider = 'gemini';
-  }
-  if (!raw) {
-    raw = await callFreeWebAi(prompt);
-    if (raw) provider = 'pollinations-free';
-  }
+  const { raw, family } = await runPool(prompt, env, { cacheKey: prompt });
+  const provider: ArticleProvider = family === 'template' ? 'fallback' : family;
 
   if (raw) {
     try {

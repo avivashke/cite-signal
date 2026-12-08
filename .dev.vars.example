@@ -7,7 +7,22 @@ PAYPAL_CLIENT_ID=""
 PAYPAL_CLIENT_SECRET=""
 
 # AI Article Preview Generation (optional — falls back cleanly if omitted)
+# Freebuff API — primary provider (OpenAI-compatible). Create a key at freebuff.com/account/api
+OPENAI_API_KEY=""
+FREEBUFF_MODEL="deepseek/deepseek-v4-flash"
+
+# Google Gemini free tier — key from aistudio.google.com/apikey (free, rate-limited)
 GEMINI_API_KEY=""
+
+# Any OpenAI-compatible free tier: Groq, OpenRouter (:free models), Cerebras, Mistral…
+# Leave AI_BASE_URL empty to disable this provider.
+AI_API_KEY=""
+AI_BASE_URL=""
+AI_MODEL=""
+
+# The AI pool: a single-line JSON array of providers. See docs/ai-pool.md.
+# Adding a key here (or as a production secret) joins it to the chain — no code change.
+# AI_POOL_JSON='[{"id":"groq","kind":"openai","baseUrl":"https://api.groq.com/openai/v1","apiKey":"...","model":"openai/gpt-oss-120b","priority":15}]'
 
 # Transactional & Daily Digest Email via Resend (optional)
 RESEND_API_KEY=""

@@ -24,11 +24,11 @@
     content="Scan your website, preview 5 GEO-optimized PR articles tailored to your brand for free, and publish globally starting at $9.50 per article."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://cite-signal.com/icon-512.png" />
+  <meta property="og:image" content="https://cite-signal.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CiteSignal — Global AI Visibility (GEO) & Indexed PR" />
   <meta name="twitter:description" content="Get your brand cited by Google, ChatGPT, Gemini & Perplexity. Preview 5 PR articles free." />
-  <meta name="twitter:image" content="https://cite-signal.com/icon-512.png" />
+  <meta name="twitter:image" content="https://cite-signal.com/og-image.png" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +46,7 @@
           "@id": "https://cite-signal.com/#organization",
           "name": "CiteSignal",
           "url": "https://cite-signal.com",
-          "logo": "https://cite-signal.com/icon-512.png",
+          "logo": "https://cite-signal.com/og-image.png",
           "email": "support@cite-signal.com",
           "description": "Global Generative Engine Optimization (GEO), SEO, and indexed PR article distribution platform helping brands get cited by Google, ChatGPT, Gemini, Perplexity, and Copilot."
         },
@@ -302,6 +302,33 @@
             <h3>AI Crawler Access (robots.txt)</h3>
             <div id="crawler-list" class="crawler-list"></div>
             <p id="schema-summary" class="diag-footnote"></p>
+          </div>
+        </div>
+
+        <!-- Shareable report & email capture -->
+        <div class="report-capture">
+          <div>
+            <h3>Keep this report</h3>
+            <p>Get the shareable link and the three fixes by email. No card, no newsletter unless you ask.</p>
+          </div>
+          <form id="report-email-form" class="report-email-form" novalidate>
+            <input
+              type="email"
+              id="report-email-input"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="btn btn-primary" id="report-email-btn">Email me the report</button>
+          </form>
+          <div id="report-email-status" class="report-email-status" role="status"></div>
+          <div class="report-actions">
+            <a id="report-share-link" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener">
+              Open report page ↗
+            </a>
+            <button type="button" id="report-share-btn" class="btn btn-ghost btn-sm">Share</button>
+            <button type="button" id="report-copy-btn" class="btn btn-ghost btn-sm">Copy link</button>
+            <button type="button" id="report-print-btn" class="btn btn-ghost btn-sm">Save as PDF</button>
           </div>
         </div>
 

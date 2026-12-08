@@ -7,13 +7,26 @@ export const scanRoutes = new Hono<{ Bindings: Env }>();
 
 scanRoutes.post('/scan', async (c) => {
   try {
-    const body = (await c.req.json()) as { domain?: string; region?: string };
+    const body = (await c.req.json()) as {
+      domain?: string;
+      region?: string;
+      utmSource?: string;
+      utmMedium?: string;
+      utmCampaign?: string;
+    };
     const rawDomain = body.domain || '';
     const region = body.region || 'Global';
+    const utmSource = (body.utmSource || '').slice(0, 120) || null;
+    const utmMedium = (body.utmMedium || '').slice(0, 120) || null;
+    const utmCampaign = (body.utmCampaign || '').slice(0, 120) || null;
 
     const baseResult = await scanWebsite(rawDomain, region);
 
-    // Upgrade previews using Gemini API (primary) or Pollinations Free Web AI (fallback)
+    const blockedCrawlers = Object.entries(baseResult.crawlerStatus)
+      .filter(([key, value]) => key !== 'hasRobotsTxt' && value === 'blocked')
+      .map(([key]) => key);
+
+    // Upgrade previews using Freebuff API (primary), Gemini, or Pollinations Free Web AI (fallback)
     const { previews: aiPreviews, aiProvider } = await generateAiArticlePreviews(
       {
         brandName: baseResult.brandName,
@@ -22,6 +35,11 @@ scanRoutes.post('/scan', async (c) => {
         region: baseResult.region,
         summary: baseResult.summary,
         headings: baseResult.signals.headings,
+        geoScore: baseResult.geoScore,
+        schemaTypes: baseResult.signals.schemaTypes,
+        hasJsonLd: baseResult.signals.hasJsonLd,
+        blockedCrawlers,
+        wordCount: baseResult.signals.wordCount,
       },
       c.env,
       baseResult.previews
@@ -37,8 +55,9 @@ scanRoutes.post('/scan', async (c) => {
     await c.env.DB.prepare(
       `INSERT INTO scans (
         id, domain, url, brand_name, industry, region, summary,
-        geo_score, crawler_status_json, signals_json, previews_json, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        geo_score, crawler_status_json, signals_json, previews_json, created_at,
+        utm_source, utm_medium, utm_campaign
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         result.id,
@@ -52,7 +71,10 @@ scanRoutes.post('/scan', async (c) => {
         JSON.stringify(result.crawlerStatus),
         JSON.stringify(result.signals),
         JSON.stringify(result.previews),
-        result.createdAt
+        result.createdAt,
+        utmSource,
+        utmMedium,
+        utmCampaign
       )
       .run();
 

@@ -19,6 +19,41 @@
 
   const HISTORY_KEY = 'citesignal_scan_history_v1';
 
+  // Campaign attribution: remember the first UTM set seen in this visit and
+  // attach it to every scan, so channels can be compared later in D1.
+  const UTM_KEY = 'citesignal_utm_v1';
+  function captureUtm() {
+    try {
+      if (sessionStorage.getItem(UTM_KEY)) return;
+      const params = new URLSearchParams(window.location.search);
+      const utm = {
+        source: params.get('utm_source') || '',
+        medium: params.get('utm_medium') || '',
+        campaign: params.get('utm_campaign') || '',
+      };
+      if (!utm.source && !utm.medium && !utm.campaign) return;
+      sessionStorage.setItem(UTM_KEY, JSON.stringify(utm));
+    } catch {
+      // Attribution is best-effort only.
+    }
+  }
+  function getUtm() {
+    try {
+      return JSON.parse(sessionStorage.getItem(UTM_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+  function utmPayload() {
+    const utm = getUtm();
+    return {
+      utmSource: utm.source || '',
+      utmMedium: utm.medium || '',
+      utmCampaign: utm.campaign || '',
+    };
+  }
+  captureUtm();
+
   // Utilities
   const $ = (id) => document.getElementById(id);
 
@@ -207,7 +242,7 @@
       const res = await fetch('/api/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ domain, region }),
+        body: JSON.stringify({ domain, region, ...utmPayload() }),
       });
 
       const data = await res.json();
@@ -245,6 +280,16 @@
     $('studio-brand-heading').textContent = `${scan.brandName} (${scan.domain}) — ${scan.industry}`;
     $('studio-brand-summary').textContent = scan.summary;
     $('studio-geo-score').textContent = String(scan.geoScore);
+
+    const reportLinkEl = $('report-share-link');
+    if (reportLinkEl) reportLinkEl.href = `${window.location.origin}/r/${scan.id}`;
+    const emailFormEl = $('report-email-form');
+    if (emailFormEl) emailFormEl.reset();
+    const emailStatusEl = $('report-email-status');
+    if (emailStatusEl) {
+      emailStatusEl.textContent = '';
+      emailStatusEl.classList.remove('alert-error');
+    }
 
     // Breakdown bars
     const breakdown = scan.scoreBreakdown || {
@@ -590,6 +635,78 @@
     }
   }
 
+  function currentReportUrl() {
+    return state.currentScan ? `${window.location.origin}/r/${state.currentScan.id}` : window.location.href;
+  }
+
+  async function handleReportEmailSubmit(e) {
+    e.preventDefault();
+    if (!state.currentScan) return;
+
+    const statusEl = $('report-email-status');
+    const inputEl = $('report-email-input');
+    const btn = $('report-email-btn');
+    const email = inputEl.value.trim();
+
+    statusEl.classList.remove('alert-error');
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+      statusEl.classList.add('alert-error');
+      statusEl.textContent = 'Enter a valid email address.';
+      return;
+    }
+
+    btn.disabled = true;
+    statusEl.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('/api/report/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scanId: state.currentScan.id, email, source: 'results' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not send the report.');
+      statusEl.textContent = data.emailed
+        ? `Sent to ${email}. Check your inbox.`
+        : `Saved. Your report link: ${data.link}`;
+      trackEvent('report_email', 'results');
+    } catch (err) {
+      statusEl.classList.add('alert-error');
+      statusEl.textContent = err.message || 'Could not send the report.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function copyReportLink() {
+    const statusEl = $('report-email-status');
+    try {
+      await navigator.clipboard.writeText(currentReportUrl());
+      if (statusEl) {
+        statusEl.classList.remove('alert-error');
+        statusEl.textContent = 'Report link copied.';
+      }
+    } catch {
+      window.prompt('Copy this report link:', currentReportUrl());
+    }
+  }
+
+  async function handleReportShare() {
+    const scan = state.currentScan;
+    if (!scan) return;
+    const text = `${scan.brandName} scores ${scan.geoScore}/100 on AI visibility. Free check:`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'CiteSignal AI visibility report', text, url: currentReportUrl() });
+        trackEvent('report_share', 'native');
+        return;
+      }
+    } catch {
+      return;
+    }
+    await copyReportLink();
+  }
+
   // Wire up events
   $('scan-form').addEventListener('submit', handleScanSubmit);
   $('checkout-form').addEventListener('submit', handleCheckoutSubmit);
@@ -599,6 +716,15 @@
   });
 
   $('publish-scanned-btn').addEventListener('click', () => openCheckoutModal('growth-10'));
+
+  const reportEmailForm = $('report-email-form');
+  if (reportEmailForm) reportEmailForm.addEventListener('submit', handleReportEmailSubmit);
+  const reportShareBtn = $('report-share-btn');
+  if (reportShareBtn) reportShareBtn.addEventListener('click', handleReportShare);
+  const reportCopyBtn = $('report-copy-btn');
+  if (reportCopyBtn) reportCopyBtn.addEventListener('click', copyReportLink);
+  const reportPrintBtn = $('report-print-btn');
+  if (reportPrintBtn) reportPrintBtn.addEventListener('click', () => window.print());
   $('open-orders-btn').addEventListener('click', () => openOrdersModal());
   $('footer-orders-btn').addEventListener('click', () => openOrdersModal());
 

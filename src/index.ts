@@ -7,6 +7,7 @@ import { activityRoutes } from './routes/activity';
 import { adminRoutes } from './routes/admin';
 import { analyticsRoutes } from './routes/analytics';
 import { authRoutes } from './routes/auth';
+import { reportRoutes } from './routes/report';
 import { buildAndSendDailyDigest } from './services/email';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -27,6 +28,7 @@ app.route('/api', checkoutRoutes);
 app.route('/api', activityRoutes);
 app.route('/api', analyticsRoutes);
 app.route('/api/admin', adminRoutes);
+app.route('/', reportRoutes);
 
 app.all('*', async (c) => {
   if (c.env.ASSETS) {

@@ -83,6 +83,7 @@
           <div class="admin-kpi"><strong id="kpi-scans">0</strong><span>Sites Scanned (24h)</span></div>
           <div class="admin-kpi"><strong id="kpi-wa">0</strong><span>WhatsApp Clicks (24h)</span></div>
           <div class="admin-kpi"><strong id="kpi-orders">0</strong><span>Total Orders</span></div>
+          <div class="admin-kpi"><strong id="kpi-leads">0</strong><span>Report Leads</span></div>
         </div>
 
         <!-- Orders -->
@@ -111,6 +112,25 @@
         <div class="admin-section">
           <h2>Contact Form Messages</h2>
           <div id="contacts-list"></div>
+        </div>
+
+        <!-- Report Leads -->
+        <div class="admin-section">
+          <h2>Report Leads (email capture)</h2>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Domain</th>
+                  <th>Score</th>
+                  <th>Source</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Recent Scans -->
@@ -178,9 +198,20 @@
         $('kpi-scans').textContent = String(a24.scan || 0);
         $('kpi-wa').textContent = String(a24.whatsapp_click || 0);
         $('kpi-orders').textContent = String((data.orders || []).length);
+        $('kpi-leads').textContent = String((data.leads || []).length);
 
         const cfg = data.config || {};
-        $('cfg-badges').textContent = `AI: ${cfg.hasGemini ? 'Gemini Connected' : 'Free Web AI'} · Email: ${cfg.hasResend ? 'Resend Connected' : 'Not configured'}`;
+        const providers = (cfg.aiProviders || []).filter((p) => p !== 'pollinations-free');
+        $('cfg-badges').textContent = `AI: ${providers.length ? providers.join(' → ') : 'Free Web AI'} · Email: ${cfg.hasResend ? 'Resend Connected' : 'Not configured'}`;
+
+        const leads = data.leads || [];
+        $('leads-tbody').innerHTML = leads.length
+          ? leads
+              .map(
+                (l) => `<tr><td>${esc(l.email)}</td><td>${esc(l.domain)}</td><td>${esc(l.geo_score)}</td><td>${esc(l.source)}</td><td>${esc(l.created_at)}</td></tr>`
+              )
+              .join('')
+          : '<tr><td colspan="5" style="color:#64748b">No report leads yet.</td></tr>';
 
         const orders = data.orders || [];
         $('orders-tbody').innerHTML = orders.length
