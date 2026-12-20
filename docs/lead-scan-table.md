@@ -19,8 +19,20 @@ Niche: Plumbers (home services). The 20 domains come from a public plumber busin
 | Courtesy Plumbing | plungeit.com | 78 | low content (wordCount 551) | mailto:mickey@courtesyplumbingil.com | High |
 | Kinsey Plumbing, Heating and Air | kinseyservices.com | 77 | no h1 | /contact | High |
 | Prospector Plumbing and Heating | prospectorplumbing.com | 77 | no OpenGraph tags | mailto:info@prospectorplumbing.com | High |
-| Hot Water Guys | hotwaterguys.com | 65 | no JSON-LD schema | mailto:service@hotwaterguys.com | Medium |
+| Dignity Plumbing | dignityplumbing.com | 55 | no JSON-LD schema; no meta description | /contact-us | Medium |
 | Wilson Plumbing, Heating, Cooling and Electric | wilsonplumbingandheating.com | 62 | no JSON-LD schema; no OpenGraph tags | mailto:kwallace@bettercallwilson.com | Medium |
 | SLAM Plumbing | slammechanical.com | 62 | no JSON-LD schema; low content (wordCount 521) | /contact | Medium |
 | Godwin Plumbing & Hardware | godwinplumbing.com | 62 | no JSON-LD schema; no OpenGraph tags | /contact | Medium |
-| Dignity Plumbing | dignityplumbing.com | 55 | no JSON-LD schema; no meta description | /contact-us | Medium |
+| Hot Water Guys | hotwaterguys.com | 65 | no JSON-LD schema | mailto:service@hotwaterguys.com | Medium |
+
+## Top 5 lowest-scored leads (re-ranked by score + reachable contact route)
+
+Re-ranked 2026-12-20. Order: score ascending, then mailto before page contact.
+
+| Rank | Business | Domain | Score | Top 2 gaps | Public contact route (verified type) | Priority |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Dignity Plumbing | dignityplumbing.com | 55 | no JSON-LD schema; no meta description | /contact-us (page) | Medium |
+| 2 | Wilson Plumbing, Heating, Cooling and Electric | wilsonplumbingandheating.com | 62 | no JSON-LD schema; no OpenGraph tags | mailto:kwallace@bettercallwilson.com (mailto) | Medium |
+| 3 | SLAM Plumbing | slammechanical.com | 62 | no JSON-LD schema; low content (wordCount 521) | /contact (page) | Medium |
+| 4 | Godwin Plumbing & Hardware | godwinplumbing.com | 62 | no JSON-LD schema; no OpenGraph tags | /contact (page) | Medium |
+| 5 | Hot Water Guys | hotwaterguys.com | 65 | no JSON-LD schema | mailto:service@hotwaterguys.com (mailto) | Medium |
