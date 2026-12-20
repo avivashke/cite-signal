@@ -36,3 +36,17 @@ Re-ranked 2026-12-20. Order: score ascending, then mailto before page contact.
 | 3 | SLAM Plumbing | slammechanical.com | 62 | no JSON-LD schema; low content (wordCount 521) | /contact (page) | Medium |
 | 4 | Godwin Plumbing & Hardware | godwinplumbing.com | 62 | no JSON-LD schema; no OpenGraph tags | /contact (page) | Medium |
 | 5 | Hot Water Guys | hotwaterguys.com | 65 | no JSON-LD schema | mailto:service@hotwaterguys.com (mailto) | Medium |
+
+## Ranks 6–10 verification (live re-check 2026-12-20)
+
+Verified live via POST /api/scan. Order: score ascending, then mailto before page contact. All contact routes confirmed reachable. No dead/duplicate/uncontactable leads; replacement candidates available from ranks 11–20 if needed.
+
+| Rank | Business | Domain | Score | Top 2 gaps (live) | Public contact route (verified type) | Priority | Personalisation fact | Confidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6 | Prospector Plumbing and Heating | prospectorplumbing.com | 77 | no OpenGraph tags; moderate content | mailto:info@prospectorplumbing.com (mailto) | Medium | Based in Alaska; h1 reads "Expert plumbing & heating, done right the first time" | High (direct email on public site) |
+| 7 | Kinsey Plumbing, Heating and Air | kinseyservices.com | 77 | no h1; has OpenGraph tags | /contact (page) | Medium | Scanned as Kinsey Plumbing in Austin, TX serving local heating/cooling market | High (page link on site) |
+| 8 | Courtesy Plumbing | plungeit.com | 78 | low content (wordCount 551) | mailto:mickey@courtesyplumbingil.com (mailto) | High | Based in Bolingbrook, IL; title reads "Plumber in Bolingbrook, IL" | High (direct email on public site) |
+| 9 | Korrect Plumbing, Heating & Air Conditioning, Inc. | korrectplumbing.com | 80 | none (full schema + OG) | mailto:nxbusiness@gmail.com (mailto) | High | Family-owned since 1950; h1 reads "Dayton's Plumbing & HVAC Experts Since 1950" | High (direct email on public site) |
+| 10 | Roto-Rooter of Charleston | charlestonrotorooter.com | 80 | none (full schema + OG) | mailto:csr@charlestonrotorooter.com (mailto) | High | Based in Charleston, SC; title reads "Professional Plumber in Charleston, SC" | High (direct email on public site) |
+
+Replacement candidate rule: if any of ranks 6–10 is later found dead/duplicate/uncontactable, the next candidates from the remaining 80-scored leads are, in order: The Plumber (theplumberav.com, mailto:iamtheplumber1@yahoo.com), Bannister Plumbing & Air (bannisterplumbing.com, /contact), Midway Plumbing (midwayplumbing.com, /contact), M&M Plumbing (mm-plumbing.com, /contact-us), Omaha Drain (omaha-drain.com, /contact-us), The Aussie Plumber (theaussieplumbing.com, /contact-us), John Padilla Plumbing (jpplumbers.com, /contact-us), Mother Modern Plumbing (callmother.com, https://callmother.com/contact). C. V. Wenger (cvwenger.com) is excluded as its public contact route is "none found".
