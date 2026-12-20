@@ -230,7 +230,13 @@ function buildArticlePreviews(
   ];
 }
 
-export async function scanWebsite(rawInput: string, region = 'Global'): Promise<ScanResult> {
+export interface SelfFetchContext {
+  assets: Fetcher;
+  /** Host of this app (e.g. from APP_URL), without scheme. Empty disables fallback. */
+  host: string;
+}
+
+export async function scanWebsite(rawInput: string, region = 'Global', self?: SelfFetchContext): Promise<ScanResult> {
   const { domain, url } = normalizeDomainInput(rawInput);
 
   let html = '';
@@ -277,6 +283,33 @@ export async function scanWebsite(rawInput: string, region = 'Global'): Promise<
       robotsText = (await robotsRes.text()).slice(0, 32_000);
     } catch {
       robotsText = null;
+    }
+  }
+
+  // Self-scan fallback: a Worker cannot fetch its own public domain (the request
+  // loops back to itself and fails), so scanning cite-signal.com would always
+  // score as an empty site. Serve our own static assets internally instead.
+  // Only used when the scanned host is this app's own host.
+  const selfHost = (self?.host || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+  const isSelf = Boolean(self?.assets && selfHost && domain === selfHost);
+  if (isSelf && !fetchedLive) {
+    try {
+      const res = await self!.assets.fetch(new Request('https://internal/'));
+      if (res.ok) {
+        const text = await res.text();
+        html = text.slice(0, 180_000);
+        fetchedLive = html.length > 100;
+      }
+    } catch {
+      // keep empty-page fallback below
+    }
+  }
+  if (isSelf && !robotsText) {
+    try {
+      const res = await self!.assets.fetch(new Request('https://internal/robots.txt'));
+      if (res.ok) robotsText = (await res.text()).slice(0, 32_000);
+    } catch {
+      // keep null (allowed) fallback below
     }
   }
 

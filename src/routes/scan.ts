@@ -20,7 +20,10 @@ scanRoutes.post('/scan', async (c) => {
     const utmMedium = (body.utmMedium || '').slice(0, 120) || null;
     const utmCampaign = (body.utmCampaign || '').slice(0, 120) || null;
 
-    const baseResult = await scanWebsite(rawDomain, region);
+    const baseResult = await scanWebsite(rawDomain, region, {
+      assets: c.env.ASSETS,
+      host: c.env.APP_URL || '',
+    });
 
     const blockedCrawlers = Object.entries(baseResult.crawlerStatus)
       .filter(([key, value]) => key !== 'hasRobotsTxt' && value === 'blocked')

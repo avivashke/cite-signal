@@ -150,7 +150,10 @@ checkoutRoutes.post('/checkout', async (c) => {
     }
 
     if (previews.length === 0) {
-      const quickScan = await scanWebsite(domain, targetRegion);
+      const quickScan = await scanWebsite(domain, targetRegion, {
+        assets: c.env.ASSETS,
+        host: c.env.APP_URL || '',
+      });
       brandName = brandName || quickScan.brandName;
       industry = quickScan.industry;
       previews = quickScan.previews;
