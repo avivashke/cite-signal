@@ -13,7 +13,7 @@ import { sendEmail } from '../services/email';
 
 export const checkoutRoutes = new Hono<{ Bindings: Env }>();
 
-async function markOrderPaidAndNotify(env: Env, orderId: string, captureId: string | null) {
+export async function markOrderPaidAndNotify(env: Env, orderId: string, captureId: string | null) {
   await env.DB.prepare(
     `UPDATE orders
      SET status = 'in_production',
