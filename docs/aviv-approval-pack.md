@@ -2,7 +2,7 @@
 
 Status: **DRAFT ONLY**. No outreach has been sent. No orders exist. No payments attempted. Nothing will be sent until Aviv gives the single approval word defined in section 8.
 
-Last updated: 2026-12-21 (scheduled check 11:43 Asia/Jerusalem).
+Last updated: 2026-12-21 (scheduled check 12:28 Asia/Jerusalem).
 
 ## 1. Guardrails (unchanged)
 
@@ -80,10 +80,10 @@ First-send set (lowest scores first, then mailto before page) = ranks 1-3 below:
   > Starter Pack is $47.50 for 5 GEO PR articles that add schema and entity markup. Reply to get the plan.
   >
   > CTA: reply to book a call.
-- **Scan evidence:** geoScore 55/100. Top 2 gaps: no JSON-LD schema; no meta description. Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Scan evidence:** geoScore 55/100. Top 2 gaps: no JSON-LD schema; no meta description. Priority: Medium. Scan date: not recorded per lead; lead-scan table (ranks 1-3, incl. Dignity) published 2026-12-20 in commit 7c7554f (2026-12-21 00:23 +0200); no per-lead timestamp exists in repo. Re-scan before send to confirm gaps persist.
 - **Suppression/opt-out handling:** If Dignity replies with "no", "unsubscribe", "stop", "remove me", or "not interested", mark the lead opted-out in `marketing_leads` (status = `opted_out`), record the date, and do not re-contact. One follow-up (the bump variant in `docs/outreach-drafts.md`) is allowed only with a separate Aviv approval and only after 7 days with no reply.
 - **Approval word:** `SEND 1` (see section 8).
-- **Readiness:** Draft text ready. Send NOT ready — see section 6 (item 1).
+- **Readiness:** Draft text ready. Route verified to render a contact form (read-only, 2026-12-21) — see section 6.1. Send NOT ready — form submission + Turnstile captcha not yet tested; per-lead scan date not recorded.
 
 ### Draft 2 — Wilson Plumbing, Heating, Cooling and Electric
 - **Recipient/route:** direct email `kwallace@bettercallwilson.com` via `mailto:` link on the public site.
@@ -96,7 +96,7 @@ First-send set (lowest scores first, then mailto before page) = ranks 1-3 below:
   > Growth Authority is $89 for 10 GEO articles and adds schema + entity markup plus optimized OpenGraph tags. Reply to get the plan.
   >
   > CTA: reply to book a call.
-- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; no OpenGraph tags. Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; no OpenGraph tags. Priority: Medium. Scan date: not recorded per lead; lead-scan table (ranks 1-3, incl. Wilson) published 2026-12-20 in commit 7c7554f (2026-12-21 00:23 +0200); no per-lead timestamp exists in repo. Re-scan before send to confirm gaps persist.
 - **Suppression/opt-out handling:** Same as Draft 1. Additionally, because this route uses email (`RESEND_API_KEY`), the lead's email must be added to a suppression list before any future send, and any bounce or "unsubscribe" reply must set `marketing_leads.status = 'opted_out'` (or `'bounced'`) and block re-sends.
 - **Approval word:** `SEND 2` (see section 8).
 - **Readiness:** Draft text mostly ready; one inconsistency noted — see section 6 (item 2).
@@ -112,20 +112,31 @@ First-send set (lowest scores first, then mailto before page) = ranks 1-3 below:
   > Starter Pack is $47.50 for 5 GEO articles that add schema and depth. Reply to get the plan.
   >
   > CTA: reply to book a call.
-- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; low content (wordCount 521). Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; low content (wordCount 521). Priority: Medium. Scan date: not recorded per lead; lead-scan table (ranks 1-3, incl. SLAM) published 2026-12-20 in commit 7c7554f (2026-12-21 00:23 +0200); no per-lead timestamp exists in repo. Re-scan before send to confirm gaps persist.
 - **Suppression/opt-out handling:** Same as Draft 1. Form-based: track submission manually; if no reply in 7 days, one follow-up (bump variant) only with separate Aviv approval.
 - **Approval word:** `SEND 3` (see section 8).
-- **Readiness:** Draft text ready. Send NOT ready — see section 6 (item 3).
+- **Readiness:** Draft text ready. Route verified to load a Jotform contact form (read-only, 2026-12-21) — see section 6.1. Send NOT ready — JS-rendered form submission not yet tested; per-lead scan date not recorded.
 
 ## 6. Drafts NOT ready — and why
 
 None of the three drafts is send-ready today. Reasons:
 
-1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. The form submission route (`/contact-us`) has not been verified to render a capture form and not auto-redirect. No `RESEND_API_KEY` needed, but a manual form submission is required, and that step has not been verified end-to-end. Also the per-lead scan date is not recorded; gaps must be re-confirmed before sending.
+### 6.1 Route verification (read-only, no submit, 2026-12-21)
+
+Checked each form route with a single HTTP GET (follow redirects). No form was submitted, no data entered.
+
+| Draft | Route requested | HTTP status | Final URL | Redirects | Form found in HTML? | Notes |
+|---|---|---|---|---|---|---|
+| 1 (Dignity) | `https://dignityplumbing.com/contact-us` | 200 | `https://www.dignityplumbing.com/contact-us` | 1 (non-www → www) | Yes — Webflow form (`wf-form-Get-In-Touch-Form`) with First Name, Last Name, Email, Phone, Address, Promo Code, New Customer (select), Message (textarea), Submit | Cloudflare Turnstile captcha present (`data-turnstile-sitekey`); form method=get. Page title "Contact Us". Manual browser submission + captcha solve still needed; not submitted. |
+| 3 (SLAM) | `https://slammechanical.com/contact` | 200 | `https://slammechanical.com/contact` | 0 | No static `<form>`; page embeds a Jotform form via JS (`https://form.jotform.com/jsform/241756208892061`, HTTP 200) plus a phone number `tel:+17702435729` | Form is JavaScript-rendered (Jotform iframe); requires a browser to render and submit. No mailto. Page title "Slam Mechanical - Plumbing and HVAC | Contact". Not submitted. |
+
+Conclusion: both form routes resolve (HTTP 200) and load a contact form. Neither was submitted. Dignity's form is captcha-protected (Turnstile); SLAM's is JS-rendered (Jotform). Both still need a manual browser submission test before send.
+
+1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. Route now verified to render a capture form (section 6.1): HTTP 200, final URL `https://www.dignityplumbing.com/contact-us`, Webflow form with fields + Cloudflare Turnstile. Form submission itself is still untested (captcha must be solved in a browser); the form was not submitted. No `RESEND_API_KEY` needed. Also the per-lead scan date is not recorded (batch scan 2026-12-20; no per-lead timestamp in repo); gaps must be re-confirmed before sending.
 
 2. **Draft 2 (Wilson) — NOT send-ready (text + infra).** Text inconsistency: `docs/outreach-drafts.md` says Growth Authority "adds schema + entity markup", while this pack (and the earlier `docs/aviv-approval-pack.md`) says "adds schema + entity markup plus optimized OpenGraph tags". The draft text is not final until harmonised. Infrastructure: `RESEND_API_KEY` value is not verified (name-only check); no `.dev.vars` file exists locally, so a local send would no-op. `EMAIL_FROM` uses the shared Resend onboarding domain, so deliverability to inbox is unverified and a test send to Aviv's own inbox is required first.
 
-3. **Draft 3 (SLAM) — NOT send-ready.** Same as Draft 1: route is a contact form (`/contact`), no public email, form route not verified, per-lead scan date not recorded.
+3. **Draft 3 (SLAM) — NOT send-ready.** Route is a contact form (`/contact`), no public email. Route now verified to load a contact form (section 6.1): HTTP 200, final URL `https://slammechanical.com/contact`, Jotform embedded form (JS-rendered iframe, Jotform id 241756208892061) + phone `+1 770-243-5729`. Form submission itself is still untested (requires a browser with JS); the form was not submitted. Per-lead scan date not recorded (batch scan 2026-12-20; no per-lead timestamp in repo).
 
 Additional not-ready items (not drafts, but blockers for any send):
 - Follow-up/bump variants and objection-reply skeletons in `docs/outreach-drafts.md` are templates only; they must not be sent without a separate approval.
@@ -164,11 +175,11 @@ Any reply that does not contain the word `SEND` (including "yes", "ok", "go", "a
 
 ## 10. Conditions to become send-ready
 
-- Draft 1 (Dignity): verify `/contact-us` form renders and submits; record per-lead scan date; then ready.
-- Draft 2 (Wilson): harmonise the Growth Authority wording between `docs/outreach-drafts.md` and this pack (done in this commit for outreach-drafts.md); verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready.
-- Draft 3 (SLAM): verify `/contact` form renders and submits; record per-lead scan date; then ready.
+- Draft 1 (Dignity): route verified to render a form (read-only, 2026-12-21, section 6.1); still need to submit the form in a browser (solve Turnstile), record submission date, and record per-lead scan date; then ready.
+- Draft 2 (Wilson): harmonise the Growth Authority wording between `docs/outreach-drafts.md` and this pack (done in commit aeab392); verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready. (Antigravity is re-checking Resend DNS; no change here.)
+- Draft 3 (SLAM): route verified to load a Jotform form (read-only, 2026-12-21, section 6.1); still need to render and submit in a browser with JS, record submission date, and record per-lead scan date; then ready.
 
 Until those conditions are met, all three drafts stay DRAFT/UNSENT.
 
 ---
-Evidence snapshot (2026-12-21): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Secrets referenced by name only.
+Evidence snapshot (2026-12-21, 12:28): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Route check: Dignity /contact-us → 200 → https://www.dignityplumbing.com/contact-us (Webflow form + Turnstile); SLAM /contact → 200 (Jotform embedded). Secrets referenced by name only.
