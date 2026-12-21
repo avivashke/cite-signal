@@ -1,4 +1,4 @@
-# Aviv Approval Pack — Send Order 1→2→3 (DRAFT ONLY; nothing sent)
+# Aviv Approval Pack — First-Client Send (DRAFT ONLY; nothing sent)
 
 ## Top-3 Leads in Send Order
 
@@ -8,6 +8,8 @@
 - **Top 2 gaps:** no JSON-LD schema; no meta description
 - **Contact route:** /contact-us (page)
 - **Personalisation hook:** "no JSON-LD schema; no meta description — AI answer engines cannot read or surface your services"
+- **Recipient gap:** contact form only; no public email found; verify form submission route before first send
+- **Route gap:** ensure /contact-us renders capture form and does not auto-redirect without leaving proof
 - **Price/plan:** Starter Pack — $47.50 for 5 GEO PR articles that add schema and entity markup
 - **Exact draft text (Angle 1 — Schema + Meta):**
   > Subject: CiteSignal scan: missing schema and meta description on dignityplumbing.com
@@ -26,6 +28,8 @@
 - **Top 2 gaps:** no JSON-LD schema; no OpenGraph tags
 - **Contact route:** mailto:kwallace@bettercallwilson.com (mailto)
 - **Personalisation hook:** "no JSON-LD schema; no OpenGraph tags — AI crawlers can find the site but cannot parse entity or preview pages when shared"
+- **Recipient gap:** direct email on public site; verify mailto link resolves and kwallace@bettercallwilson.com is monitored
+- **Route gap:** ensure mailto link is clickable and does not require additional auth; confirm Resend RESEND_API_KEY configured before any send
 - **Price/plan:** Growth Authority — $89 for 10 GEO PR articles that add schema + entity markup + OpenGraph optimization
 - **Exact draft text (Angle 1 — Schema + OpenGraph):**
   > Subject: CiteSignal scan: missing schema and OpenGraph on wilsonplumbingandheating.com
@@ -44,6 +48,8 @@
 - **Top 2 gaps:** no JSON-LD schema; low content (521 words)
 - **Contact route:** /contact (page)
 - **Personalisation hook:** "no JSON-LD schema; low content (521 words) — AI models need enough structured content to cite your business"
+- **Recipient gap:** contact form only; no public email found; verify form submission route before first send
+- **Route gap:** ensure /contact renders capture form and does not auto-redirect without leaving proof
 - **Price/plan:** Starter Pack — $47.50 for 5 GEO PR articles that add schema and depth
 - **Exact draft text (Angle 1 — Content + Schema):**
   > Subject: CiteSignal scan: thin content and missing schema on slammechanical.com
@@ -84,4 +90,3 @@ Aviv must complete these steps **before any email is sent**. Do not buy credits/
 - 0 real payments attempted
 - 0 real PayPal/Resend credentials used
 - Local commit only (hash 2f2b24c); 3 commits ahead of origin/main; working tree clean; no push
-
