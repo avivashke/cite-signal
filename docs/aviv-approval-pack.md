@@ -201,4 +201,139 @@ Any reply that does not contain the word `SEND` (including "yes", "ok", "go", "a
 Until those conditions are met, all three drafts stay DRAFT/UNSENT.
 
 ---
+
+## 11. Follow-up / bump variants (approval-ready, DRAFT/UNSENT)
+
+Approval-ready (filled-in) versions of the bump variants. Each is a separate send requiring its own `SEND` approval. Do not send without Aviv approval.
+
+### Follow-up to Draft 1 — Dignity Plumbing (dignityplumbing.com)
+
+Subject: Re: CiteSignal scan: missing schema and meta description on dignityplumbing.com
+
+Hi Dignity Plumbing team,
+
+Following up on my earlier note about the CiteSignal scan of dignityplumbing.com (score 55/100 — no JSON-LD schema and no meta description). AI answer engines still cannot read or surface your services without that markup.
+
+If you'd like, I can send a 5-article Starter Pack plan ($47.50) that adds schema and entity markup. Just reply and I'll share the plan.
+
+CTA: reply to get the plan.
+
+Route: /contact-us (page). Send only after Draft 1 has had 7 days with no reply.
+
+### Follow-up to Draft 2 — Wilson Plumbing, Heating, Cooling and Electric (wilsonplumbingandheating.com)
+
+Subject: Re: CiteSignal scan: missing schema and OpenGraph on wilsonplumbingandheating.com
+
+Hi Wilson Plumbing team,
+
+Following up on the CiteSignal scan of wilsonplumbingandheating.com (score 62/100 — no JSON-LD schema and no OpenGraph tags). AI crawlers can find the site but cannot parse the entity or preview pages when shared.
+
+If you'd like, I can send a 10-article Growth Authority plan ($89) that adds schema + entity markup plus optimized OpenGraph tags. Just reply and I'll share the plan.
+
+CTA: reply to get the plan.
+
+Route: mailto:kwallace@bettercallwilson.com. Send only after Draft 2 has had 7 days with no reply.
+
+### Follow-up to Draft 3 — SLAM Plumbing (slammechanical.com)
+
+Subject: Re: CiteSignal scan: thin content and missing schema on slammechanical.com
+
+Hi SLAM Plumbing team,
+
+Following up on the CiteSignal scan of slammechanical.com (score 62/100 — no JSON-LD schema and thin page content (521 words)). AI models need enough structured content to cite your business.
+
+If you'd like, I can send a 5-article Starter Pack plan ($47.50) that adds schema and depth. Just reply and I'll share the plan.
+
+CTA: reply to get the plan.
+
+Route: /contact (page). Send only after Draft 3 has had 7 days with no reply.
+
+---
+
+## 12. Objection-reply skeletons (approval-ready, DRAFT/UNSENT)
+
+Filled-in versions per draft. Reusable templates; fill bracketed fields per lead. Do not send without Aviv approval.
+
+### Objection: "Not interested" (all drafts)
+
+Subject: Re: [original subject]
+
+Hi [Business] team,
+
+Understood — thanks for letting me know. I'll close this out.
+
+If anything changes and you want the scan findings or a plan later, just reply and I'll pick it back up.
+
+Best,
+[Sender]
+
+### Objection: "Send info" — Draft 1 (Dignity)
+
+Subject: Re: CiteSignal scan: missing schema and meta description on dignityplumbing.com
+
+Hi Dignity Plumbing team,
+
+Thanks for asking. Here is the short summary:
+
+- Your site scored 55/100 on the CiteSignal scan.
+- Top gaps: no JSON-LD schema; no meta description.
+- Recommended plan: Starter Pack — $47.50 for 5 GEO PR articles that add schema and entity markup.
+- Delivery: articles drafted, reviewed, and submitted for indexing; you receive live indexed links.
+
+Would you like me to send the full plan or book a short call?
+
+CTA: reply with "plan" or "call".
+
+### Objection: "Send info" — Draft 2 (Wilson)
+
+Subject: Re: CiteSignal scan: missing schema and OpenGraph on wilsonplumbingandheating.com
+
+Hi Wilson Plumbing team,
+
+Thanks for asking. Here is the short summary:
+
+- Your site scored 62/100 on the CiteSignal scan.
+- Top gaps: no JSON-LD schema; no OpenGraph tags.
+- Recommended plan: Growth Authority — $89 for 10 GEO PR articles that add schema + entity markup plus optimized OpenGraph tags.
+- Delivery: articles drafted, reviewed, and submitted for indexing; you receive live indexed links.
+
+Would you like me to send the full plan or book a short call?
+
+CTA: reply with "plan" or "call".
+
+### Objection: "Send info" — Draft 3 (SLAM)
+
+Subject: Re: CiteSignal scan: thin content and missing schema on slammechanical.com
+
+Hi SLAM Plumbing team,
+
+Thanks for asking. Here is the short summary:
+
+- Your site scored 62/100 on the CiteSignal scan.
+- Top gaps: no JSON-LD schema; low content (521 words).
+- Recommended plan: Starter Pack — $47.50 for 5 GEO PR articles that add schema and depth.
+- Delivery: articles drafted, reviewed, and submitted for indexing; you receive live indexed links.
+
+Would you like me to send the full plan or book a short call?
+
+CTA: reply with "plan" or "call".
+
+### Objection: "Price?" (all drafts)
+
+Subject: Re: [original subject]
+
+Hi [Business] team,
+
+Thanks for asking. Pricing is per plan, not per article:
+
+- Starter Pack: $47.50 for 5 GEO PR articles.
+- Growth Authority: $89 for 10 GEO PR articles.
+
+Both include schema and entity markup plus indexed PR distribution. The best fit depends on how many articles you want and your target region.
+
+Would you like me to recommend one based on your scan?
+
+CTA: reply with your target region and I'll recommend a plan.
+
+---
 Evidence snapshot (2026-12-21, 13:18): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Route check: Dignity /contact-us → 200 → https://www.dignityplumbing.com/contact-us (Webflow form + Turnstile); Wilson /contact-us → 200 → https://www.wilsonplumbingandheating.com/contact-us (Webflow form + Turnstile, mailto:kwallace@bettercallwilson.com, MX verified Google Workspace); SLAM /contact → 200 (Jotform embedded). Field maps: Dignity Webflow fields (First Name, Last Name, Email, Phone, Address, Promo Code, New Customer, Message) not filled by draft; SLAM Jotform fields (Name, Email, Message, Phone, Address, Who Are You Contacting?) not filled by draft; Wilson form fields (Name, Phone, Email, Message) not filled by draft. Secrets referenced by name only.
