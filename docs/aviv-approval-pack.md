@@ -2,7 +2,7 @@
 
 Status: **DRAFT ONLY**. No outreach has been sent. No orders exist. No payments attempted. Nothing will be sent until Aviv gives the single approval word defined in section 8.
 
-Last updated: 2026-12-21 (scheduled check 12:28 Asia/Jerusalem).
+Last updated: 2026-12-21 (scheduled check 13:18 Asia/Jerusalem).
 
 ## 1. Guardrails (unchanged)
 
@@ -128,15 +128,34 @@ Checked each form route with a single HTTP GET (follow redirects). No form was s
 | Draft | Route requested | HTTP status | Final URL | Redirects | Form found in HTML? | Notes |
 |---|---|---|---|---|---|---|
 | 1 (Dignity) | `https://dignityplumbing.com/contact-us` | 200 | `https://www.dignityplumbing.com/contact-us` | 1 (non-www → www) | Yes — Webflow form (`wf-form-Get-In-Touch-Form`) with First Name, Last Name, Email, Phone, Address, Promo Code, New Customer (select), Message (textarea), Submit | Cloudflare Turnstile captcha present (`data-turnstile-sitekey`); form method=get. Page title "Contact Us". Manual browser submission + captcha solve still needed; not submitted. |
+| 2 (Wilson) | `https://www.wilsonplumbingandheating.com/contact-us` | 200 | `https://www.wilsonplumbingandheating.com/contact-us` | 0 | Yes — Webflow form (`email-form`) with Name, Phone, Email, Message (textarea), Submit | Cloudflare Turnstile captcha present (`data-turnstile-sitekey=0x4AAAAAAAQTptj2So4dx43e`); form method=get. Page also contains `mailto:kwallace@bettercallwilson.com` and `mailto:Service@BetterCallWilson.com`. MX records exist (Google Workspace). No submission made. |
 | 3 (SLAM) | `https://slammechanical.com/contact` | 200 | `https://slammechanical.com/contact` | 0 | No static `<form>`; page embeds a Jotform form via JS (`https://form.jotform.com/jsform/241756208892061`, HTTP 200) plus a phone number `tel:+17702435729` | Form is JavaScript-rendered (Jotform iframe); requires a browser to render and submit. No mailto. Page title "Slam Mechanical - Plumbing and HVAC | Contact". Not submitted. |
 
-Conclusion: both form routes resolve (HTTP 200) and load a contact form. Neither was submitted. Dignity's form is captcha-protected (Turnstile); SLAM's is JS-rendered (Jotform). Both still need a manual browser submission test before send.
+Conclusion: all three routes resolve (HTTP 200). Dignity renders a Webflow form + Turnstile; Wilson renders a Webflow form + Turnstile AND exposes `mailto:kwallace@bettercallwilson.com` (MX verified, Google Workspace); SLAM embeds a Jotform form via JS. None was submitted. All three still need a manual browser submission / test send before send.
 
-1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. Route now verified to render a capture form (section 6.1): HTTP 200, final URL `https://www.dignityplumbing.com/contact-us`, Webflow form with fields + Cloudflare Turnstile. Form submission itself is still untested (captcha must be solved in a browser); the form was not submitted. No `RESEND_API_KEY` needed. Also the per-lead scan date is not recorded (batch scan 2026-12-20; no per-lead timestamp in repo); gaps must be re-confirmed before sending.
+### Field map: Dignity Webflow vs Draft 1
+- **Form fields found:** First Name (required), Last Name (required), Email Address (required), Phone Number (required), Address (required), Promo Code (required), Are You A New Customer (required select: Yes/No), Message (textarea "How can we help you?")
+- **Draft text mentions:** scan score (55/100), top gaps (no JSON-LD schema, no meta description), Starter Pack $47.50 for 5 GEO PR articles, CTA: reply to book a call.
+- **Field coverage:** Draft does NOT fill any individual form field. It references the scan gaps generically. The form requires First Name, Last Name, Email, Phone, Address, Promo Code, New Customer — none of which appear in the draft text. Only the Message field can carry the draft body.
+- **Flag:** Form fields unfilled by draft. Draft text is generic gap description; no personalisation of form fields. Promo Code is required but has no promo code in the draft — flag as blocker. Turnstile captcha must be solved manually.
+
+### Field map: SLAM Jotform vs Draft 3
+- **Form fields found (from Jotform view):** Name (full name), Email, Phone Number, Address, Message (textarea), Who Are You Contacting? (dropdown, options not visible in static HTML), Submit
+- **Draft text mentions:** scan score (62/100), top gaps (no JSON-LD schema, thin content 521 words), Starter Pack $47.50 for 5 GEO PR articles, CTA: reply to book a call.
+- **Field coverage:** Draft does NOT fill any individual form field. It references the scan gaps generically. The form requires Name, Email, Message — none of which appear in the draft text. Only the Message field can carry the draft body.
+- **Flag:** Form fields unfilled by draft. Draft text is generic gap description; no personalisation of form fields. "Who Are You Contacting?" dropdown options unknown (likely department/person) — cannot select without rendering; flag as blocker. Form is JS-rendered (Jotform iframe) — requires browser with JS.
+
+### Field map: Wilson Webflow form (alternative route) vs Draft 2
+- **Form fields found:** Name, Phone, Email, Message (textarea), Submit + Turnstile
+- **Draft text mentions:** scan score (62/100), top gaps (no JSON-LD schema, no OpenGraph tags), Growth Authority $89 for 10 GEO articles, CTA: reply to book a call.
+- **Field coverage:** Draft does NOT fill any individual form field. Draft 2 route is mailto (email), not form; form is an alternative only.
+- **Flag:** Form fields unfilled by draft. Draft text is generic gap description; no personalisation of form fields. Primary route is email (mailto:kwallace@bettercallwilson.com); form is secondary.
+
+1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. Route now verified to render a capture form (section 6.1): HTTP 200, final URL `https://www.dignityplumbing.com/contact-us`, Webflow form with fields + Cloudflare Turnstile. Form submission itself is still untested (captcha must be solved in a browser); the form was not submitted. No `RESEND_API_KEY` needed. Also the per-lead scan date is not recorded (batch scan 2026-12-20; no per-lead timestamp in repo); gaps must be re-confirmed before sending. **Field-ready flag: PARTIAL — form fields unfilled.** Draft text describes gaps generically but does not populate any required form field (First Name, Last Name, Email, Phone, Address, Promo Code, New Customer). Draft body can only go into the Message field. Promo Code is required but has no promo code in the draft — flag as blocker. Turnstile captcha must be solved manually.
 
 2. **Draft 2 (Wilson) — NOT send-ready (text + infra).** Text inconsistency: `docs/outreach-drafts.md` says Growth Authority "adds schema + entity markup", while this pack (and the earlier `docs/aviv-approval-pack.md`) says "adds schema + entity markup plus optimized OpenGraph tags". The draft text is not final until harmonised. Infrastructure: `RESEND_API_KEY` value is not verified (name-only check); no `.dev.vars` file exists locally, so a local send would no-op. `EMAIL_FROM` uses the shared Resend onboarding domain, so deliverability to inbox is unverified and a test send to Aviv's own inbox is required first.
 
-3. **Draft 3 (SLAM) — NOT send-ready.** Route is a contact form (`/contact`), no public email. Route now verified to load a contact form (section 6.1): HTTP 200, final URL `https://slammechanical.com/contact`, Jotform embedded form (JS-rendered iframe, Jotform id 241756208892061) + phone `+1 770-243-5729`. Form submission itself is still untested (requires a browser with JS); the form was not submitted. Per-lead scan date not recorded (batch scan 2026-12-20; no per-lead timestamp in repo).
+3. **Draft 3 (SLAM) — NOT send-ready.** Route is a contact form (`/contact`), no public email. Route now verified to load a contact form (section 6.1): HTTP 200, final URL `https://slammechanical.com/contact`, Jotform embedded form (JS-rendered iframe, Jotform id 241756208892061) + phone `+1 770-243-5729`. Form submission itself is still untested (requires a browser with JS); the form was not submitted. Per-lead scan date not recorded (batch scan 2026-12-20; no per-lead timestamp in repo). **Field-ready flag: PARTIAL — form fields unfilled.** Draft text describes gaps generically but does not populate any required form field (Name, Email, Message, Phone, Address, Who Are You Contacting?). Form is JS-rendered via Jotform iframe — requires browser with JS before submission. The draft body can only go into the Message field. "Who Are You Contacting?" dropdown options unknown (likely department/person) — cannot select without rendering; flag as blocker.
 
 Additional not-ready items (not drafts, but blockers for any send):
 - Follow-up/bump variants and objection-reply skeletons in `docs/outreach-drafts.md` are templates only; they must not be sent without a separate approval.
@@ -175,11 +194,11 @@ Any reply that does not contain the word `SEND` (including "yes", "ok", "go", "a
 
 ## 10. Conditions to become send-ready
 
-- Draft 1 (Dignity): route verified to render a form (read-only, 2026-12-21, section 6.1); still need to submit the form in a browser (solve Turnstile), record submission date, and record per-lead scan date; then ready.
+- Draft 1 (Dignity): route verified to render a form (read-only, 2026-12-21, section 6.1); still need to submit the form in a browser (solve Turnstile), record submission date, and record per-lead scan date; then ready. **Field-ready status: Partially ready — draft text describes gaps but does not fill form fields; browser submission with Turnstile solve still needed.**
 - Draft 2 (Wilson): harmonise the Growth Authority wording between `docs/outreach-drafts.md` and this pack (done in commit aeab392); verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready. (Antigravity is re-checking Resend DNS; no change here.)
-- Draft 3 (SLAM): route verified to load a Jotform form (read-only, 2026-12-21, section 6.1); still need to render and submit in a browser with JS, record submission date, and record per-lead scan date; then ready.
+- Draft 3 (SLAM): route verified to load a Jotform form (read-only, 2026-12-21, section 6.1); still need to render and submit in a browser with JS, record submission date, and record per-lead scan date; then ready. **Field-ready status: Partially ready — draft text describes gaps but does not fill form fields; browser JS submission still needed.**
 
 Until those conditions are met, all three drafts stay DRAFT/UNSENT.
 
 ---
-Evidence snapshot (2026-12-21, 12:28): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Route check: Dignity /contact-us → 200 → https://www.dignityplumbing.com/contact-us (Webflow form + Turnstile); SLAM /contact → 200 (Jotform embedded). Secrets referenced by name only.
+Evidence snapshot (2026-12-21, 13:18): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Route check: Dignity /contact-us → 200 → https://www.dignityplumbing.com/contact-us (Webflow form + Turnstile); Wilson /contact-us → 200 → https://www.wilsonplumbingandheating.com/contact-us (Webflow form + Turnstile, mailto:kwallace@bettercallwilson.com, MX verified Google Workspace); SLAM /contact → 200 (Jotform embedded). Field maps: Dignity Webflow fields (First Name, Last Name, Email, Phone, Address, Promo Code, New Customer, Message) not filled by draft; SLAM Jotform fields (Name, Email, Message, Phone, Address, Who Are You Contacting?) not filled by draft; Wilson form fields (Name, Phone, Email, Message) not filled by draft. Secrets referenced by name only.
