@@ -2,7 +2,7 @@
 
 Status: **DRAFT ONLY**. No outreach has been sent. No orders exist. No payments attempted. Nothing will be sent until Aviv gives the single approval word defined in section 8.
 
-Last updated: 2026-12-21 (scheduled check 13:18 Asia/Jerusalem).
+Last updated: 2026-12-21 (scheduled check 13:58 Asia/Jerusalem).
 
 ## 1. Guardrails (unchanged)
 
@@ -99,7 +99,7 @@ First-send set (lowest scores first, then mailto before page) = ranks 1-3 below:
 - **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; no OpenGraph tags. Priority: Medium. Scan date: not recorded per lead; lead-scan table (ranks 1-3, incl. Wilson) published 2026-12-20 in commit 7c7554f (2026-12-21 00:23 +0200); no per-lead timestamp exists in repo. Re-scan before send to confirm gaps persist.
 - **Suppression/opt-out handling:** Same as Draft 1. Additionally, because this route uses email (`RESEND_API_KEY`), the lead's email must be added to a suppression list before any future send, and any bounce or "unsubscribe" reply must set `marketing_leads.status = 'opted_out'` (or `'bounced'`) and block re-sends.
 - **Approval word:** `SEND 2` (see section 8).
-- **Readiness:** Draft text mostly ready; one inconsistency noted — see section 6 (item 2).
+- **Readiness:** Draft text ready (Growth Authority wording harmonised with `docs/outreach-drafts.md`); send NOT ready — Resend infra blockers only (see section 6 item 2).
 
 ### Draft 3 — SLAM Plumbing
 - **Recipient/route:** contact form at `https://slammechanical.com/contact` (page; no public email found).
@@ -153,7 +153,7 @@ Conclusion: all three routes resolve (HTTP 200). Dignity renders a Webflow form 
 
 1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. Route now verified to render a capture form (section 6.1): HTTP 200, final URL `https://www.dignityplumbing.com/contact-us`, Webflow form with fields + Cloudflare Turnstile. Form submission itself is still untested (captcha must be solved in a browser); the form was not submitted. No `RESEND_API_KEY` needed. Also the per-lead scan date is not recorded (batch scan 2026-12-20; no per-lead timestamp in repo); gaps must be re-confirmed before sending. **Field-ready flag: PARTIAL — form fields unfilled.** Draft text describes gaps generically but does not populate any required form field (First Name, Last Name, Email, Phone, Address, Promo Code, New Customer). Draft body can only go into the Message field. Promo Code is required but has no promo code in the draft — flag as blocker. Turnstile captcha must be solved manually.
 
-2. **Draft 2 (Wilson) — NOT send-ready (text + infra).** Text inconsistency: `docs/outreach-drafts.md` says Growth Authority "adds schema + entity markup", while this pack (and the earlier `docs/aviv-approval-pack.md`) says "adds schema + entity markup plus optimized OpenGraph tags". The draft text is not final until harmonised. Infrastructure: `RESEND_API_KEY` value is not verified (name-only check); no `.dev.vars` file exists locally, so a local send would no-op. `EMAIL_FROM` uses the shared Resend onboarding domain, so deliverability to inbox is unverified and a test send to Aviv's own inbox is required first.
+2. **Draft 2 (Wilson) — NOT send-ready (infra only; text final).** Text: harmonised — the Growth Authority offer sentence now reads identically in `docs/outreach-drafts.md` and this pack: "Growth Authority is $89 for 10 GEO articles and adds schema + entity markup plus optimized OpenGraph tags." Draft 2 text is final. Remaining blockers are infrastructure only: `RESEND_API_KEY` value is not verified (name-only check); no `.dev.vars` file exists locally, so a local send would no-op. `EMAIL_FROM` uses the shared Resend onboarding domain, so deliverability to inbox is unverified and a test send to Aviv's own inbox is required first.
 
 3. **Draft 3 (SLAM) — NOT send-ready.** Route is a contact form (`/contact`), no public email. Route now verified to load a contact form (section 6.1): HTTP 200, final URL `https://slammechanical.com/contact`, Jotform embedded form (JS-rendered iframe, Jotform id 241756208892061) + phone `+1 770-243-5729`. Form submission itself is still untested (requires a browser with JS); the form was not submitted. Per-lead scan date not recorded (batch scan 2026-12-20; no per-lead timestamp in repo). **Field-ready flag: PARTIAL — form fields unfilled.** Draft text describes gaps generically but does not populate any required form field (Name, Email, Message, Phone, Address, Who Are You Contacting?). Form is JS-rendered via Jotform iframe — requires browser with JS before submission. The draft body can only go into the Message field. "Who Are You Contacting?" dropdown options unknown (likely department/person) — cannot select without rendering; flag as blocker.
 
@@ -195,7 +195,7 @@ Any reply that does not contain the word `SEND` (including "yes", "ok", "go", "a
 ## 10. Conditions to become send-ready
 
 - Draft 1 (Dignity): route verified to render a form (read-only, 2026-12-21, section 6.1); still need to submit the form in a browser (solve Turnstile), record submission date, and record per-lead scan date; then ready. **Field-ready status: Partially ready — draft text describes gaps but does not fill form fields; browser submission with Turnstile solve still needed.**
-- Draft 2 (Wilson): harmonise the Growth Authority wording between `docs/outreach-drafts.md` and this pack (done in commit aeab392); verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready. (Antigravity is re-checking Resend DNS; no change here.)
+- Draft 2 (Wilson): Growth Authority wording harmonised (aeab392) — draft text is final; remaining: verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready. (Antigravity is re-checking Resend DNS; no change here.)
 - Draft 3 (SLAM): route verified to load a Jotform form (read-only, 2026-12-21, section 6.1); still need to render and submit in a browser with JS, record submission date, and record per-lead scan date; then ready. **Field-ready status: Partially ready — draft text describes gaps but does not fill form fields; browser JS submission still needed.**
 
 Until those conditions are met, all three drafts stay DRAFT/UNSENT.
