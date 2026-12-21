@@ -38,9 +38,9 @@ All tooling is DRAFT/BUILD IN REPO ONLY — deploy requires Aviv's explicit appr
 - **Purpose:** Central place for Aviv to approve/reject marketing actions
 - **Implementation:** D1 table `approval_queue` with type (draft/post/email/campaign), payload, status, reviewer, reviewed_at
 - **Admin UI:** New tab in /admin for "Marketing Approvals"
-- **Guardrail:** Nothing publishes or sends without approval_status = 'approved'
+- **Guardrail:** Nothing publishes or sends without status = 'approved' in the approval_queue table
 
-### Migration: 0007_marketing_utm.sql (draft, not applied)
+### Migration: 0007_marketing_utm.sql (applied locally via wrangler; remote apply pending Aviv approval)
 
 ```sql
 -- UTM tracking columns
