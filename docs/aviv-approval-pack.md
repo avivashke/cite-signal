@@ -1,19 +1,78 @@
-# Aviv Approval Pack — First-Client Send (DRAFT ONLY; nothing sent)
+# Aviv Outreach Approval Pack — Readiness (DRAFT ONLY; nothing sent)
 
-## Top-3 Leads in Send Order
+Status: **DRAFT ONLY**. No outreach has been sent. No orders exist. No payments attempted. Nothing will be sent until Aviv gives the single approval word defined in section 8.
 
-### Lead 1 — Dignity Plumbing
-- **Domain:** dignityplumbing.com
-- **Score:** 55/100
-- **Top 2 gaps:** no JSON-LD schema; no meta description
-- **Contact route:** /contact-us (page)
-- **Personalisation hook:** "no JSON-LD schema; no meta description — AI answer engines cannot read or surface your services"
-- **Recipient gap:** contact form only; no public email found; verify form submission route before first send
-- **Route gap:** ensure /contact-us renders capture form and does not auto-redirect without leaving proof
-- **Price/plan:** Starter Pack — $47.50 for 5 GEO PR articles that add schema and entity markup
-- **Exact draft text (Angle 1 — Schema + Meta):**
-  > Subject: CiteSignal scan: missing schema and meta description on dignityplumbing.com
-  >
+Last updated: 2026-12-21 (scheduled check 11:43 Asia/Jerusalem).
+
+## 1. Guardrails (unchanged)
+
+- Existing quota only. No credits/hours bought, no upgrades, no spending.
+- No sending outreach without explicit approval from Aviv.
+- No fake or real PayPal orders or payments.
+- Drafts only. Nothing published beyond the already-approved deploy.
+- No push/deploy from this chat. Antigravity owns the push/deploy sequence.
+- Secrets referenced by environment variable name only. Values are never written here.
+
+## 2. Zero-status verification (evidence)
+
+Checked against the local D1 database (`.wrangler/state/v3/d1/...sqlite`) on 2026-12-21:
+
+| Check | Result | Evidence |
+|---|---|---|
+| orders table row count | 0 | `SELECT COUNT(*) FROM orders` → 0 |
+| contact_messages row count | 0 | `SELECT COUNT(*) FROM contact_messages` → 0 |
+| scans row count | 0 | `SELECT COUNT(*) FROM scans` → 0 |
+| marketing_leads row count | 0 | `SELECT COUNT(*) FROM marketing_leads` → 0 |
+| marketing_drafts row count | 0 | `SELECT COUNT(*) FROM marketing_drafts` → 0 |
+| approval_queue row count | 0 | `SELECT COUNT(*) FROM approval_queue` → 0 |
+| outreach send log / table | none exists | No outreach table in schema; no send function invoked |
+| Draft status | all DRAFT/UNSENT | `docs/outreach-drafts.md`, `docs/aviv-approval-pack.md` (this file) |
+| outreach_sent (effective) | 0 | No send code path called; drafts remain in docs only |
+
+Environment (names only, values not read):
+- `RESEND_API_KEY` — secret name present on deployed worker (value not verified); no `.dev.vars` file locally, so local sends would no-op with error "RESEND_API_KEY secret is not configured yet."
+- `EMAIL_FROM` = `CiteSignal <onboarding@resend.dev>` (shared Resend onboarding domain, not a verified custom domain).
+- `PAYPAL_ENV` = `live`; `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` secret names present on deployed worker.
+
+## 3. Sending prerequisites (by env name only)
+
+Before any email-based send (Wilson route), all of these must be true:
+1. `RESEND_API_KEY` value verified (currently name-only).
+2. A test send to Aviv's own inbox succeeds and lands in inbox (not spam), because `EMAIL_FROM` uses the shared `onboarding@resend.dev` domain.
+3. `ADMIN_SECRET` not needed for outreach.
+
+For form-based sends (Dignity, SLAM), no email infra is needed, but the form route must be verified (section 6).
+
+## 4. Fresh lead-scan count (qualified leads by tier)
+
+Source: `docs/lead-scan-table.md` — 20 plumbing domains scanned via live `POST /api/scan`. Table published 2026-12-20; ranks 6-10 re-verified live 2026-12-20. No new scans or contact attempts were made for this pack.
+
+Definition of "qualified lead": a lead with a reachable public contact route (mailto or contact page). `C. V. Wenger Inc.` (cvwenger.com, score 80) is excluded because its public contact route is "none found".
+
+| Metric | Count |
+|---|---|
+| Total domains scanned | 20 |
+| Qualified leads (reachable route) | 19 |
+| Excluded (no route found) | 1 (C. V. Wenger, cvwenger.com) |
+| High tier (score >= 70) qualified | 14 |
+| Medium tier (score 40-69) qualified | 5 |
+| Low tier (score < 40) qualified | 0 |
+
+Route-type split among the 19 qualified leads:
+- mailto (direct email): 7 (Korrect, Roto-Rooter, The Plumber, Courtesy, Prospector, Wilson, Hot Water Guys)
+- page/form (/contact, /contact-us, full URL): 12 (Mendel, Bannister, Midway, M&M, Omaha Drain, Aussie Plumber, John Padilla, Mother Modern, Kinsey, Dignity, SLAM, Godwin)
+
+First-send set (lowest scores first, then mailto before page) = ranks 1-3 below:
+1. Dignity Plumbing — 55 — /contact-us (page)
+2. Wilson Plumbing, Heating, Cooling and Electric — 62 — mailto:kwallace@bettercallwilson.com
+3. SLAM Plumbing — 62 — /contact (page)
+
+## 5. Current send set (3 drafts)
+
+### Draft 1 — Dignity Plumbing
+- **Recipient/route:** contact form at `https://dignityplumbing.com/contact-us` (page; no public email found).
+- **Subject:** `CiteSignal scan: missing schema and meta description on dignityplumbing.com`
+- **Full draft text:**
   > Hi Dignity Plumbing team,
   >
   > We scanned dignityplumbing.com and it scored 55/100. Top gaps: no JSON-LD schema markup and no meta description. That means AI answer engines (ChatGPT, Gemini, Perplexity) cannot read your services or surface your site in results.
@@ -21,19 +80,15 @@
   > Starter Pack is $47.50 for 5 GEO PR articles that add schema and entity markup. Reply to get the plan.
   >
   > CTA: reply to book a call.
+- **Scan evidence:** geoScore 55/100. Top 2 gaps: no JSON-LD schema; no meta description. Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Suppression/opt-out handling:** If Dignity replies with "no", "unsubscribe", "stop", "remove me", or "not interested", mark the lead opted-out in `marketing_leads` (status = `opted_out`), record the date, and do not re-contact. One follow-up (the bump variant in `docs/outreach-drafts.md`) is allowed only with a separate Aviv approval and only after 7 days with no reply.
+- **Approval word:** `SEND 1` (see section 8).
+- **Readiness:** Draft text ready. Send NOT ready — see section 6 (item 1).
 
-### Lead 2 — Wilson Plumbing, Heating, Cooling and Electric
-- **Domain:** wilsonplumbingandheating.com
-- **Score:** 62/100
-- **Top 2 gaps:** no JSON-LD schema; no OpenGraph tags
-- **Contact route:** mailto:kwallace@bettercallwilson.com (mailto)
-- **Personalisation hook:** "no JSON-LD schema; no OpenGraph tags — AI crawlers can find the site but cannot parse entity or preview pages when shared"
-- **Recipient gap:** direct email on public site; verify mailto link resolves and kwallace@bettercallwilson.com is monitored
-- **Route gap:** ensure mailto link is clickable and does not require additional auth; confirm Resend RESEND_API_KEY configured before any send
-- **Price/plan:** Growth Authority — $89 for 10 GEO PR articles that add schema + entity markup + OpenGraph optimization
-- **Exact draft text (Angle 1 — Schema + OpenGraph):**
-  > Subject: CiteSignal scan: missing schema and OpenGraph on wilsonplumbingandheating.com
-  >
+### Draft 2 — Wilson Plumbing, Heating, Cooling and Electric
+- **Recipient/route:** direct email `kwallace@bettercallwilson.com` via `mailto:` link on the public site.
+- **Subject:** `CiteSignal scan: missing schema and OpenGraph on wilsonplumbingandheating.com`
+- **Full draft text:**
   > Hi Wilson Plumbing team,
   >
   > We scanned wilsonplumbingandheating.com and it scored 62/100. Top gaps: no JSON-LD schema markup and no OpenGraph tags. AI crawlers can find your site but cannot parse your entity or preview your pages when shared on social media or messaging apps.
@@ -41,19 +96,15 @@
   > Growth Authority is $89 for 10 GEO articles and adds schema + entity markup plus optimized OpenGraph tags. Reply to get the plan.
   >
   > CTA: reply to book a call.
+- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; no OpenGraph tags. Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Suppression/opt-out handling:** Same as Draft 1. Additionally, because this route uses email (`RESEND_API_KEY`), the lead's email must be added to a suppression list before any future send, and any bounce or "unsubscribe" reply must set `marketing_leads.status = 'opted_out'` (or `'bounced'`) and block re-sends.
+- **Approval word:** `SEND 2` (see section 8).
+- **Readiness:** Draft text mostly ready; one inconsistency noted — see section 6 (item 2).
 
-### Lead 3 — SLAM Plumbing
-- **Domain:** slammechanical.com
-- **Score:** 62/100
-- **Top 2 gaps:** no JSON-LD schema; low content (521 words)
-- **Contact route:** /contact (page)
-- **Personalisation hook:** "no JSON-LD schema; low content (521 words) — AI models need enough structured content to cite your business"
-- **Recipient gap:** contact form only; no public email found; verify form submission route before first send
-- **Route gap:** ensure /contact renders capture form and does not auto-redirect without leaving proof
-- **Price/plan:** Starter Pack — $47.50 for 5 GEO PR articles that add schema and depth
-- **Exact draft text (Angle 1 — Content + Schema):**
-  > Subject: CiteSignal scan: thin content and missing schema on slammechanical.com
-  >
+### Draft 3 — SLAM Plumbing
+- **Recipient/route:** contact form at `https://slammechanical.com/contact` (page; no public email found).
+- **Subject:** `CiteSignal scan: thin content and missing schema on slammechanical.com`
+- **Full draft text:**
   > Hi SLAM Plumbing team,
   >
   > We scanned slammechanical.com and it scored 62/100. Top gaps: no JSON-LD schema markup and thin page content (521 words). AI models need enough structured content to cite your business in search results. Five hundred twenty-one words is below the threshold engines need to reliably extract entity facts.
@@ -61,32 +112,63 @@
   > Starter Pack is $47.50 for 5 GEO articles that add schema and depth. Reply to get the plan.
   >
   > CTA: reply to book a call.
+- **Scan evidence:** geoScore 62/100. Top 2 gaps: no JSON-LD schema; low content (wordCount 521). Priority: Medium. Scan date: not recorded per lead; lead-scan table published 2026-12-20. Re-scan before send to confirm gaps persist.
+- **Suppression/opt-out handling:** Same as Draft 1. Form-based: track submission manually; if no reply in 7 days, one follow-up (bump variant) only with separate Aviv approval.
+- **Approval word:** `SEND 3` (see section 8).
+- **Readiness:** Draft text ready. Send NOT ready — see section 6 (item 3).
 
-## EXACT Approval Question (single reply required)
+## 6. Drafts NOT ready — and why
 
-> **Aviv, please approve the first 3 outreach sends in the following order:**
-> 
-> 1. **Draft 1 → Dignity Plumbing → /contact-us (page)** — send the Schema+Meta angle (or your chosen angle)
-> 2. **Draft 2 → Wilson Plumbing → mailto:kwallace@bettercallwilson.com (mailto)** — send the Schema+OpenGraph angle (or your chosen angle)
-> 3. **Draft 3 → SLAM Plumbing → /contact (page)** — send the Content+Schema angle (or your chosen angle)
-> 
-> Reply with the number of each send you approve, or decline any/all. No outreach will be sent until you give explicit approval.
+None of the three drafts is send-ready today. Reasons:
 
-## RESEND_API_KEY Setup Steps (name only)
+1. **Draft 1 (Dignity) — NOT send-ready.** Route is a contact form, not an email; there is no direct email address on the public site. The form submission route (`/contact-us`) has not been verified to render a capture form and not auto-redirect. No `RESEND_API_KEY` needed, but a manual form submission is required, and that step has not been verified end-to-end. Also the per-lead scan date is not recorded; gaps must be re-confirmed before sending.
 
-Aviv must complete these steps **before any email is sent**. Do not buy credits/hours; use existing quota only.
+2. **Draft 2 (Wilson) — NOT send-ready (text + infra).** Text inconsistency: `docs/outreach-drafts.md` says Growth Authority "adds schema + entity markup", while this pack (and the earlier `docs/aviv-approval-pack.md`) says "adds schema + entity markup plus optimized OpenGraph tags". The draft text is not final until harmonised. Infrastructure: `RESEND_API_KEY` value is not verified (name-only check); no `.dev.vars` file exists locally, so a local send would no-op. `EMAIL_FROM` uses the shared Resend onboarding domain, so deliverability to inbox is unverified and a test send to Aviv's own inbox is required first.
 
-1. Obtain a Resend API key from https://resend.com (free tier available; existing quota only).
-2. Add the env variable: `RESEND_API_KEY=<your-key-here>` to the project `.env` file (or Cloudflare Dashboard → Settings → Variables).
-3. Verify `EMAIL_FROM` is set (default: `CiteSignal <onboarding@resend.dev>`).
-4. **Do not** change pricing or plan details in the first email — the first email is informational only; no purchase prompt.
+3. **Draft 3 (SLAM) — NOT send-ready.** Same as Draft 1: route is a contact form (`/contact`), no public email, form route not verified, per-lead scan date not recorded.
 
-> **Confirmation:** After setting `RESEND_API_KEY`, run `npm run typecheck` to verify no type errors. Do not push to production until all 3 sends are approved and executed.
+Additional not-ready items (not drafts, but blockers for any send):
+- Follow-up/bump variants and objection-reply skeletons in `docs/outreach-drafts.md` are templates only; they must not be sent without a separate approval.
+- No suppression table is populated yet (`marketing_leads` is empty); the opt-out process in section 7 is manual until a send pipeline exists.
 
-## Zero-Status Verification (confirmed)
+## 7. Suppression and opt-out handling (process)
 
-- 0 outreach messages sent
-- 0 real orders created
-- 0 real payments attempted
-- 0 real PayPal/Resend credentials used
-- Local commit only (hash 2f2b24c); 3 commits ahead of origin/main; working tree clean; no push
+Until an automated send pipeline exists, suppression is handled manually:
+
+1. Keep one suppression list (a simple table or spreadsheet) keyed by email address and domain. Mirror it into `marketing_leads` with `status = 'opted_out'` or `'bounced'` when a DB row exists.
+2. Before any send, check the recipient against the suppression list. If present, do not send.
+3. On any reply containing "unsubscribe", "stop", "remove", "no thanks", "not interested", or "don't contact": add to suppression list, record date and source, and close the thread.
+4. For form-based outreach (Dignity, SLAM): record the submission date and the form used; if no reply in 7 days, one follow-up is allowed only with separate Aviv approval, then mark dormant.
+5. Do not re-contact a suppressed lead, even with a new angle or new draft.
+6. Transactional emails (order confirmations, daily digest to owner) are separate from outreach and must not be used as an outreach channel.
+
+## 8. Single approval word
+
+Aviv authorises sending by replying with the single word **SEND** followed by the draft numbers he approves, for example:
+
+- `SEND 1` — send Draft 1 only.
+- `SEND 2` — send Draft 2 only.
+- `SEND 1 2 3` — send all three in order.
+- `SEND 1 3` — send Drafts 1 and 3 only.
+
+Any reply that does not contain the word `SEND` (including "yes", "ok", "go", "approve", or silence) does **not** authorise a send. A reply containing "decline", "no", or "hold" keeps all drafts unsent. No other wording is treated as authorisation.
+
+## 9. What happens after approval (manual, no auto-send)
+
+1. Re-scan each approved domain to confirm the gaps still exist (record the new score and date).
+2. For email routes (Wilson): verify `RESEND_API_KEY` value and run one test send to Aviv's inbox; confirm inbox delivery.
+3. For form routes (Dignity, SLAM): open the form, paste the draft, submit manually, record submission date.
+4. Record the send in `marketing_leads` (status → `sent`, `sent_at` timestamp) and in `approval_queue` (status → `approved`, reviewer = Aviv).
+5. Wait 7 days. If no reply, the follow-up bump is allowed only with a new `SEND` approval.
+6. On any opt-out signal, follow section 7.
+
+## 10. Conditions to become send-ready
+
+- Draft 1 (Dignity): verify `/contact-us` form renders and submits; record per-lead scan date; then ready.
+- Draft 2 (Wilson): harmonise the Growth Authority wording between `docs/outreach-drafts.md` and this pack (done in this commit for outreach-drafts.md); verify `RESEND_API_KEY` value; run a test send to Aviv's inbox; then ready.
+- Draft 3 (SLAM): verify `/contact` form renders and submits; record per-lead scan date; then ready.
+
+Until those conditions are met, all three drafts stay DRAFT/UNSENT.
+
+---
+Evidence snapshot (2026-12-21): orders=0, contact_messages=0, scans=0, marketing_leads=0, marketing_drafts=0, approval_queue=0, no outreach table, no send invoked. Secrets referenced by name only.

@@ -22,7 +22,7 @@ Hi Wilson Plumbing team,
 
 We scanned wilsonplumbingandheating.com and it scored 62/100. Top gaps: no JSON-LD schema and no OpenGraph tags. AI crawlers can find your site but cannot parse your entity or preview your pages when shared.
 
-Growth Authority is $89 for 10 GEO articles and adds schema + entity markup. Reply to get the plan.
+Growth Authority is $89 for 10 GEO articles and adds schema + entity markup plus optimized OpenGraph tags. Reply to get the plan.
 
 CTA: reply to book a call.
 
@@ -74,7 +74,7 @@ Hi Wilson Plumbing team,
 
 Following up on the CiteSignal scan of wilsonplumbingandheating.com (score 62/100 — no JSON-LD schema and no OpenGraph tags). AI crawlers can find the site but cannot parse the entity or preview pages when shared.
 
-If you'd like, I can send a 10-article Growth Authority plan ($89) that adds schema and entity markup. Just reply and I'll share the plan.
+If you'd like, I can send a 10-article Growth Authority plan ($89) that adds schema + entity markup plus optimized OpenGraph tags. Just reply and I'll share the plan.
 
 CTA: reply to get the plan.
 
